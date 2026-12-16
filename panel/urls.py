@@ -11,6 +11,7 @@ urlpatterns = [
     # 1. Blog
     path("blog/", views.post_list, name="post_list"),
     path("blog/nuevo/", views.post_create, name="post_create"),
+    path("blog/subir-imagen/", views.post_upload_image, name="post_upload_image"),
     path("blog/<int:pk>/editar/", views.post_edit, name="post_edit"),
     path("blog/<int:pk>/estado/", views.post_toggle_status, name="post_toggle_status"),
     path("blog/<int:pk>/eliminar/", views.post_delete, name="post_delete"),

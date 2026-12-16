@@ -12,7 +12,7 @@ Plataforma web desarrollada en **Python 3.12+ y Django 5.x** para servicios tera
 2. **Panel operativo propio (`/mi-panel/`):**
    - Protegido con inicio de sesión y permiso de staff/administradora (`@panel_staff_required`), sin controles de edición visual ni dependencia del `/admin/` de Django para la operación diaria.
    - Cubre exclusivamente tres módulos operativos:
-     - **1. Blog (`/mi-panel/blog/`):** Listar artículos, crear, editar, alternar entre `borrador` y `publicado` con un clic y eliminar.
+     - **1. Blog (`/mi-panel/blog/`):** Editor enriquecido tipo blog con **visor en vivo lado a lado**, formato de texto (`H2`, `H3`, negrita, cursiva, listas, citas), inserción de enlaces URL, subida o enlace de fotos con pie de imagen e inserción de videos embebidos (YouTube, Vimeo o MP4), además de alternar entre `borrador` y `publicado` o eliminar.
      - **2. Productos y Ventas (`/mi-panel/productos/` y `/mi-panel/ventas/`):** Catálogo con ajuste rápido de stock (`-1` / `+1` o valor directo), activación/desactivación y gestión de ventas/despachos (`PENDING_FULFILLMENT`, `PREPARING`, `SHIPPED_OR_DELIVERED`) o cancelación con reposición automática de stock.
      - **3. Horario Disponible y Agendamientos (`/mi-panel/agendamientos/`, `/mi-panel/horario/` y `/mi-panel/servicios/`):** Franjas semanales recurrentes, bloqueos puntuales por día/rango horario/vacaciones, servicios terapéuticos y listado de citas confirmadas (pagadas) con filtros por fecha/estado, marcación como realizada o cancelación liberando el bloque.
 3. **Agendamiento y Carrito de Tienda 100% separados (con pago obligatorio para agendar):**

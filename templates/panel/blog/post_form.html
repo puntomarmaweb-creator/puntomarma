@@ -1,28 +1,248 @@
 {% extends "panel/base_panel.html" %}
+{% load static %}
 
 {% block title %}{% if is_edit %}Editar Artículo{% else %}Nuevo Artículo{% endif %} · Mi Panel{% endblock %}
 
 {% block content %}
 <div class="panel-header">
-  <h1>{% if is_edit %}Editar artículo: {{ post.title }}{% else %}Crear nuevo artículo{% endif %}</h1>
-  <a href="{% url 'panel:post_list' %}" class="btn btn-ghost btn-sm">← Volver al listado</a>
+  <div>
+    <h1>{% if is_edit %}Editar artículo{% else %}Nuevo artículo del blog{% endif %}</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">
+      Redacta con las herramientas de formato e inserta enlaces, fotos o videos viendo el resultado en vivo.
+    </div>
+  </div>
+  <div class="inline-actions">
+    {% if is_edit and post.is_published %}
+      <a href="{{ post.get_absolute_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">↗ Abrir publicado</a>
+    {% endif %}
+    <a href="{% url 'panel:post_list' %}" class="btn btn-ghost btn-sm">← Volver al listado</a>
+  </div>
 </div>
 
-<form method="post" enctype="multipart/form-data" class="form-card form-grid" style="max-width: 840px;">
+<form method="post" enctype="multipart/form-data">
   {% csrf_token %}
-  {% for field in form %}
-    <div class="form-field">
-      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-      {{ field }}
-      {% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}
-      {% if field.errors %}<div class="field-error">{{ field.errors|join:", " }}</div>{% endif %}
-    </div>
-  {% endfor %}
 
-  <div class="inline-actions" style="padding-top: 0.5rem;">
-    <button type="submit" class="btn btn-primary">Guardar artículo</button>
-    <a href="{% url 'panel:post_list' %}" class="btn btn-ghost">Cancelar</a>
+  <div class="blog-editor-workspace"
+       data-blog-workspace
+       data-mode="split"
+       data-upload-url="{% url 'panel:post_upload_image' %}"
+       data-initial-cover="{% if is_edit and post.cover_image %}{{ post.cover_image.url }}{% endif %}">
+
+    <!-- Barra superior de modo de visualización y guardado rápido -->
+    <div class="editor-mode-bar">
+      <div class="inline-actions">
+        <span style="font-size: 0.84rem; font-weight: 600; color: var(--color-text-muted);">Modo de vista:</span>
+        <button type="button" class="subnav-tab is-active" data-layout-mode="split">Editor + Visor en vivo</button>
+        <button type="button" class="subnav-tab" data-layout-mode="editor">Solo Editor</button>
+        <button type="button" class="subnav-tab" data-layout-mode="preview">Visor completo</button>
+      </div>
+      <div class="inline-actions">
+        <span id="editor-word-count" class="badge badge-neutral">0 palabras</span>
+        <button type="submit" class="btn btn-primary btn-sm">Guardar publicación</button>
+      </div>
+    </div>
+
+    <div class="editor-columns">
+      <!-- COLUMNA IZQUIERDA: Editor de metadatos y cuerpo enriquecido -->
+      <section class="editor-pane form-card form-grid" aria-label="Editor del artículo">
+        <div class="form-field">
+          <label for="{{ form.title.id_for_label }}">{{ form.title.label }} *</label>
+          {{ form.title }}
+          {% if form.title.errors %}<div class="field-error">{{ form.title.errors|join:", " }}</div>{% endif %}
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="{{ form.status.id_for_label }}">{{ form.status.label }}</label>
+            {{ form.status }}
+            {% if form.status.errors %}<div class="field-error">{{ form.status.errors|join:", " }}</div>{% endif %}
+          </div>
+          <div class="form-field">
+            <label for="{{ form.slug.id_for_label }}">{{ form.slug.label }}</label>
+            {{ form.slug }}
+            {% if form.slug.help_text %}<div class="help-text">{{ form.slug.help_text }}</div>{% endif %}
+            {% if form.slug.errors %}<div class="field-error">{{ form.slug.errors|join:", " }}</div>{% endif %}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="{{ form.cover_image.id_for_label }}">{{ form.cover_image.label }} (portada principal)</label>
+          {{ form.cover_image }}
+          {% if form.cover_image.errors %}<div class="field-error">{{ form.cover_image.errors|join:", " }}</div>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="{{ form.excerpt.id_for_label }}">{{ form.excerpt.label }} *</label>
+          {{ form.excerpt }}
+          {% if form.excerpt.help_text %}<div class="help-text">{{ form.excerpt.help_text }}</div>{% endif %}
+          {% if form.excerpt.errors %}<div class="field-error">{{ form.excerpt.errors|join:", " }}</div>{% endif %}
+        </div>
+
+        <!-- Barra de herramientas del editor de blog -->
+        <div class="form-field">
+          <label>Contenido del artículo *</label>
+
+          <div class="rich-editor-box">
+            <div class="editor-toolbar" role="toolbar" aria-label="Herramientas de formato">
+              <div class="toolbar-group">
+                <button type="button" class="toolbar-btn" data-editor-cmd="formatBlock" data-editor-val="P" title="Párrafo normal">P</button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="formatBlock" data-editor-val="H2" title="Título de sección">H2</button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="formatBlock" data-editor-val="H3" title="Subtítulo">H3</button>
+              </div>
+
+              <div class="toolbar-group">
+                <button type="button" class="toolbar-btn" data-editor-cmd="bold" title="Negrita"><strong>B</strong></button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="italic" title="Cursiva"><em>I</em></button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="underline" title="Subrayado"><u>U</u></button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="strikeThrough" title="Tachado"><s>S</s></button>
+              </div>
+
+              <div class="toolbar-group">
+                <button type="button" class="toolbar-btn" data-editor-cmd="insertUnorderedList" title="Lista con viñetas">• Lista</button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="formatBlock" data-editor-val="BLOCKQUOTE" title="Cita destacada">❝ Cita</button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="insertHorizontalRule" title="Línea divisoria">―</button>
+              </div>
+
+              <div class="toolbar-group toolbar-group-media">
+                <button type="button" class="toolbar-btn toolbar-btn-accent" data-open-modal="modal-link" title="Insertar enlace URL">🔗 URL</button>
+                <button type="button" class="toolbar-btn toolbar-btn-accent" data-open-modal="modal-photo" title="Subir o insertar foto">🖼 Foto</button>
+                <button type="button" class="toolbar-btn toolbar-btn-accent" data-open-modal="modal-video" title="Insertar video de YouTube, Vimeo o MP4">🎬 Video</button>
+              </div>
+
+              <div class="toolbar-group" style="margin-left: auto;">
+                <button type="button" class="toolbar-btn" data-editor-cmd="removeFormat" title="Limpiar formato">Limpiar</button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="toggleSource" title="Ver o editar código HTML">&lt;/&gt; HTML</button>
+              </div>
+            </div>
+
+            <div id="blog-editor-canvas"
+                 class="editor-canvas article-prose"
+                 contenteditable="true"
+                 role="textbox"
+                 aria-multiline="true"
+                 aria-label="Cuerpo del artículo"></div>
+
+            <textarea name="{{ form.content.html_name }}"
+                      id="{{ form.content.id_for_label }}"
+                      class="editor-html-source"
+                      rows="16"
+                      hidden>{{ form.content.value|default_if_none:"" }}</textarea>
+          </div>
+
+          {% if form.content.errors %}
+            <div class="field-error">{{ form.content.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+
+        <div class="inline-actions" style="padding-top: 0.5rem;">
+          <button type="submit" class="btn btn-primary">Guardar artículo</button>
+          <a href="{% url 'panel:post_list' %}" class="btn btn-ghost">Cancelar</a>
+        </div>
+      </section>
+
+      <!-- COLUMNA DERECHA: Visor en vivo idéntico a la vista pública /blog/<slug>/ -->
+      <aside class="preview-pane" aria-label="Visor en vivo de la publicación">
+        <div class="preview-pane-header">
+          <span>✦ Visor en vivo · Así se verá en el sitio público</span>
+        </div>
+
+        <article class="article-prose preview-article-card">
+          <span id="preview-status" class="eyebrow">Borrador · Vista en vivo</span>
+          <h1 id="preview-title" style="font-size: clamp(1.6rem, 2.5vw, 2.2rem); margin-bottom: 0.9rem;">
+            Título de tu artículo...
+          </h1>
+
+          <p id="preview-excerpt"
+             style="font-size: 1.06rem; color: var(--color-text-muted); border-left: 3px solid var(--color-accent); padding-left: 1rem;">
+            Aquí aparecerá el resumen o extracto introductorio de tu publicación.
+          </p>
+
+          <figure id="preview-cover-wrap" style="margin: 1.35rem 0; border-radius: var(--radius-md); overflow: hidden;" hidden>
+            <img id="preview-cover-img" src="" alt="Portada en vivo" style="width: 100%; max-height: 360px; object-fit: cover;">
+          </figure>
+
+          <div id="preview-body" style="margin-top: 1.35rem;"></div>
+        </article>
+      </aside>
+    </div>
   </div>
 </form>
-{% endblock %}
 
+<!-- MODAL 1: Insertar Enlace / URL -->
+<div id="modal-link" class="editor-modal-backdrop" data-editor-modal hidden>
+  <div class="editor-modal form-card form-grid" role="dialog" aria-modal="true" aria-labelledby="modal-link-title">
+    <h3 id="modal-link-title" style="margin: 0;">🔗 Insertar enlace (URL)</h3>
+    <div class="form-field">
+      <label for="link-modal-url">Dirección URL *</label>
+      <input type="text" id="link-modal-url" placeholder="https://ejemplo.cl">
+    </div>
+    <div class="form-field">
+      <label for="link-modal-text">Texto del enlace</label>
+      <input type="text" id="link-modal-text" placeholder="Ej: Conoce nuestras terapias">
+    </div>
+    <label class="checkbox-row" style="cursor: pointer;">
+      <input type="checkbox" id="link-modal-blank" checked>
+      <span>Abrir enlace en una nueva pestaña</span>
+    </label>
+    <div class="inline-actions" style="justify-content: flex-end;">
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal>Cancelar</button>
+      <button type="button" id="btn-insert-link" class="btn btn-primary btn-sm">Insertar enlace</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 2: Insertar Foto (Subida local o URL) -->
+<div id="modal-photo" class="editor-modal-backdrop" data-editor-modal hidden>
+  <div class="editor-modal form-card form-grid" role="dialog" aria-modal="true" aria-labelledby="modal-photo-title">
+    <h3 id="modal-photo-title" style="margin: 0;">🖼 Insertar foto en el artículo</h3>
+    <div class="form-field">
+      <label for="photo-modal-file">Opción 1: Subir imagen desde tu computador</label>
+      <input type="file" id="photo-modal-file" accept="image/*">
+      <div class="help-text">Formatos JPG, PNG, WebP o GIF (máx. 8 MB).</div>
+    </div>
+    <div class="form-field">
+      <label for="photo-modal-url">Opción 2: O pegar URL de una imagen existente</label>
+      <input type="text" id="photo-modal-url" placeholder="https://.../imagen.jpg">
+    </div>
+    <div class="form-grid-2">
+      <div class="form-field">
+        <label for="photo-modal-alt">Descripción breve (alt)</label>
+        <input type="text" id="photo-modal-alt" placeholder="Ej: Aplicación de aceite tibio">
+      </div>
+      <div class="form-field">
+        <label for="photo-modal-caption">Pie de foto (opcional)</label>
+        <input type="text" id="photo-modal-caption" placeholder="Texto bajo la imagen">
+      </div>
+    </div>
+    <div id="photo-modal-status" class="field-error" style="min-height: 1.1rem;"></div>
+    <div class="inline-actions" style="justify-content: flex-end;">
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal>Cancelar</button>
+      <button type="button" id="btn-insert-photo" class="btn btn-primary btn-sm">Insertar foto</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 3: Insertar Video (YouTube, Vimeo o MP4) -->
+<div id="modal-video" class="editor-modal-backdrop" data-editor-modal hidden>
+  <div class="editor-modal form-card form-grid" role="dialog" aria-modal="true" aria-labelledby="modal-video-title">
+    <h3 id="modal-video-title" style="margin: 0;">🎬 Insertar video</h3>
+    <div class="form-field">
+      <label for="video-modal-url">Enlace de YouTube, Vimeo o archivo de video (.mp4 / .webm) *</label>
+      <input type="text" id="video-modal-url" placeholder="https://www.youtube.com/watch?v=... o https://vimeo.com/...">
+      <div class="help-text">Pega el link normal de YouTube, Shorts o Vimeo; se convierte automáticamente en reproductor embebido.</div>
+    </div>
+    <div class="form-field">
+      <label for="video-modal-caption">Pie o descripción del video (opcional)</label>
+      <input type="text" id="video-modal-caption" placeholder="Ej: Ejercicio guiado de respiración diafragmática">
+    </div>
+    <div id="video-modal-status" class="field-error" style="min-height: 1.1rem;"></div>
+    <div class="inline-actions" style="justify-content: flex-end;">
+      <button type="button" class="btn btn-ghost btn-sm" data-close-modal>Cancelar</button>
+      <button type="button" id="btn-insert-video" class="btn btn-primary btn-sm">Insertar video</button>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/blog_editor.js' %}" defer></script>
+{% endblock %}

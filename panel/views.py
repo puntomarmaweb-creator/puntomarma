@@ -1,12 +1,17 @@
 from datetime import date
+from pathlib import Path
+import uuid
 
 from django.contrib import messages
 from django.contrib.auth import login as auth_login, logout as auth_logout
 from django.contrib.auth.forms import AuthenticationForm
+from django.core.files.storage import default_storage
 from django.db import models, transaction
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from PIL import Image, UnidentifiedImageError
 
 from blog.models import Post
 from booking.models import Appointment, BlockedSlot, Service, WeeklyAvailability
@@ -223,6 +228,33 @@ def post_delete(request, pk: int):
             "cancel_url_name": "panel:post_list",
         },
     )
+
+
+@panel_staff_required
+@require_POST
+def post_upload_image(request):
+    """Sube y valida con Pillow una imagen insertada dentro del cuerpo del artículo."""
+    uploaded = request.FILES.get("image")
+    if not uploaded:
+        return JsonResponse({"ok": False, "error": "No se seleccionó ninguna imagen."}, status=400)
+
+    if uploaded.size > 8 * 1024 * 1024:
+        return JsonResponse({"ok": False, "error": "La imagen supera el máximo permitido (8 MB)."}, status=400)
+
+    try:
+        img = Image.open(uploaded)
+        img.verify()
+        fmt = (img.format or "JPEG").lower()
+        uploaded.seek(0)
+    except (UnidentifiedImageError, OSError, ValueError):
+        return JsonResponse({"ok": False, "error": "El archivo no es una imagen válida."}, status=400)
+
+    ext_map = {"jpeg": ".jpg", "png": ".png", "webp": ".webp", "gif": ".gif"}
+    ext = ext_map.get(fmt, Path(uploaded.name).suffix.lower() or ".jpg")
+    today = timezone.localdate()
+    rel_path = f"blog/inline/{today:%Y/%m}/{uuid.uuid4().hex[:12]}{ext}"
+    saved_path = default_storage.save(rel_path, uploaded)
+    return JsonResponse({"ok": True, "url": default_storage.url(saved_path)})
 
 
 # ==============================================================================

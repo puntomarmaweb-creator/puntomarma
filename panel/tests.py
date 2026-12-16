@@ -1,9 +1,14 @@
+from io import BytesIO
+
 from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
+from PIL import Image
 
 from blog.models import Post
+from blog.sanitizers import sanitize_blog_html
 from booking.models import Appointment
 from orders.models import Order
 from shop.models import Product
@@ -106,4 +111,64 @@ class PublicAndPanelIntegrationTests(TestCase):
         )
         confirmed_appt.refresh_from_db()
         self.assertEqual(confirmed_appt.status, Appointment.Status.COMPLETED)
+
+    def test_blog_rich_editor_upload_and_sanitized_media_rendering(self):
+        User = get_user_model()
+        admin_user = User.objects.get(username="admin")
+        self.client.force_login(admin_user)
+
+        # 1. El formulario del editor carga con el visor en vivo y barra multimedia
+        create_url = reverse("panel:post_create")
+        form_resp = self.client.get(create_url)
+        self.assertEqual(form_resp.status_code, 200)
+        self.assertContains(form_resp, "Visor en vivo")
+        self.assertContains(form_resp, "blog_editor.js")
+
+        # 2. Subir una foto inline al cuerpo del artículo
+        buf = BytesIO()
+        Image.new("RGB", (320, 200), color=(180, 205, 190)).save(buf, format="JPEG")
+        upload_file = SimpleUploadedFile("inline.jpg", buf.getvalue(), content_type="image/jpeg")
+        upload_resp = self.client.post(
+            reverse("panel:post_upload_image"),
+            {"image": upload_file},
+        )
+        self.assertEqual(upload_resp.status_code, 200)
+        uploaded_url = upload_resp.json()["url"]
+        self.assertTrue(uploaded_url.startswith("/media/blog/inline/"))
+
+        # 3. Guardar artículo con formato, URL, foto, video YouTube e intento XSS (debe limpiarse)
+        rich_html = (
+            '<h2>Respiración consciente</h2>'
+            '<p>Texto en <strong>negrita</strong> y <a href="https://ejemplo.cl" target="_blank">enlace externo</a>.</p>'
+            f'<figure class="blog-figure"><img src="{uploaded_url}" alt="Foto terapia"><figcaption>Aceite tibio</figcaption></figure>'
+            '<figure class="blog-figure"><div class="blog-video-embed">'
+            '<iframe src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"></iframe>'
+            '</div></figure>'
+            '<script>alert("xss")</script>'
+            '<a href="javascript:alert(1)">malicioso</a>'
+            '<iframe src="https://evil.example.com/frame"></iframe>'
+        )
+        cleaned = sanitize_blog_html(rich_html)
+        self.assertNotIn("<script>", cleaned)
+        self.assertNotIn("javascript:", cleaned)
+        self.assertNotIn("evil.example.com", cleaned)
+        self.assertIn("youtube-nocookie.com/embed/dQw4w9WgXcQ", cleaned)
+
+        save_resp = self.client.post(
+            create_url,
+            {
+                "title": "Artículo Multimedia de Prueba",
+                "slug": "",
+                "excerpt": "Extracto con video y foto.",
+                "content": rich_html,
+                "status": Post.Status.PUBLISHED,
+            },
+        )
+        self.assertEqual(save_resp.status_code, 302)
+        created_post = Post.objects.get(title="Artículo Multimedia de Prueba")
+        detail_resp = self.client.get(created_post.get_absolute_url())
+        self.assertEqual(detail_resp.status_code, 200)
+        self.assertContains(detail_resp, "youtube-nocookie.com/embed/dQw4w9WgXcQ")
+        self.assertContains(detail_resp, uploaded_url)
+        self.assertNotContains(detail_resp, "<script>alert")
 

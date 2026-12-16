@@ -1,6 +1,7 @@
 from django import forms
 
 from blog.models import Post
+from blog.sanitizers import sanitize_blog_html
 from booking.models import BlockedSlot, Service, WeeklyAvailability
 from shop.models import Product
 
@@ -16,6 +17,13 @@ class PostForm(forms.ModelForm):
         help_texts = {
             "slug": "Opcional: si lo dejas vacío se genera automáticamente desde el título.",
         }
+
+    def clean_content(self):
+        raw = self.cleaned_data.get("content", "")
+        cleaned = sanitize_blog_html(raw)
+        if not cleaned:
+            raise forms.ValidationError("El contenido del artículo no puede estar vacío.")
+        return cleaned
 
 
 class ProductForm(forms.ModelForm):
