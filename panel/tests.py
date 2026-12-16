@@ -88,7 +88,15 @@ class PublicAndPanelIntegrationTests(TestCase):
         prod.refresh_from_db()
         self.assertEqual(prod.stock, initial_stock + 1)
 
-        # 3. Ventas: actualizar estado de entrega a SHIPPED_OR_DELIVERED
+        # 3. Ventas: muestra SOLO ventas de productos físicos (nunca masajes) y permite actualizar entrega
+        orders_page = self.client.get(reverse("panel:order_list"))
+        self.assertContains(orders_page, "Matías Fernández")
+        self.assertNotContains(orders_page, "Valentina Soto")
+
+        appts_page = self.client.get(reverse("panel:appointment_list"))
+        self.assertContains(appts_page, "Valentina Soto")
+        self.assertContains(appts_page, "FLOW-88412")
+
         prod_order = Order.objects.filter(has_products=True, status=Order.Status.PAID).first()
         self.client.post(
             reverse("panel:order_update_fulfillment", kwargs={"pk": prod_order.pk}),

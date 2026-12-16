@@ -112,7 +112,10 @@ def dashboard(request):
                 Order.FulfillmentStatus.PREPARING,
             ],
         ).count(),
-        "paid_orders_count": Order.objects.filter(status=Order.Status.PAID).count(),
+        "paid_orders_count": Order.objects.filter(
+            has_products=True,
+            status=Order.Status.PAID,
+        ).count(),
         "published_posts_count": Post.objects.published().count(),
         "draft_posts_count": Post.objects.drafts().count(),
     }
@@ -390,7 +393,7 @@ def product_delete(request, pk: int):
 
 
 # ==============================================================================
-# Módulo 2B: Ventas / Órdenes (/mi-panel/ventas/)
+# Módulo 2B: Ventas de Tienda (/mi-panel/ventas/) — Exclusivo Productos
 # ==============================================================================
 
 @panel_staff_required
@@ -400,7 +403,7 @@ def order_list(request):
     fulfillment_filter = request.GET.get("entrega", "")
     q = request.GET.get("q", "").strip()
 
-    qs = Order.objects.prefetch_related("items", "items__appointment").all()
+    qs = Order.objects.filter(has_products=True).prefetch_related("items")
     if status_filter in dict(Order.Status.choices):
         qs = qs.filter(status=status_filter)
     if fulfillment_filter in dict(Order.FulfillmentStatus.choices):
@@ -431,7 +434,7 @@ def order_list(request):
 def order_detail_panel(request, pk: int):
     expire_stale_orders()
     order = get_object_or_404(
-        Order.objects.prefetch_related("items", "items__product", "items__appointment", "items__appointment__service"),
+        Order.objects.filter(has_products=True).prefetch_related("items", "items__product"),
         pk=pk,
     )
     return render(
@@ -448,9 +451,9 @@ def order_detail_panel(request, pk: int):
 @panel_staff_required
 @require_POST
 def order_update_fulfillment(request, pk: int):
-    order = get_object_or_404(Order, pk=pk)
+    order = get_object_or_404(Order, pk=pk, has_products=True)
     new_status = request.POST.get("fulfillment_status", "")
-    if order.has_products and new_status in dict(Order.FulfillmentStatus.choices):
+    if new_status in dict(Order.FulfillmentStatus.choices):
         order.fulfillment_status = new_status
         order.save(update_fields=["fulfillment_status", "updated_at"])
         if not _is_htmx(request):
@@ -460,7 +463,7 @@ def order_update_fulfillment(request, pk: int):
             )
 
     if _is_htmx(request):
-        order = Order.objects.prefetch_related("items", "items__appointment").get(pk=order.pk)
+        order = Order.objects.filter(has_products=True).prefetch_related("items").get(pk=order.pk)
         return render(
             request,
             "panel/orders/partials/order_row.html",
@@ -479,16 +482,10 @@ def order_update_fulfillment(request, pk: int):
 @panel_staff_required
 @require_POST
 def order_confirm_manual(request, pk: int):
-    order = get_object_or_404(Order, pk=pk)
-    if order.has_appointments:
-        messages.error(
-            request,
-            "Los agendamientos requieren pago aprobado por pasarela para quedar agendados.",
-        )
-        return redirect("panel:order_detail", pk=order.pk)
+    order = get_object_or_404(Order, pk=pk, has_products=True)
     try:
         confirm_order_payment(order.id, provider="manual", payment_reference=f"MANUAL-{order.code}")
-        messages.success(request, f"Orden {order.code} marcada como pagada manualmente.")
+        messages.success(request, f"Venta {order.code} marcada como pagada manualmente.")
     except OrderDomainError as exc:
         messages.error(request, str(exc))
 
@@ -501,11 +498,11 @@ def order_confirm_manual(request, pk: int):
 @panel_staff_required
 @require_POST
 def order_cancel_panel(request, pk: int):
-    order = get_object_or_404(Order, pk=pk)
+    order = get_object_or_404(Order, pk=pk, has_products=True)
     cancel_order(order.id, mark_expired=False)
     messages.warning(
         request,
-        f"Orden {order.code} cancelada. Se repuso el stock descontado y se liberaron horarios asociados.",
+        f"Venta {order.code} cancelada. Se repuso el stock descontado al inventario.",
     )
     next_url = request.POST.get("next") or ""
     if next_url.startswith("/"):

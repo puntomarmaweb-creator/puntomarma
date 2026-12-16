@@ -181,9 +181,9 @@ Sus vistas cubren exclusivamente la operación diaria:
 2. **Área 1 — Blog (`/mi-panel/blog/`):** Buscador, filtro por estado (`publicado` / `borrador`), cambio rápido de estado en línea con HTMX, editor visual con visor en vivo y eliminación con confirmación.
 3. **Área 2 — Productos y Ventas (`/mi-panel/productos/` y `/mi-panel/ventas/`):**
    - En **Productos**: creación/edición en CLP, ajuste rápido de stock en la misma fila (`-1`, `+1` o número exacto vía HTMX), activar/desactivar visibilidad y eliminar (conservando intacto el historial de ventas pasadas gracias a snapshots en `OrderItem`).
-   - En **Ventas**: filtro por cliente, estado de pago y estado de entrega; cambio rápido de estado de despacho (`Pendiente de entrega` → `En preparación` → `Enviado / Entregado`) y cancelación con reposición de stock.
+   - En **Ventas (`/mi-panel/ventas/`)**: muestra **exclusivamente ventas de productos físicos de la tienda** (`has_products = True`, sin mezclar masajes agendados); permite filtrar por cliente, estado de pago y estado de entrega, cambiar el despacho (`Pendiente de entrega` → `En preparación` → `Enviado / Entregado`) o cancelar con reposición automática de stock.
 4. **Área 3 — Horario y Agendamientos (`/mi-panel/agendamientos/`, `/mi-panel/horario/` y `/mi-panel/servicios/`):**
-   - En **Agendamientos**: muestra por defecto únicamente las **citas pagadas** (`CONFIRMED` y `COMPLETED`), filtrables por período o fecha exacta, con botones rápidos para marcar como **Realizada** o **Cancelar liberando el bloque**.
+   - En **Agendamientos**: es el **único lugar donde se visualizan y gestionan los masajes agendados**, mostrando por defecto únicamente las **citas pagadas** (`CONFIRMED` y `COMPLETED`) junto a su código y referencia de pago, filtrables por período o fecha exacta, con botones rápidos para marcar como **Realizada** o **Cancelar liberando el bloque**.
    - En **Horario Disponible**: configuración de tramos semanales Lunes–Domingo y registro/eliminación de bloqueos de días completos, vacaciones o rangos horarios.
    - En **Servicios / Terapias**: administración de precios CLP, duración en minutos y tiempo de descanso entre citas sin necesidad de entrar al `/admin/` técnico de Django.
 
@@ -194,3 +194,4 @@ Sus vistas cubren exclusivamente la operación diaria:
 - **Datos de demostración:** `python manage.py seed_demo` (o `python manage.py seed_demo --reset-orders`) crea la cuenta `admin` / `PuntoMarma2026!`, 4 servicios, horario Lunes a Sábado, 1 bloqueo horario, 5 productos, 4 artículos con imágenes generadas por Pillow y órdenes/citas pagadas de ejemplo.
 - **Suite de pruebas automatizadas:** `.venv/bin/python manage.py test -v 2` ejecuta **13 pruebas de integración y dominio** ([`booking/tests.py`](../booking/tests.py), [`orders/tests.py`](../orders/tests.py), [`payments/tests.py`](../payments/tests.py) y [`panel/tests.py`](../panel/tests.py)).
 - **Producción en VPS Linux:** Al definir `DJANGO_DEBUG=False` en `.env`, [`config/settings.py`](../config/settings.py) activa cookies seguras HTTPS (`SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE`, `SECURE_PROXY_SSL_HEADER`) y permite conectar PostgreSQL (`DB_ENGINE=django.db.backends.postgresql`) detrás de **Gunicorn + Nginx o Caddy**.
+

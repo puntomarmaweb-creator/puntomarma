@@ -8,6 +8,13 @@
   <td>
     <strong>{{ appt.service.name }}</strong>
     <div style="font-size: 0.8rem; color: var(--color-text-muted);">{{ appt.price_snapshot|clp }}</div>
+    {% for oi in appt.order_items.all %}
+      {% if oi.order %}
+        <div style="font-size: 0.77rem; color: var(--color-text-muted);">
+          Comprobante: {{ oi.order.code }}{% if oi.order.payment_reference %} · {{ oi.order.payment_reference }}{% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
   </td>
   <td>
     <strong>{{ appt.customer_name }}</strong>
