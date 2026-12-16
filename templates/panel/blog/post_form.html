@@ -111,8 +111,7 @@
               </div>
 
               <div class="toolbar-group" style="margin-left: auto;">
-                <button type="button" class="toolbar-btn" data-editor-cmd="removeFormat" title="Limpiar formato">Limpiar</button>
-                <button type="button" class="toolbar-btn" data-editor-cmd="toggleSource" title="Ver o editar código HTML">&lt;/&gt; HTML</button>
+                <button type="button" class="toolbar-btn" data-editor-cmd="removeFormat" title="Limpiar formato">Limpiar formato</button>
               </div>
             </div>
 
@@ -125,8 +124,6 @@
 
             <textarea name="{{ form.content.html_name }}"
                       id="{{ form.content.id_for_label }}"
-                      class="editor-html-source"
-                      rows="16"
                       hidden>{{ form.content.value|default_if_none:"" }}</textarea>
           </div>
 

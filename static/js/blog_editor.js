@@ -29,7 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const initialCoverUrl = workspace.getAttribute("data-initial-cover") || "";
 
   let savedRange = null;
-  let isHtmlSourceMode = false;
   let objectCoverUrl = null;
 
   // Forzar generación de párrafos <p> al presionar Enter
@@ -83,13 +82,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function insertHtmlAtCursor(html) {
-    if (isHtmlSourceMode) {
-      const start = textarea.selectionStart || 0;
-      const end = textarea.selectionEnd || 0;
-      textarea.value = textarea.value.slice(0, start) + html + textarea.value.slice(end);
-      syncFromTextarea();
-      return;
-    }
     restoreSelection();
     const sel = window.getSelection();
     if (!sel || sel.rangeCount === 0) {
@@ -154,11 +146,6 @@ document.addEventListener("DOMContentLoaded", () => {
     updateLivePreview();
   }
 
-  function syncFromTextarea() {
-    canvas.innerHTML = textarea.value || "<p><br></p>";
-    updateLivePreview();
-  }
-
   // Inicializar contenido
   canvas.innerHTML = normalizeInitialContent(textarea.value);
   textarea.value = canvas.innerHTML;
@@ -192,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
   // Eventos de sincronización en vivo
   ["keyup", "mouseup", "focus"].forEach((evt) => canvas.addEventListener(evt, saveSelection));
   canvas.addEventListener("input", syncFromCanvas);
-  textarea.addEventListener("input", syncFromTextarea);
   titleInput?.addEventListener("input", updateLivePreview);
   excerptInput?.addEventListener("input", updateLivePreview);
   statusSelect?.addEventListener("change", updateLivePreview);
@@ -200,9 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
   coverClearCheckbox?.addEventListener("change", refreshCoverPreview);
 
   form?.addEventListener("submit", () => {
-    if (!isHtmlSourceMode) {
-      textarea.value = canvas.innerHTML.trim();
-    }
+    textarea.value = canvas.innerHTML.trim();
   });
 
   // Modos de distribución (Dividido | Solo Editor | Solo Visor)
@@ -226,24 +210,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const cmd = btn.getAttribute("data-editor-cmd");
       const val = btn.getAttribute("data-editor-val") || null;
 
-      if (cmd === "toggleSource") {
-        isHtmlSourceMode = !isHtmlSourceMode;
-        if (isHtmlSourceMode) {
-          textarea.value = canvas.innerHTML.trim();
-          canvas.hidden = true;
-          textarea.hidden = false;
-          btn.classList.add("is-active");
-        } else {
-          canvas.innerHTML = textarea.value || "<p><br></p>";
-          textarea.hidden = true;
-          canvas.hidden = false;
-          btn.classList.remove("is-active");
-        }
-        updateLivePreview();
-        return;
-      }
-
-      if (isHtmlSourceMode) return;
       restoreSelection();
 
       if (cmd === "formatBlock" && val) {
@@ -446,3 +412,4 @@ document.addEventListener("DOMContentLoaded", () => {
     closeAllModals();
   });
 });
+

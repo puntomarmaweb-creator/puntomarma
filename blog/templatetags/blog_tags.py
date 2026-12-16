@@ -10,3 +10,4 @@ register = template.Library()
 def blog_html_filter(value: str) -> str:
     """Renderiza el contenido enriquecido del artículo sanitizado de forma segura."""
     return mark_safe(sanitize_blog_html(value or ""))
+
