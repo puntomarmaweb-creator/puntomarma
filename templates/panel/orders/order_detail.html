@@ -1,0 +1,95 @@
+{% extends "panel/base_panel.html" %}
+{% load clp_tags %}
+
+{% block title %}Detalle {{ order.code }} · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="panel-header">
+  <div>
+    <h1>Orden {{ order.code }}</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">Creada el {{ order.created_at|date:"d/m/Y H:i" }}</div>
+  </div>
+  <a href="{% url 'panel:order_list' %}" class="btn btn-ghost btn-sm">← Volver a ventas</a>
+</div>
+
+<div class="split-layout">
+  <div class="form-card">
+    <h2 style="font-size: 1.2rem;">Ítems comprados / agendados</h2>
+    <ul class="summary-list">
+      {% for item in order.items.all %}
+        <li class="summary-item">
+          <div>
+            <strong>{{ item.quantity }}x {{ item.title }}</strong>
+            <div style="font-size: 0.82rem; color: var(--color-text-muted);">
+              Tipo: {{ item.get_item_type_display }} · {{ item.unit_price|clp }} c/u
+              {% if item.appointment %}
+                · Cita: <strong>{{ item.appointment.get_status_display }}</strong>
+              {% endif %}
+            </div>
+          </div>
+          <strong>{{ item.subtotal|clp }}</strong>
+        </li>
+      {% endfor %}
+    </ul>
+    <div class="summary-total">
+      <span>Total (CLP)</span>
+      <span>{{ order.total_amount|clp }}</span>
+    </div>
+
+    {% if order.notes %}
+      <div style="margin-top: 1.25rem; padding: 0.85rem; background: var(--color-surface-alt); border-radius: var(--radius-sm); font-size: 0.9rem;">
+        <strong>Notas del cliente:</strong><br>{{ order.notes }}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="form-card form-grid">
+    <h2 style="font-size: 1.2rem; margin-bottom: 0;">Cliente y gestión</h2>
+    <div style="font-size: 0.93rem;">
+      <strong>Nombre:</strong> {{ order.customer_name }}<br>
+      <strong>Email:</strong> {{ order.customer_email }}<br>
+      <strong>Teléfono:</strong> {{ order.customer_phone }}<br>
+      {% if order.shipping_address %}
+        <strong>Dirección / Retiro:</strong> {{ order.shipping_address }}<br>
+      {% endif %}
+      <strong>Estado pago:</strong> {{ order.get_status_display }}
+      {% if order.payment_provider %}({{ order.payment_provider }} · {{ order.payment_reference }}){% endif %}
+    </div>
+
+    {% if order.has_products %}
+      <form method="post" action="{% url 'panel:order_update_fulfillment' order.id %}" class="form-grid" style="border-top: 1px solid var(--color-border); padding-top: 1rem;">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.path }}">
+        <div class="form-field">
+          <label for="fulfillment_status">Actualizar estado de entrega / despacho</label>
+          <select id="fulfillment_status" name="fulfillment_status">
+            {% for val, label in fulfillment_choices %}
+              <option value="{{ val }}" {% if order.fulfillment_status == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Guardar estado de entrega</button>
+      </form>
+    {% endif %}
+
+    <div style="border-top: 1px solid var(--color-border); padding-top: 1rem; display: flex; gap: 0.65rem; flex-wrap: wrap;">
+      {% if order.status == 'PENDING' and not order.has_appointments %}
+        <form method="post" action="{% url 'panel:order_confirm_manual' order.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button type="submit" class="btn btn-primary btn-sm">Confirmar pago manual (tienda)</button>
+        </form>
+      {% endif %}
+
+      {% if order.status == 'PENDING' or order.status == 'PAID' %}
+        <form method="post" action="{% url 'panel:order_cancel' order.id %}">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.path }}">
+          <button type="submit" class="btn btn-danger btn-sm">Cancelar orden ({% if order.has_appointments %}liberar hora{% else %}reponer stock{% endif %})</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,39 @@
+<tr id="post-row-{{ post.id }}">
+  <td>
+    <strong>{{ post.title }}</strong>
+    <div style="font-size: 0.82rem; color: var(--color-text-muted);">{{ post.excerpt|truncatewords:14 }}</div>
+  </td>
+  <td>
+    {% if post.is_published %}
+      <span class="badge badge-success">Publicado</span>
+    {% else %}
+      <span class="badge badge-neutral">Borrador</span>
+    {% endif %}
+  </td>
+  <td style="font-size: 0.86rem;">
+    {% if post.published_at %}
+      Publ: {{ post.published_at|date:"d/m/Y H:i" }}
+    {% else %}
+      Creado: {{ post.created_at|date:"d/m/Y H:i" }}
+    {% endif %}
+  </td>
+  <td>
+    <div class="inline-actions">
+      <form method="post" action="{% url 'panel:post_toggle_status' post.id %}"
+            hx-post="{% url 'panel:post_toggle_status' post.id %}"
+            hx-target="#post-row-{{ post.id }}"
+            hx-swap="outerHTML">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-ghost btn-sm">
+          {% if post.is_published %}Pasar a borrador{% else %}Publicar{% endif %}
+        </button>
+      </form>
+      <a href="{% url 'panel:post_edit' post.id %}" class="btn btn-outline btn-sm">Editar</a>
+      {% if post.is_published %}
+        <a href="{{ post.get_absolute_url }}" target="_blank" class="btn btn-ghost btn-sm">Ver</a>
+      {% endif %}
+      <a href="{% url 'panel:post_delete' post.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+    </div>
+  </td>
+</tr>
+

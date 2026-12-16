@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% load clp_tags %}
+
+{% block title %}Simulador de Pago Chile · {{ order.code }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 680px;">
+    <div class="form-card">
+      <span class="badge badge-info" style="margin-bottom: 0.75rem;">Modo Desarrollo · MOCK_PAYMENT=True</span>
+      <h1 style="margin-bottom: 0.4rem;">Pasarela de Pago Simulada (Chile)</h1>
+      <p style="color: var(--color-text-muted); margin-top: 0;">
+        Simula la respuesta de <strong>Mercado Pago</strong> o <strong>Flow.cl</strong> para probar el flujo completo de stock y agendamiento.
+      </p>
+
+      <div style="background: var(--color-surface-alt); padding: 1.15rem; border-radius: var(--radius-sm); margin: 1.25rem 0;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+          <span>Orden: <strong>{{ order.code }}</strong></span>
+          <span>Cliente: <strong>{{ order.customer_name }}</strong></span>
+        </div>
+        <ul class="summary-list" style="font-size: 0.9rem;">
+          {% for item in order.items.all %}
+            <li class="summary-item" style="padding-bottom: 0.45rem;">
+              <span>{{ item.quantity }}x {{ item.title }}</span>
+              <strong>{{ item.subtotal|clp }}</strong>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="summary-total" style="font-size: 1.15rem;">
+          <span>Monto Total CLP</span>
+          <span>{{ order.total_amount|clp }}</span>
+        </div>
+      </div>
+
+      {% if order.status == 'PAID' %}
+        <div class="alert alert-success">Esta orden ya se encuentra pagada.</div>
+        <a href="{% url 'orders:detail' order.uuid %}" class="btn btn-primary" style="margin-top: 1rem;">Ver comprobante</a>
+      {% elif order.status == 'CANCELLED' or order.status == 'EXPIRED' %}
+        <div class="alert alert-warning">Esta orden está {{ order.get_status_display|lower }} y no admite nuevos intentos.</div>
+        <a href="{% url 'orders:detail' order.uuid %}" class="btn btn-ghost" style="margin-top: 1rem;">Ver orden</a>
+      {% else %}
+        <form method="post" style="display: grid; gap: 0.75rem;">
+          {% csrf_token %}
+          <button type="submit" name="outcome" value="APPROVED" class="btn btn-primary">
+            ✔ Simular Pago Aprobado ({% if order.has_appointments %}confirma y agenda la hora{% else %}descuenta stock de tienda{% endif %})
+          </button>
+          <button type="submit" name="outcome" value="PENDING" class="btn btn-ghost">
+            ⏳ Simular Pago en Espera (aún NO agenda; expira a los 15 min si no se paga)
+          </button>
+          <button type="submit" name="outcome" value="REJECTED" class="btn btn-danger">
+            ✖ Simular Pago Rechazado / Cancelado ({% if order.has_appointments %}no agenda y libera horario{% else %}cancela compra{% endif %})
+          </button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+

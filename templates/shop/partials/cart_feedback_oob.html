@@ -1,0 +1,8 @@
+<a href="{% url 'shop:cart_detail' %}" id="header-cart-pill" hx-swap-oob="true" class="cart-pill" aria-label="Ver carrito">
+  <span>Carrito</span>
+  <span class="cart-pill-count">{{ cart_count }}</span>
+</a>
+<div id="live-messages" hx-swap-oob="true" class="messages-stack">
+  <div class="alert alert-{{ feedback_level }}" role="status">{{ feedback_msg }}</div>
+</div>
+

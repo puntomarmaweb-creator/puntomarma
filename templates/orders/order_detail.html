@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% load clp_tags %}
+
+{% block title %}Orden {{ order.code }} · {{ site_brand }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container" style="max-width: 820px;">
+    <div class="form-card">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--color-border); padding-bottom: 1.15rem; margin-bottom: 1.25rem;">
+        <div>
+          <span class="eyebrow">
+            {% if order.has_appointments %}Comprobante de Agendamiento{% else %}Comprobante de Compra en Tienda{% endif %}
+          </span>
+          <h1 style="margin-bottom: 0.25rem;">Orden {{ order.code }}</h1>
+          <div style="font-size: 0.88rem; color: var(--color-text-muted);">
+            Generada el {{ order.created_at|date:"d/m/Y H:i" }}
+          </div>
+        </div>
+
+        <div style="text-align: right; display: grid; gap: 0.35rem; justify-items: end;">
+          {% if order.status == 'PAID' %}
+            <span class="badge badge-success">
+              {% if order.has_appointments %}Pagado · Hora Agendada{% else %}Pago Confirmado{% endif %}
+            </span>
+          {% elif order.status == 'PENDING' %}
+            <span class="badge badge-warning">Pendiente de Pago</span>
+          {% elif order.status == 'EXPIRED' %}
+            <span class="badge badge-neutral">Tiempo de Pago Expirado</span>
+          {% else %}
+            <span class="badge badge-danger">Cancelada</span>
+          {% endif %}
+
+          {% if order.has_products and order.fulfillment_status %}
+            <span class="badge badge-info">Entrega: {{ order.get_fulfillment_status_display }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if order.has_appointments and order.status != 'PAID' %}
+        <div class="alert alert-warning" style="margin-bottom: 1.25rem;">
+          {% if order.status == 'PENDING' %}
+            <strong>Tu hora aún NO está agendada.</strong> Debes completar el pago
+            {% if order.expires_at %}antes de las <strong>{{ order.expires_at|date:"H:i" }} hrs</strong>{% endif %}
+            para confirmar tu cita. Si no se paga a tiempo, el horario se libera automáticamente.
+          {% else %}
+            <strong>Esta reserva no fue concretada.</strong> Como el pago no se aprobó, la hora quedó libre. Puedes elegir un nuevo horario cuando gustes.
+          {% endif %}
+        </div>
+      {% elif order.has_appointments and order.status == 'PAID' %}
+        <div class="alert alert-success" style="margin-bottom: 1.25rem;">
+          <strong>¡Tu sesión ha quedado oficialmente agendada!</strong> Te esperamos en la fecha y horario indicados abajo.
+        </div>
+      {% endif %}
+
+      <div class="form-grid-2" style="margin-bottom: 1.5rem; font-size: 0.93rem;">
+        <div>
+          <strong>Cliente:</strong> {{ order.customer_name }}<br>
+          <strong>Email:</strong> {{ order.customer_email }}<br>
+          <strong>Teléfono:</strong> {{ order.customer_phone }}
+        </div>
+        <div>
+          {% if order.shipping_address %}
+            <strong>Entrega / Retiro:</strong> {{ order.shipping_address }}<br>
+          {% endif %}
+          {% if order.payment_reference %}
+            <strong>Referencia pago:</strong> {{ order.payment_reference }}<br>
+          {% endif %}
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.15rem;">Detalle</h3>
+      <ul class="summary-list">
+        {% for item in order.items.all %}
+          <li class="summary-item">
+            <div>
+              <strong>{{ item.quantity }}x {{ item.title }}</strong>
+              {% if item.appointment %}
+                <div style="font-size: 0.83rem; color: var(--color-text-muted);">
+                  Estado de agenda:
+                  {% if item.appointment.status == 'CONFIRMED' or item.appointment.status == 'COMPLETED' %}
+                    <strong style="color: var(--color-success);">{{ item.appointment.get_status_display }}</strong>
+                  {% elif item.appointment.status == 'PENDING_PAYMENT' %}
+                    <strong style="color: var(--color-warning);">Sin agendar (esperando pago)</strong>
+                  {% else %}
+                    <strong style="color: var(--color-danger);">No agendada ({{ item.appointment.get_status_display }})</strong>
+                  {% endif %}
+                  · Horario: {{ item.appointment.start_time|time:"H:i" }} - {{ item.appointment.end_time|time:"H:i" }}
+                </div>
+              {% endif %}
+            </div>
+            <strong>{{ item.subtotal|clp }}</strong>
+          </li>
+        {% endfor %}
+      </ul>
+
+      <div class="summary-total">
+        <span>Total (CLP)</span>
+        <span>{{ order.total_amount|clp }}</span>
+      </div>
+
+      <div style="margin-top: 1.5rem; display: flex; gap: 0.85rem; flex-wrap: wrap;">
+        {% if order.is_payable %}
+          <a href="{% url 'payments:start' order.uuid %}" class="btn btn-primary">
+            {% if order.has_appointments %}Pagar ahora para confirmar hora →{% else %}Completar pago ahora →{% endif %}
+          </a>
+        {% endif %}
+        <a href="{% url 'core:home' %}" class="btn btn-ghost">Volver al inicio</a>
+        {% if order.has_appointments and not order.is_payable and order.status != 'PAID' %}
+          <a href="{% url 'booking:page' %}" class="btn btn-primary">Elegir nuevo horario</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

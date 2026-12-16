@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acceso Restringido · {{ site_brand }}</title>
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+</head>
+<body style="justify-content: center; align-items: center; padding: 1.5rem;">
+  <main style="width: 100%; max-width: 460px; flex: 0;">
+    <div class="form-card" style="text-align: center;">
+      <h1 style="font-size: 1.5rem;">Permiso insuficiente (403)</h1>
+      <p style="color: var(--color-text-muted);">
+        Tu cuenta actual no tiene permisos de staff/administradora para acceder a <code>/mi-panel/</code>.
+      </p>
+      <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+        <form method="post" action="{% url 'panel:logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary">Cambiar de usuario</button>
+        </form>
+        <a href="{% url 'core:home' %}" class="btn btn-ghost">Ir al inicio</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,187 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Horario Disponible y Bloqueos · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="subnav-tabs">
+  <a href="{% url 'panel:appointment_list' %}" class="subnav-tab">Agendamientos</a>
+  <a href="{% url 'panel:schedule' %}" class="subnav-tab is-active">Horario Disponible y Bloqueos</a>
+  <a href="{% url 'panel:service_list' %}" class="subnav-tab">Servicios / Terapias</a>
+</div>
+
+<div class="panel-header">
+  <div>
+    <h1>3. Horario Disponible y Bloqueos</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">
+      Define tus franjas semanales habituales y bloquea días libres, vacaciones o rangos horarios puntuales.
+    </div>
+  </div>
+</div>
+
+<div class="split-layout">
+  <!-- Columna Izquierda: Horario Semanal Recurrente -->
+  <div style="display: grid; gap: 1.25rem;">
+    <div class="form-card">
+      <h2 style="font-size: 1.2rem;">Agregar franja semanal recurrente</h2>
+      {% if avail_form.non_field_errors %}
+        <div class="alert alert-danger" style="margin-bottom: 1rem;">{{ avail_form.non_field_errors|join:", " }}</div>
+      {% endif %}
+      <form method="post" class="form-grid">
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="weekly">
+        <div class="form-field">
+          <label for="{{ avail_form.weekday.id_for_label }}">Día de la semana</label>
+          {{ avail_form.weekday }}
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="{{ avail_form.start_time.id_for_label }}">Hora inicio</label>
+            {{ avail_form.start_time }}
+            {% if avail_form.start_time.errors %}<div class="field-error">{{ avail_form.start_time.errors|join:", " }}</div>{% endif %}
+          </div>
+          <div class="form-field">
+            <label for="{{ avail_form.end_time.id_for_label }}">Hora término</label>
+            {{ avail_form.end_time }}
+            {% if avail_form.end_time.errors %}<div class="field-error">{{ avail_form.end_time.errors|join:", " }}</div>{% endif %}
+          </div>
+        </div>
+        <label class="checkbox-row">
+          {{ avail_form.is_active }}
+          <span>Franja activa</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-sm">+ Guardar franja semanal</button>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Día</th>
+            <th>Tramos configurados</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for day in grouped_days %}
+            <tr>
+              <td style="width: 120px;"><strong>{{ day.label }}</strong></td>
+              <td>
+                {% if day.slots %}
+                  <div style="display: grid; gap: 0.45rem;">
+                    {% for slot in day.slots %}
+                      <div class="inline-actions" style="justify-content: space-between; background: var(--color-surface-alt); padding: 0.4rem 0.65rem; border-radius: var(--radius-sm);">
+                        <span>
+                          <strong>{{ slot.start_time|time:"H:i" }} - {{ slot.end_time|time:"H:i" }}</strong>
+                          {% if slot.is_active %}
+                            <span class="badge badge-success">Activo</span>
+                          {% else %}
+                            <span class="badge badge-neutral">Inactivo</span>
+                          {% endif %}
+                        </span>
+                        <span class="inline-actions">
+                          <form method="post" action="{% url 'panel:weekly_slot_toggle' slot.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-ghost btn-sm">
+                              {% if slot.is_active %}Pausar{% else %}Activar{% endif %}
+                            </button>
+                          </form>
+                          <form method="post" action="{% url 'panel:weekly_slot_delete' slot.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">Quitar</button>
+                          </form>
+                        </span>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% else %}
+                  <span style="color: var(--color-text-muted); font-size: 0.86rem;">Sin atención configurada</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Columna Derecha: Bloqueos Puntuales / Vacaciones -->
+  <div style="display: grid; gap: 1.25rem;">
+    <div class="form-card">
+      <h2 style="font-size: 1.2rem;">Bloquear fecha, vacaciones o rango horario</h2>
+      {% if block_form.non_field_errors %}
+        <div class="alert alert-danger" style="margin-bottom: 1rem;">{{ block_form.non_field_errors|join:", " }}</div>
+      {% endif %}
+      <form method="post" class="form-grid">
+        {% csrf_token %}
+        <input type="hidden" name="form_type" value="block">
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="{{ block_form.start_date.id_for_label }}">Fecha inicio</label>
+            {{ block_form.start_date }}
+            {% if block_form.start_date.errors %}<div class="field-error">{{ block_form.start_date.errors|join:", " }}</div>{% endif %}
+          </div>
+          <div class="form-field">
+            <label for="{{ block_form.end_date.id_for_label }}">Fecha término (opcional)</label>
+            {{ block_form.end_date }}
+            {% if block_form.end_date.errors %}<div class="field-error">{{ block_form.end_date.errors|join:", " }}</div>{% endif %}
+          </div>
+        </div>
+
+        <label class="checkbox-row" style="cursor: pointer;">
+          {{ block_form.is_full_day }}
+          <span>Bloquear día(s) completo(s)</span>
+        </label>
+
+        <div class="form-grid-2" data-block-time-fields>
+          <div class="form-field">
+            <label for="{{ block_form.start_time.id_for_label }}">Hora inicio bloqueo</label>
+            {{ block_form.start_time }}
+          </div>
+          <div class="form-field">
+            <label for="{{ block_form.end_time.id_for_label }}">Hora término bloqueo</label>
+            {{ block_form.end_time }}
+            {% if block_form.end_time.errors %}<div class="field-error">{{ block_form.end_time.errors|join:", " }}</div>{% endif %}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="{{ block_form.reason.id_for_label }}">Motivo</label>
+          {{ block_form.reason }}
+        </div>
+
+        <button type="submit" class="btn btn-accent btn-sm">+ Registrar bloqueo</button>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Bloqueos activos / próximos</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for block in blocked_slots %}
+            <tr>
+              <td>
+                <strong>{{ block }}</strong>
+              </td>
+              <td style="text-align: right;">
+                <form method="post" action="{% url 'panel:blocked_slot_delete' block.id %}">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-danger btn-sm">Quitar bloqueo</button>
+                </form>
+              </td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="2" style="color: var(--color-text-muted);">No hay bloqueos próximos registrados.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

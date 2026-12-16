@@ -1,0 +1,138 @@
+{% extends "panel/base_panel.html" %}
+{% load clp_tags %}
+
+{% block title %}Resumen Operativo · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="panel-header">
+  <div>
+    <h1>Resumen Operativo</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">Hoy: {{ today|date:"l d \d\e F, Y" }}</div>
+  </div>
+  <div class="inline-actions">
+    <a href="{% url 'panel:post_create' %}" class="btn btn-outline btn-sm">+ Nuevo artículo</a>
+    <a href="{% url 'panel:product_create' %}" class="btn btn-outline btn-sm">+ Nuevo producto</a>
+    <a href="{% url 'panel:schedule' %}" class="btn btn-primary btn-sm">Configurar horario</a>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-label">Próximas citas confirmadas</div>
+    <div class="kpi-value">{{ kpis.confirmed_upcoming_count }}</div>
+    <a href="{% url 'panel:appointment_list' %}" style="font-size: 0.85rem;">Ver agendamientos →</a>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Ventas por preparar / entregar</div>
+    <div class="kpi-value">{{ kpis.pending_delivery_count }}</div>
+    <a href="{% url 'panel:order_list' %}?estado=PAID" style="font-size: 0.85rem;">Gestionar entregas →</a>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Órdenes pagadas totales</div>
+    <div class="kpi-value">{{ kpis.paid_orders_count }}</div>
+    <a href="{% url 'panel:order_list' %}" style="font-size: 0.85rem;">Historial de ventas →</a>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">Artículos del Blog</div>
+    <div class="kpi-value">{{ kpis.published_posts_count }} <small style="font-size: 0.9rem; font-weight: 400; color: var(--color-text-muted);">publ. ({{ kpis.draft_posts_count }} borr.)</small></div>
+    <a href="{% url 'panel:post_list' %}" style="font-size: 0.85rem;">Administrar blog →</a>
+  </div>
+</div>
+
+<div class="split-layout">
+  <div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+      <h2 style="font-size: 1.2rem; margin: 0;">Próximas citas confirmadas</h2>
+      <a href="{% url 'panel:appointment_list' %}" style="font-size: 0.86rem;">Ver todas</a>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Fecha / Hora</th>
+            <th>Cliente</th>
+            <th>Terapia</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for appt in upcoming_appointments %}
+            <tr>
+              <td>
+                <strong>{{ appt.date|date:"d/m/Y" }}</strong><br>
+                <span style="color: var(--color-text-muted);">{{ appt.start_time|time:"H:i" }} - {{ appt.end_time|time:"H:i" }}</span>
+              </td>
+              <td>
+                {{ appt.customer_name }}<br>
+                <small style="color: var(--color-text-muted);">{{ appt.customer_phone }}</small>
+              </td>
+              <td>{{ appt.service.name }}</td>
+            </tr>
+          {% empty %}
+            <tr><td colspan="3" style="color: var(--color-text-muted);">Sin citas próximas confirmadas.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="display: grid; gap: 1.5rem;">
+    <div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+        <h2 style="font-size: 1.2rem; margin: 0;">Pedidos pendientes de entrega</h2>
+        <a href="{% url 'panel:order_list' %}" style="font-size: 0.86rem;">Ir a ventas</a>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Orden</th>
+              <th>Cliente</th>
+              <th>Monto</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in pending_fulfillment_orders %}
+              <tr>
+                <td><a href="{% url 'panel:order_detail' order.pk %}"><strong>{{ order.code }}</strong></a></td>
+                <td>{{ order.customer_name }}</td>
+                <td>{{ order.total_amount|clp }}</td>
+                <td><span class="badge badge-warning">{{ order.get_fulfillment_status_display }}</span></td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" style="color: var(--color-text-muted);">Todos los pedidos pagados están al día.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    {% if low_stock_products %}
+      <div>
+        <h2 style="font-size: 1.15rem; margin-bottom: 0.65rem;">Alerta de stock bajo (≤ 3 unid.)</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Stock</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for prod in low_stock_products %}
+                <tr>
+                  <td>{{ prod.name }}</td>
+                  <td><span class="badge badge-danger">{{ prod.stock }} unid.</span></td>
+                  <td><a href="{% url 'panel:product_list' %}" class="btn btn-ghost btn-sm">Ajustar</a></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+

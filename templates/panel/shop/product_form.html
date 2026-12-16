@@ -1,0 +1,35 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}{% if is_edit %}Editar Producto{% else %}Nuevo Producto{% endif %} · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="panel-header">
+  <h1>{% if is_edit %}Editar producto: {{ product.name }}{% else %}Crear nuevo producto{% endif %}</h1>
+  <a href="{% url 'panel:product_list' %}" class="btn btn-ghost btn-sm">← Volver a productos</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="form-card form-grid" style="max-width: 760px;">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="form-field">
+      {% if field.field.widget.input_type == 'checkbox' %}
+        <label class="checkbox-row" style="cursor: pointer;">
+          {{ field }}
+          <span>{{ field.label }}</span>
+        </label>
+      {% else %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+      {% endif %}
+      {% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}
+      {% if field.errors %}<div class="field-error">{{ field.errors|join:", " }}</div>{% endif %}
+    </div>
+  {% endfor %}
+
+  <div class="inline-actions" style="padding-top: 0.5rem;">
+    <button type="submit" class="btn btn-primary">Guardar producto</button>
+    <a href="{% url 'panel:product_list' %}" class="btn btn-ghost">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
+

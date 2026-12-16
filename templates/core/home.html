@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% load clp_tags %}
+
+{% block title %}{{ site_brand }} · Masajes Terapéuticos, Bienestar y Tienda en Chile{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Terapia Corporal &amp; Autocuidado</span>
+      <h1>Equilibrio físico y calma profunda en cada sesión</h1>
+      <p class="hero-lead">
+        Masajes terapéuticos personalizados inspirados en puntos Marma, liberación miofascial
+        y aromaterapia natural. Reserva tu hora online y complementa tu descanso en casa.
+      </p>
+      <div class="hero-actions">
+        <a href="{% url 'booking:page' %}" class="btn btn-primary">Agendar mi sesión</a>
+        <a href="{% url 'shop:list' %}" class="btn btn-outline">Explorar productos</a>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Pilares de atención">
+      <h3 style="margin-bottom: 0.5rem;">Atención consciente y personalizada</h3>
+      <p style="margin: 0; color: var(--color-text-muted); font-size: 0.94rem;">
+        Cada sesión contempla evaluación breve inicial y tiempo de descanso real entre pacientes.
+      </p>
+      <ul class="feature-list">
+        <li>
+          <span aria-hidden="true">✔</span>
+          <span><strong>Reserva en tiempo real:</strong> elige día y bloque disponible con confirmación inmediata.</span>
+        </li>
+        <li>
+          <span aria-hidden="true">✔</span>
+          <span><strong>Aceites y botánica natural:</strong> productos seleccionados para prolongar el bienestar.</span>
+        </li>
+        <li>
+          <span aria-hidden="true">✔</span>
+          <span><strong>Reserva con pago online en CLP:</strong> tu sesión queda confirmada de inmediato al aprobarse el pago.</span>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Agenda Abierta</span>
+        <h2>Servicios Terapéuticos Destacados</h2>
+        <p class="section-subtitle">Elige la terapia que tu cuerpo necesita hoy y reserva tu bloque horario.</p>
+      </div>
+      <a href="{% url 'booking:page' %}" class="btn btn-outline btn-sm">Ver agenda completa</a>
+    </div>
+
+    {% if featured_services %}
+      <div class="grid-3">
+        {% for service in featured_services %}
+          <article class="card">
+            <div class="card-media">
+              {% if service.image %}
+                <img src="{{ service.image.url }}" alt="{{ service.name }}">
+              {% else %}
+                <span>✦ {{ service.name }}</span>
+              {% endif %}
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="badge badge-info">{{ service.duration_minutes }} min</span>
+              </div>
+              <h3 class="card-title">{{ service.name }}</h3>
+              <p class="card-text">{{ service.description|truncatewords:26 }}</p>
+              <div class="card-footer">
+                <span class="price-tag">{{ service.price|clp }}</span>
+                <a href="{% url 'booking:page' %}?servicio={{ service.slug }}" class="btn btn-primary btn-sm">Agendar hora</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: var(--color-text-muted);">Pronto publicaremos nuestras terapias disponibles.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Tienda de Bienestar</span>
+        <h2>Productos para tu Ritual en Casa</h2>
+        <p class="section-subtitle">Aceites terapéuticos, guateros de semillas y aromaterapia artesanal.</p>
+      </div>
+      <a href="{% url 'shop:list' %}" class="btn btn-outline btn-sm">Ir a la tienda</a>
+    </div>
+
+    {% if featured_products %}
+      <div class="grid-4">
+        {% for product in featured_products %}
+          <article class="card">
+            <a href="{{ product.get_absolute_url }}" class="card-media">
+              {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+              {% else %}
+                <span>{{ product.name }}</span>
+              {% endif %}
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                {% if product.in_stock %}
+                  <span class="badge badge-success">Stock: {{ product.stock }}</span>
+                {% else %}
+                  <span class="badge badge-neutral">Agotado</span>
+                {% endif %}
+              </div>
+              <h3 class="card-title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+              <p class="card-text">{{ product.description|truncatewords:18 }}</p>
+              <div class="card-footer">
+                <span class="price-tag">{{ product.price|clp }}</span>
+                {% if product.in_stock %}
+                  <form method="post" action="{% url 'shop:cart_add' product.id %}"
+                        hx-post="{% url 'shop:cart_add' product.id %}"
+                        hx-swap="none">
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+                    <input type="hidden" name="next" value="{{ request.path }}">
+                    <button type="submit" class="btn btn-accent btn-sm">Agregar</button>
+                  </form>
+                {% else %}
+                  <span class="badge badge-neutral">Sin stock</span>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: var(--color-text-muted);">Pronto incorporaremos productos a nuestra tienda.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Lecturas &amp; Autocuidado</span>
+        <h2>Últimos Artículos del Blog</h2>
+        <p class="section-subtitle">Consejos prácticos sobre descanso, postura, respiración y salud integral.</p>
+      </div>
+      <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">Ver todos los artículos</a>
+    </div>
+
+    {% if latest_posts %}
+      <div class="grid-3">
+        {% for post in latest_posts %}
+          <article class="card">
+            <a href="{{ post.get_absolute_url }}" class="card-media">
+              {% if post.cover_image %}
+                <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
+              {% else %}
+                <span>Lectura · {{ site_brand }}</span>
+              {% endif %}
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>{{ post.published_at|default:post.created_at|date:"d \d\e F, Y" }}</span>
+              </div>
+              <h3 class="card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+              <p class="card-text">{{ post.excerpt|truncatewords:24 }}</p>
+              <div class="card-footer">
+                <a href="{{ post.get_absolute_url }}" class="btn btn-ghost btn-sm">Leer artículo →</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: var(--color-text-muted);">Aún no hay artículos publicados.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

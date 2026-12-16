@@ -1,0 +1,28 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}{% if is_edit %}Editar Artículo{% else %}Nuevo Artículo{% endif %} · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="panel-header">
+  <h1>{% if is_edit %}Editar artículo: {{ post.title }}{% else %}Crear nuevo artículo{% endif %}</h1>
+  <a href="{% url 'panel:post_list' %}" class="btn btn-ghost btn-sm">← Volver al listado</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="form-card form-grid" style="max-width: 840px;">
+  {% csrf_token %}
+  {% for field in form %}
+    <div class="form-field">
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}
+      {% if field.errors %}<div class="field-error">{{ field.errors|join:", " }}</div>{% endif %}
+    </div>
+  {% endfor %}
+
+  <div class="inline-actions" style="padding-top: 0.5rem;">
+    <button type="submit" class="btn btn-primary">Guardar artículo</button>
+    <a href="{% url 'panel:post_list' %}" class="btn btn-ghost">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
+

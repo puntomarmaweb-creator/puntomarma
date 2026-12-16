@@ -1,0 +1,6 @@
+Django>=5.1,<5.3
+Pillow>=10.4
+gunicorn>=22.0
+# Para producción con PostgreSQL en VPS Linux:
+# psycopg[binary]>=3.2
+

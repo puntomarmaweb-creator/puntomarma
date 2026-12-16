@@ -1,0 +1,71 @@
+{% load static clp_tags %}<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site_brand }} · Terapias &amp; Bienestar{% endblock %}</title>
+  <meta name="description" content="{{ site_tagline }}">
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{% url 'core:home' %}" class="brand-logo">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>{{ site_brand }}</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="{% url 'core:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">Inicio</a>
+        <a href="{% url 'booking:page' %}" class="nav-link {% if request.resolver_match.app_name == 'booking' %}is-active{% endif %}">Agendar Hora</a>
+        <a href="{% url 'shop:list' %}" class="nav-link {% if request.resolver_match.app_name == 'shop' and request.resolver_match.url_name != 'cart_detail' %}is-active{% endif %}">Tienda</a>
+        <a href="{% url 'blog:list' %}" class="nav-link {% if request.resolver_match.app_name == 'blog' %}is-active{% endif %}">Blog</a>
+
+        <a href="{% url 'shop:cart_detail' %}" id="header-cart-pill" class="cart-pill" aria-label="Ver carrito">
+          <span>Carrito</span>
+          <span class="cart-pill-count">{{ cart_count }}</span>
+        </a>
+
+        {% if request.user.is_authenticated and request.user.is_staff %}
+          <a href="{% url 'panel:dashboard' %}" class="btn btn-outline btn-sm">Mi Panel</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="live-messages" class="messages-stack">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>{{ site_brand }}</strong>
+        <p style="margin: 0.35rem 0 0; max-width: 44ch;">{{ site_tagline }}</p>
+      </div>
+      <div>
+        <p style="margin: 0;">
+          <a href="{% url 'booking:page' %}">Agendar terapia</a> ·
+          <a href="{% url 'shop:list' %}">Tienda bienestar</a> ·
+          <a href="{% url 'blog:list' %}">Artículos</a> ·
+          <a href="{% url 'panel:dashboard' %}">Acceso administradora</a>
+        </p>
+        <p style="margin: 0.45rem 0 0; opacity: 0.78;">Precios expresados en pesos chilenos (CLP).</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
+

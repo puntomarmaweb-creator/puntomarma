@@ -1,0 +1,69 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Agendamientos · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="subnav-tabs">
+  <a href="{% url 'panel:appointment_list' %}" class="subnav-tab is-active">Agendamientos</a>
+  <a href="{% url 'panel:schedule' %}" class="subnav-tab">Horario Disponible y Bloqueos</a>
+  <a href="{% url 'panel:service_list' %}" class="subnav-tab">Servicios / Terapias</a>
+</div>
+
+<div class="panel-header">
+  <div>
+    <h1>3. Agendamientos Confirmados (Pagados)</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">
+      Solo las sesiones con pago aprobado quedan agendadas. Desde aquí puedes filtrar por fecha, marcar realizadas o cancelar liberando el bloque.
+    </div>
+  </div>
+</div>
+
+<form method="get" class="filter-bar">
+  <div class="form-field" style="min-width: 165px;">
+    <label for="alcance">Período</label>
+    <select id="alcance" name="alcance">
+      <option value="proximas" {% if scope == 'proximas' %}selected{% endif %}>Desde hoy en adelante</option>
+      <option value="hoy" {% if scope == 'hoy' %}selected{% endif %}>Solo hoy ({{ today|date:"d/m" }})</option>
+      <option value="todas" {% if scope == 'todas' %}selected{% endif %}>Todo el historial</option>
+    </select>
+  </div>
+  <div class="form-field" style="min-width: 170px;">
+    <label for="fecha">Fecha específica</label>
+    <input type="date" id="fecha" name="fecha" value="{{ date_filter }}">
+  </div>
+  <div class="form-field" style="min-width: 215px;">
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado">
+      <option value="" {% if not status_filter %}selected{% endif %}>Agendadas (Confirmadas y Realizadas)</option>
+      <option value="CONFIRMED" {% if status_filter == 'CONFIRMED' %}selected{% endif %}>Solo Confirmadas</option>
+      <option value="COMPLETED" {% if status_filter == 'COMPLETED' %}selected{% endif %}>Solo Realizadas</option>
+      <option value="PENDING_PAYMENT" {% if status_filter == 'PENDING_PAYMENT' %}selected{% endif %}>En checkout sin pagar (retención 15m)</option>
+      <option value="CANCELLED" {% if status_filter == 'CANCELLED' %}selected{% endif %}>Canceladas / Expiradas</option>
+      <option value="TODOS" {% if status_filter == 'TODOS' %}selected{% endif %}>Todos los registros</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-outline btn-sm">Filtrar</button>
+  <a href="{% url 'panel:appointment_list' %}" class="btn btn-ghost btn-sm">Restablecer</a>
+</form>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Fecha / Horario</th>
+        <th>Servicio</th>
+        <th>Cliente</th>
+        <th>Estado</th>
+        <th>Acciones Operativas</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for appt in appointments %}
+        {% include "panel/booking/partials/appointment_row.html" %}
+      {% empty %}
+        <tr><td colspan="5" style="color: var(--color-text-muted);">No hay agendamientos para el filtro seleccionado.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

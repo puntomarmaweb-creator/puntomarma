@@ -1,0 +1,69 @@
+{% extends "panel/base_panel.html" %}
+{% load clp_tags %}
+
+{% block title %}Servicios Terapéuticos · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="subnav-tabs">
+  <a href="{% url 'panel:appointment_list' %}" class="subnav-tab">Agendamientos</a>
+  <a href="{% url 'panel:schedule' %}" class="subnav-tab">Horario Disponible y Bloqueos</a>
+  <a href="{% url 'panel:service_list' %}" class="subnav-tab is-active">Servicios / Terapias</a>
+</div>
+
+<div class="panel-header">
+  <div>
+    <h1>Servicios Terapéuticos</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">
+      Configura duración, minutos de descanso entre citas y tarifas en CLP.
+    </div>
+  </div>
+  <a href="{% url 'panel:service_create' %}" class="btn btn-primary">+ Nuevo servicio</a>
+</div>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Servicio</th>
+        <th>Duración + Descanso</th>
+        <th>Precio (CLP)</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for svc in services %}
+        <tr>
+          <td>
+            <strong>{{ svc.name }}</strong>
+            <div style="font-size: 0.82rem; color: var(--color-text-muted);">{{ svc.description|truncatewords:14 }}</div>
+          </td>
+          <td>{{ svc.duration_minutes }} min + {{ svc.buffer_minutes }} min descanso</td>
+          <td><strong>{{ svc.price|clp }}</strong></td>
+          <td>
+            {% if svc.is_active %}
+              <span class="badge badge-success">Activo</span>
+            {% else %}
+              <span class="badge badge-neutral">Inactivo</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="inline-actions">
+              <form method="post" action="{% url 'panel:service_toggle_active' svc.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-ghost btn-sm">
+                  {% if svc.is_active %}Desactivar{% else %}Activar{% endif %}
+                </button>
+              </form>
+              <a href="{% url 'panel:service_edit' svc.id %}" class="btn btn-outline btn-sm">Editar</a>
+            </div>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" style="color: var(--color-text-muted);">No hay servicios registrados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

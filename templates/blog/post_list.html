@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Blog de Bienestar · {{ site_brand }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Blog &amp; Recursos</span>
+        <h1>Artículos sobre Terapia Corporal y Autocuidado</h1>
+        <p class="section-subtitle">Guías breves y reflexiones para acompañar tu bienestar cotidiano.</p>
+      </div>
+    </div>
+
+    {% if posts %}
+      <div class="grid-3">
+        {% for post in posts %}
+          <article class="card">
+            <a href="{{ post.get_absolute_url }}" class="card-media">
+              {% if post.cover_image %}
+                <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
+              {% else %}
+                <span>✦ {{ site_brand }}</span>
+              {% endif %}
+            </a>
+            <div class="card-body">
+              <div class="card-meta">
+                <span>{{ post.published_at|default:post.created_at|date:"d/m/Y" }}</span>
+              </div>
+              <h2 class="card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+              <p class="card-text">{{ post.excerpt }}</p>
+              <div class="card-footer">
+                <a href="{{ post.get_absolute_url }}" class="btn btn-outline btn-sm">Leer completo</a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if page_obj.paginator.num_pages > 1 %}
+        <nav aria-label="Paginación de artículos" style="margin-top: 2rem; display: flex; gap: 0.75rem; justify-content: center;">
+          {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-ghost btn-sm">← Anterior</a>
+          {% endif %}
+          <span class="btn btn-ghost btn-sm" style="cursor: default;">
+            Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+          </span>
+          {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="btn btn-ghost btn-sm">Siguiente →</a>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <div class="form-card">
+        <p style="margin: 0;">Pronto compartiremos nuevos artículos en nuestro blog.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

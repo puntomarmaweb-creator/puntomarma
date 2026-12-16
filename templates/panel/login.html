@@ -1,0 +1,55 @@
+{% load static %}<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ingresar a Mi Panel · {{ site_brand }}</title>
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+</head>
+<body style="justify-content: center; align-items: center; padding: 1.5rem;">
+  <main style="width: 100%; max-width: 420px; flex: 0;">
+    <div class="form-card">
+      <div style="text-align: center; margin-bottom: 1.35rem;">
+        <span class="brand-mark" style="margin-bottom: 0.6rem;">✦</span>
+        <h1 style="font-size: 1.5rem; margin-bottom: 0.2rem;">{{ site_brand }} · Mi Panel</h1>
+        <p style="margin: 0; color: var(--color-text-muted); font-size: 0.9rem;">
+          Acceso exclusivo para administración operativa
+        </p>
+      </div>
+
+      {% if messages %}
+        <div class="messages-stack">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger" style="margin-bottom: 1rem;">
+          {{ form.non_field_errors|join:", " }}
+        </div>
+      {% endif %}
+
+      <form method="post" class="form-grid">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <div class="form-field">
+          <label for="id_username">Usuario</label>
+          {{ form.username }}
+        </div>
+        <div class="form-field">
+          <label for="id_password">Contraseña</label>
+          {{ form.password }}
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Ingresar al panel</button>
+      </form>
+
+      <p style="text-align: center; margin: 1.15rem 0 0; font-size: 0.88rem;">
+        <a href="{% url 'core:home' %}">← Volver al sitio público</a>
+      </p>
+    </div>
+  </main>
+</body>
+</html>
+

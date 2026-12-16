@@ -1,0 +1,75 @@
+{% load static clp_tags %}<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mi Panel Operativo · {{ site_brand }}{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <script src="{% static 'js/app.js' %}" defer></script>
+</head>
+<body>
+  <div class="panel-shell">
+    <aside class="panel-sidebar" aria-label="Menú operativo">
+      <div>
+        <a href="{% url 'panel:dashboard' %}" class="panel-brand">
+          ✦ {{ site_brand }}
+          <small>Panel Operativo Diario</small>
+        </a>
+      </div>
+
+      <nav class="panel-nav">
+        <a href="{% url 'panel:dashboard' %}" class="{% if nav_section == 'dashboard' %}is-active{% endif %}">
+          Resumen diario
+        </a>
+
+        <div class="panel-nav-group-title">1. Blog</div>
+        <a href="{% url 'panel:post_list' %}" class="{% if nav_section == 'blog' %}is-active{% endif %}">
+          Artículos del Blog
+        </a>
+
+        <div class="panel-nav-group-title">2. Productos y Ventas</div>
+        <a href="{% url 'panel:product_list' %}" class="{% if request.resolver_match.url_name == 'product_list' or request.resolver_match.url_name == 'product_create' or request.resolver_match.url_name == 'product_edit' %}is-active{% endif %}">
+          Productos y Stock
+        </a>
+        <a href="{% url 'panel:order_list' %}" class="{% if request.resolver_match.url_name == 'order_list' or request.resolver_match.url_name == 'order_detail' %}is-active{% endif %}">
+          Ventas y Entregas
+        </a>
+
+        <div class="panel-nav-group-title">3. Horario y Agendamientos</div>
+        <a href="{% url 'panel:appointment_list' %}" class="{% if request.resolver_match.url_name == 'appointment_list' %}is-active{% endif %}">
+          Agendamientos
+        </a>
+        <a href="{% url 'panel:schedule' %}" class="{% if request.resolver_match.url_name == 'schedule' %}is-active{% endif %}">
+          Horario Disponible
+        </a>
+        <a href="{% url 'panel:service_list' %}" class="{% if request.resolver_match.url_name == 'service_list' or request.resolver_match.url_name == 'service_create' or request.resolver_match.url_name == 'service_edit' %}is-active{% endif %}">
+          Servicios / Terapias
+        </a>
+      </nav>
+
+      <div class="panel-sidebar-footer">
+        <div>Sesión: <strong>{{ request.user.get_full_name|default:request.user.username }}</strong></div>
+        <a href="{% url 'core:home' %}" target="_blank" rel="noopener">↗ Ver sitio público</a>
+        <form method="post" action="{% url 'panel:logout' %}" style="margin-top: 0.25rem;">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost btn-sm" style="width: 100%;">Cerrar sesión</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="panel-main">
+      {% if messages %}
+        <div class="messages-stack" style="margin-top: 0;">
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>
+

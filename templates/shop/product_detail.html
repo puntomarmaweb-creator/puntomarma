@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% load clp_tags %}
+
+{% block title %}{{ product.name }} · Tienda {{ site_brand }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <p style="margin-bottom: 1.25rem;"><a href="{% url 'shop:list' %}">← Volver a la tienda</a></p>
+
+    <div class="split-layout">
+      <div class="card">
+        <div class="card-media" style="aspect-ratio: 4 / 3;">
+          {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+          {% else %}
+            <span style="font-size: 1.4rem;">{{ product.name }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div style="margin-bottom: 0.75rem;">
+          {% if product.in_stock %}
+            <span class="badge badge-success">En stock ({{ product.stock }} unidades disponibles)</span>
+          {% else %}
+            <span class="badge badge-danger">Producto agotado temporalmente</span>
+          {% endif %}
+        </div>
+
+        <h1 style="margin-bottom: 0.5rem;">{{ product.name }}</h1>
+        <p class="price-tag" style="font-size: 1.65rem; margin: 0.5rem 0 1.25rem;">{{ product.price|clp }}</p>
+
+        <div style="color: var(--color-text-muted); margin-bottom: 1.5rem;">
+          {{ product.description|linebreaks }}
+        </div>
+
+        {% if product.in_stock %}
+          <form method="post" action="{% url 'shop:cart_add' product.id %}" style="display: flex; gap: 0.85rem; align-items: flex-end; flex-wrap: wrap;">
+            {% csrf_token %}
+            <div class="form-field" style="width: 110px;">
+              <label for="qty-input">Cantidad</label>
+              <input id="qty-input" type="number" name="quantity" value="1" min="1" max="{{ product.stock }}">
+            </div>
+            <button type="submit" class="btn btn-primary">Agregar al carrito</button>
+          </form>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if related_products %}
+      <div style="margin-top: 3rem;">
+        <h2 style="margin-bottom: 1.25rem;">También te puede interesar</h2>
+        <div class="grid-3">
+          {% for item in related_products %}
+            <article class="card">
+              <div class="card-body">
+                <h3 class="card-title"><a href="{{ item.get_absolute_url }}">{{ item.name }}</a></h3>
+                <p class="card-text">{{ item.description|truncatewords:16 }}</p>
+                <div class="card-footer">
+                  <span class="price-tag">{{ item.price|clp }}</span>
+                  <a href="{{ item.get_absolute_url }}" class="btn btn-ghost btn-sm">Ver detalle</a>
+                </div>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

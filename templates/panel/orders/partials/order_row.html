@@ -1,0 +1,51 @@
+{% load clp_tags %}
+<tr id="order-row-{{ order.id }}">
+  <td>
+    <a href="{% url 'panel:order_detail' order.id %}"><strong>{{ order.code }}</strong></a>
+    <div style="font-size: 0.8rem; color: var(--color-text-muted);">{{ order.created_at|date:"d/m/Y H:i" }}</div>
+  </td>
+  <td>
+    <strong>{{ order.customer_name }}</strong>
+    <div style="font-size: 0.8rem; color: var(--color-text-muted);">{{ order.customer_phone }}</div>
+  </td>
+  <td style="font-size: 0.85rem;">
+    {% for item in order.items.all %}
+      <div>• {{ item.quantity }}x {{ item.title }}</div>
+    {% endfor %}
+  </td>
+  <td><strong>{{ order.total_amount|clp }}</strong></td>
+  <td>
+    {% if order.status == 'PAID' %}
+      <span class="badge badge-success">Pagada</span>
+    {% elif order.status == 'PENDING' %}
+      <span class="badge badge-warning">Pendiente</span>
+    {% elif order.status == 'EXPIRED' %}
+      <span class="badge badge-neutral">Expirada</span>
+    {% else %}
+      <span class="badge badge-danger">Cancelada</span>
+    {% endif %}
+  </td>
+  <td>
+    {% if order.has_products %}
+      <form method="post" action="{% url 'panel:order_update_fulfillment' order.id %}"
+            hx-post="{% url 'panel:order_update_fulfillment' order.id %}"
+            hx-target="#order-row-{{ order.id }}"
+            hx-swap="outerHTML"
+            class="inline-actions">
+        {% csrf_token %}
+        <select name="fulfillment_status" class="input-control" style="padding: 0.3rem 0.5rem; font-size: 0.84rem; width: auto;">
+          {% for val, label in fulfillment_choices %}
+            <option value="{{ val }}" {% if order.fulfillment_status == val %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-ghost btn-sm">Guardar</button>
+      </form>
+    {% else %}
+      <span style="font-size: 0.82rem; color: var(--color-text-muted);">Solo servicio agendado</span>
+    {% endif %}
+  </td>
+  <td>
+    <a href="{% url 'panel:order_detail' order.id %}" class="btn btn-outline btn-sm">Detalle</a>
+  </td>
+</tr>
+

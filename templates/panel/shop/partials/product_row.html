@@ -1,0 +1,63 @@
+{% load clp_tags %}
+<tr id="product-row-{{ product.id }}">
+  <td>
+    <strong>{{ product.name }}</strong>
+    {% if product.is_featured %}<span class="badge badge-info" style="margin-left: 0.35rem;">Destacado</span>{% endif %}
+  </td>
+  <td><strong>{{ product.price|clp }}</strong></td>
+  <td>
+    <div class="inline-actions">
+      <form method="post" action="{% url 'panel:product_adjust_stock' product.id %}"
+            hx-post="{% url 'panel:product_adjust_stock' product.id %}"
+            hx-target="#product-row-{{ product.id }}"
+            hx-swap="outerHTML">
+        {% csrf_token %}
+        <input type="hidden" name="delta" value="-1">
+        <button type="submit" class="btn btn-ghost btn-sm" aria-label="Restar 1">−</button>
+      </form>
+
+      <form method="post" action="{% url 'panel:product_adjust_stock' product.id %}"
+            hx-post="{% url 'panel:product_adjust_stock' product.id %}"
+            hx-target="#product-row-{{ product.id }}"
+            hx-swap="outerHTML"
+            class="inline-actions">
+        {% csrf_token %}
+        <input type="number" name="stock" value="{{ product.stock }}" min="0"
+               class="input-control" style="width: 72px; padding: 0.3rem 0.45rem; text-align: center;">
+        <button type="submit" class="btn btn-ghost btn-sm">Guardar</button>
+      </form>
+
+      <form method="post" action="{% url 'panel:product_adjust_stock' product.id %}"
+            hx-post="{% url 'panel:product_adjust_stock' product.id %}"
+            hx-target="#product-row-{{ product.id }}"
+            hx-swap="outerHTML">
+        {% csrf_token %}
+        <input type="hidden" name="delta" value="1">
+        <button type="submit" class="btn btn-ghost btn-sm" aria-label="Sumar 1">+</button>
+      </form>
+    </div>
+  </td>
+  <td>
+    {% if product.is_active %}
+      <span class="badge badge-success">Activo</span>
+    {% else %}
+      <span class="badge badge-neutral">Inactivo</span>
+    {% endif %}
+  </td>
+  <td>
+    <div class="inline-actions">
+      <form method="post" action="{% url 'panel:product_toggle_active' product.id %}"
+            hx-post="{% url 'panel:product_toggle_active' product.id %}"
+            hx-target="#product-row-{{ product.id }}"
+            hx-swap="outerHTML">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-ghost btn-sm">
+          {% if product.is_active %}Desactivar{% else %}Activar{% endif %}
+        </button>
+      </form>
+      <a href="{% url 'panel:product_edit' product.id %}" class="btn btn-outline btn-sm">Editar</a>
+      <a href="{% url 'panel:product_delete' product.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+    </div>
+  </td>
+</tr>
+

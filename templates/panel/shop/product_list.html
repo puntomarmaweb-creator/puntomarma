@@ -1,0 +1,59 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Productos y Stock · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="subnav-tabs">
+  <a href="{% url 'panel:product_list' %}" class="subnav-tab is-active">Productos y Stock</a>
+  <a href="{% url 'panel:order_list' %}" class="subnav-tab">Ventas y Entregas</a>
+</div>
+
+<div class="panel-header">
+  <div>
+    <h1>2. Productos y Control de Stock</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">Ajusta inventario rápido, activa/desactiva o edita tu catálogo en CLP.</div>
+  </div>
+  <a href="{% url 'panel:product_create' %}" class="btn btn-primary">+ Nuevo producto</a>
+</div>
+
+<form method="get" class="filter-bar">
+  <div class="form-field" style="min-width: 220px;">
+    <label for="q">Buscar producto</label>
+    <input type="text" id="q" name="q" value="{{ q }}" placeholder="Nombre o descripción...">
+  </div>
+  <div class="form-field" style="min-width: 170px;">
+    <label for="activo">Visibilidad</label>
+    <select id="activo" name="activo">
+      <option value="">Todos</option>
+      <option value="1" {% if active_filter == '1' %}selected{% endif %}>Activos</option>
+      <option value="0" {% if active_filter == '0' %}selected{% endif %}>Inactivos</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-outline btn-sm">Filtrar</button>
+  {% if q or active_filter %}
+    <a href="{% url 'panel:product_list' %}" class="btn btn-ghost btn-sm">Limpiar</a>
+  {% endif %}
+</form>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Precio (CLP)</th>
+        <th>Ajuste Rápido de Stock</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+        {% include "panel/shop/partials/product_row.html" %}
+      {% empty %}
+        <tr><td colspan="5" style="color: var(--color-text-muted);">No hay productos registrados.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

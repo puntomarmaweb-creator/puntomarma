@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load clp_tags %}
+
+{% block title %}Agendar Hora · {{ site_brand }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Reserva Online Independiente</span>
+        <h1>Agendar Sesión Terapéutica</h1>
+        <p class="section-subtitle">
+          Elige tu terapia, fecha y bloque disponible. El pago es obligatorio para dejar tu hora agendada.
+        </p>
+      </div>
+    </div>
+
+    {% if not services %}
+      <div class="form-card">
+        <p style="margin: 0;">Actualmente no hay servicios activos habilitados para reserva online.</p>
+      </div>
+    {% else %}
+      <form method="post" action="{% url 'booking:page' %}" class="booking-layout">
+        {% csrf_token %}
+
+        <div class="form-card form-grid">
+          <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem;">1. Elige terapia y horario</h2>
+
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="id_service">{{ form.service.label }}</label>
+              <select name="service" id="id_service"
+                      hx-get="{% url 'booking:slots_partial' %}"
+                      hx-target="#slots-container"
+                      hx-include="#id_service,#id_date"
+                      hx-trigger="change">
+                {% for svc in services %}
+                  <option value="{{ svc.id }}" {% if selected_service and svc.id == selected_service.id %}selected{% endif %}>
+                    {{ svc.name }} ({{ svc.duration_minutes }} min · {{ svc.price|clp }})
+                  </option>
+                {% endfor %}
+              </select>
+              {% if form.service.errors %}
+                <div class="field-error">{{ form.service.errors|join:", " }}</div>
+              {% endif %}
+            </div>
+
+            <div class="form-field">
+              <label for="id_date">{{ form.date.label }}</label>
+              <input type="date" name="date" id="id_date"
+                     value="{{ selected_date|date:'Y-m-d' }}"
+                     hx-get="{% url 'booking:slots_partial' %}"
+                     hx-target="#slots-container"
+                     hx-include="#id_service,#id_date"
+                     hx-trigger="change">
+              {% if form.date.errors %}
+                <div class="field-error">{{ form.date.errors|join:", " }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          {% if upcoming_dates %}
+            <div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: var(--color-text-muted);">
+                Próximas fechas con horas disponibles:
+              </div>
+              <div class="date-chips">
+                {% for d in upcoming_dates %}
+                  {% if d.has_slots %}
+                    <button type="button"
+                            class="date-chip {% if d.date == selected_date %}is-selected{% endif %}"
+                            data-pick-date="{{ d.iso }}">
+                      {{ d.date|date:"D d/m" }} ({{ d.slots_count }})
+                    </button>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
+
+          <div id="slots-container" data-slots-url="{% url 'booking:slots_partial' %}">
+            {% include "booking/partials/available_slots.html" %}
+          </div>
+          {% if form.start_time.errors %}
+            <div class="field-error">{{ form.start_time.errors|join:", " }}</div>
+          {% endif %}
+        </div>
+
+        <div class="form-card form-grid">
+          <h2 style="font-size: 1.35rem; margin-bottom: 0.25rem;">2. Tus datos y pago obligatorio</h2>
+
+          <div class="form-field">
+            <label for="id_customer_name">{{ form.customer_name.label }} *</label>
+            {{ form.customer_name }}
+            {% if form.customer_name.errors %}<div class="field-error">{{ form.customer_name.errors|join:", " }}</div>{% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="id_customer_email">{{ form.customer_email.label }} *</label>
+            {{ form.customer_email }}
+            {% if form.customer_email.errors %}<div class="field-error">{{ form.customer_email.errors|join:", " }}</div>{% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="id_customer_phone">{{ form.customer_phone.label }} *</label>
+            {{ form.customer_phone }}
+            {% if form.customer_phone.errors %}<div class="field-error">{{ form.customer_phone.errors|join:", " }}</div>{% endif %}
+          </div>
+
+          <div class="form-field">
+            <label for="id_notes">{{ form.notes.label }}</label>
+            {{ form.notes }}
+          </div>
+
+          <div class="alert alert-info" style="font-size: 0.87rem; margin: 0;">
+            <strong>Importante:</strong> Para agendar es obligatorio completar el pago. Tu hora queda retenida por 15 minutos durante la transacción y solo se agenda una vez aprobado el pago.
+          </div>
+
+          <div style="padding-top: 0.35rem;">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Ir a pagar para agendar hora →
+            </button>
+          </div>
+        </div>
+      </form>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

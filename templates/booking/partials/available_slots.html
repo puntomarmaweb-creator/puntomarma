@@ -1,0 +1,35 @@
+{% load clp_tags %}
+<div>
+  {% if selected_service %}
+    <div style="background: var(--color-surface-alt); padding: 0.85rem 1rem; border-radius: var(--radius-sm); margin-bottom: 0.9rem; font-size: 0.9rem;">
+      <strong>{{ selected_service.name }}</strong> · {{ selected_service.duration_minutes }} min ·
+      <strong style="color: var(--color-primary);">{{ selected_service.price|clp }}</strong>
+      <div style="color: var(--color-text-muted); font-size: 0.84rem; margin-top: 0.2rem;">
+        {{ selected_service.description }}
+      </div>
+    </div>
+  {% endif %}
+
+  <div style="font-weight: 600; font-size: 0.92rem;">
+    Bloques libres para el {{ selected_date|date:"l d \d\e F, Y" }}:
+  </div>
+
+  {% if available_slots %}
+    <div class="slots-grid" role="radiogroup" aria-label="Horarios disponibles">
+      {% for slot in available_slots %}
+        <label class="slot-option">
+          <input type="radio" name="start_time" value="{{ slot.start_str }}" {% if forloop.first %}checked{% endif %} required>
+          <span class="slot-label">
+            <span>{{ slot.start_str }}</span>
+            <small>a {{ slot.end_str }}</small>
+          </span>
+        </label>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="alert alert-warning" style="margin-top: 0.65rem;">
+      No quedan bloques disponibles para el {{ selected_date|date:"d/m/Y" }}. Prueba eligiendo otra fecha.
+    </div>
+  {% endif %}
+</div>
+

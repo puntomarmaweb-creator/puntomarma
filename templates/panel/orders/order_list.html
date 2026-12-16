@@ -1,0 +1,72 @@
+{% extends "panel/base_panel.html" %}
+
+{% block title %}Ventas y Entregas · Mi Panel{% endblock %}
+
+{% block content %}
+<div class="subnav-tabs">
+  <a href="{% url 'panel:product_list' %}" class="subnav-tab">Productos y Stock</a>
+  <a href="{% url 'panel:order_list' %}" class="subnav-tab is-active">Ventas y Entregas</a>
+</div>
+
+<div class="panel-header">
+  <div>
+    <h1>2. Listado de Ventas y Órdenes</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">
+      Supervisa compras de productos y servicios agendados, actualiza despachos o cancela órdenes.
+    </div>
+  </div>
+</div>
+
+<form method="get" class="filter-bar">
+  <div class="form-field" style="min-width: 210px;">
+    <label for="q">Cliente</label>
+    <input type="text" id="q" name="q" value="{{ q }}" placeholder="Nombre, correo o teléfono...">
+  </div>
+  <div class="form-field" style="min-width: 170px;">
+    <label for="estado">Estado de pago</label>
+    <select id="estado" name="estado">
+      <option value="">Todos</option>
+      {% for val, label in status_choices %}
+        <option value="{{ val }}" {% if status_filter == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="form-field" style="min-width: 190px;">
+    <label for="entrega">Estado de entrega</label>
+    <select id="entrega" name="entrega">
+      <option value="">Todos</option>
+      {% for val, label in fulfillment_choices %}
+        <option value="{{ val }}" {% if fulfillment_filter == val %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-outline btn-sm">Filtrar</button>
+  {% if q or status_filter or fulfillment_filter %}
+    <a href="{% url 'panel:order_list' %}" class="btn btn-ghost btn-sm">Limpiar</a>
+  {% endif %}
+</form>
+
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Orden / Fecha</th>
+        <th>Cliente</th>
+        <th>Detalle Productos / Servicios</th>
+        <th>Total</th>
+        <th>Pago</th>
+        <th>Estado de Entrega</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+        {% include "panel/orders/partials/order_row.html" %}
+      {% empty %}
+        <tr><td colspan="7" style="color: var(--color-text-muted);">No hay órdenes que coincidan con el filtro.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load clp_tags %}
+
+{% block title %}Checkout de Tienda · {{ site_brand }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Compra de Productos</span>
+        <h1>Checkout de Tienda</h1>
+        <p class="section-subtitle">Ingresa tus datos de contacto y dirección de entrega para pagar tus productos.</p>
+      </div>
+    </div>
+
+    <div class="checkout-layout">
+      <form method="post" action="{% url 'orders:checkout' %}" class="form-card form-grid">
+        {% csrf_token %}
+        <h2 style="font-size: 1.35rem; margin-bottom: 0.2rem;">Datos de contacto y despacho</h2>
+
+        <div class="form-field">
+          <label for="id_customer_name">{{ form.customer_name.label }} *</label>
+          {{ form.customer_name }}
+          {% if form.customer_name.errors %}<div class="field-error">{{ form.customer_name.errors|join:", " }}</div>{% endif %}
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="id_customer_email">{{ form.customer_email.label }} *</label>
+            {{ form.customer_email }}
+            {% if form.customer_email.errors %}<div class="field-error">{{ form.customer_email.errors|join:", " }}</div>{% endif %}
+          </div>
+          <div class="form-field">
+            <label for="id_customer_phone">{{ form.customer_phone.label }} *</label>
+            {{ form.customer_phone }}
+            {% if form.customer_phone.errors %}<div class="field-error">{{ form.customer_phone.errors|join:", " }}</div>{% endif %}
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="id_shipping_address">{{ form.shipping_address.label }} *</label>
+          {{ form.shipping_address }}
+          {% if form.shipping_address.errors %}<div class="field-error">{{ form.shipping_address.errors|join:", " }}</div>{% endif %}
+        </div>
+
+        <div class="form-field">
+          <label for="id_notes">{{ form.notes.label }}</label>
+          {{ form.notes }}
+        </div>
+
+        <div style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap; padding-top: 0.5rem;">
+          <button type="submit" class="btn btn-primary">Pagar productos {{ cart.total_amount|clp }} →</button>
+          <a href="{% url 'shop:cart_detail' %}" class="btn btn-ghost">Volver al carrito</a>
+        </div>
+      </form>
+
+      <aside class="form-card">
+        <h3>Productos en tu pedido</h3>
+        <ul class="summary-list">
+          {% for entry in product_entries %}
+            <li class="summary-item">
+              <div>
+                <strong>{{ entry.quantity }}x {{ entry.product.name }}</strong>
+                <div style="font-size: 0.84rem; color: var(--color-text-muted);">{{ entry.unit_price|clp }} c/u</div>
+              </div>
+              <strong>{{ entry.subtotal|clp }}</strong>
+            </li>
+          {% endfor %}
+        </ul>
+
+        <div class="summary-total">
+          <span>Total a pagar</span>
+          <span>{{ cart.total_amount|clp }}</span>
+        </div>
+
+        <p style="font-size: 0.83rem; color: var(--color-text-muted); margin-top: 1rem; margin-bottom: 0;">
+          {% if mock_payment_enabled %}
+            Modo desarrollo activo (<code>MOCK_PAYMENT=True</code>): podrás simular pago aprobado, pendiente o rechazado.
+          {% else %}
+            Serás redirigido a nuestra pasarela de pago segura en pesos chilenos.
+          {% endif %}
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} · {{ site_brand }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <article class="article-prose">
+      <p style="margin-bottom: 0.75rem;">
+        <a href="{% url 'blog:list' %}">← Volver al blog</a>
+      </p>
+      <span class="eyebrow">Publicado el {{ post.published_at|default:post.created_at|date:"d \d\e F, Y" }}</span>
+      <h1 style="font-size: clamp(1.75rem, 3vw, 2.4rem); margin-bottom: 1rem;">{{ post.title }}</h1>
+      <p style="font-size: 1.12rem; color: var(--color-text-muted); border-left: 3px solid var(--color-accent); padding-left: 1rem;">
+        {{ post.excerpt }}
+      </p>
+
+      {% if post.cover_image %}
+        <figure style="margin: 1.5rem 0; border-radius: var(--radius-md); overflow: hidden;">
+          <img src="{{ post.cover_image.url }}" alt="{{ post.title }}" style="width: 100%; max-height: 420px; object-fit: cover;">
+        </figure>
+      {% endif %}
+
+      <div style="margin-top: 1.5rem;">
+        {{ post.content|linebreaks }}
+      </div>
+
+      <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <span>¿Te gustaría experimentar una sesión terapéutica personalizada?</span>
+        <a href="{% url 'booking:page' %}" class="btn btn-primary btn-sm">Agendar una hora</a>
+      </div>
+    </article>
+
+    {% if recent_posts %}
+      <div style="margin-top: 3rem;">
+        <h2 style="margin-bottom: 1.25rem;">Más lecturas recomendadas</h2>
+        <div class="grid-3">
+          {% for item in recent_posts %}
+            <article class="card">
+              <div class="card-body">
+                <div class="card-meta">{{ item.published_at|default:item.created_at|date:"d/m/Y" }}</div>
+                <h3 class="card-title"><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h3>
+                <p class="card-text">{{ item.excerpt|truncatewords:20 }}</p>
+                <a href="{{ item.get_absolute_url }}" class="btn btn-ghost btn-sm">Leer artículo</a>
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+

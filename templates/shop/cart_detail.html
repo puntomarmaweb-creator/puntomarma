@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load clp_tags %}
+
+{% block title %}Carrito de Tienda · {{ site_brand }}{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Tienda de Bienestar</span>
+        <h1>Tu Carrito de Productos</h1>
+        <p class="section-subtitle">Revisa las cantidades de tus productos antes de pasar al pago.</p>
+      </div>
+    </div>
+
+    {% if cart.is_empty %}
+      <div class="form-card" style="text-align: center; padding: 2.5rem;">
+        <h3>Tu carrito de productos está vacío</h3>
+        <p style="color: var(--color-text-muted);">Explora nuestro catálogo de aceites, guateros y aromaterapia natural.</p>
+        <div style="display: flex; gap: 0.85rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem;">
+          <a href="{% url 'shop:list' %}" class="btn btn-primary">Ver productos de la tienda</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="checkout-layout">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Precio</th>
+                <th>Cantidad</th>
+                <th>Subtotal</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for entry in product_entries %}
+                <tr>
+                  <td>
+                    <strong><a href="{{ entry.product.get_absolute_url }}">{{ entry.product.name }}</a></strong>
+                    <div style="font-size: 0.8rem; color: var(--color-text-muted);">Stock disponible: {{ entry.product.stock }}</div>
+                  </td>
+                  <td>{{ entry.unit_price|clp }}</td>
+                  <td>
+                    <form method="post" action="{% url 'shop:cart_update' entry.product.id %}" class="inline-actions">
+                      {% csrf_token %}
+                      <input type="number" name="quantity" value="{{ entry.quantity }}" min="0" max="{{ entry.product.stock }}" class="input-control" style="width: 74px; padding: 0.35rem 0.5rem;">
+                      <button type="submit" class="btn btn-ghost btn-sm">Actualizar</button>
+                    </form>
+                  </td>
+                  <td><strong>{{ entry.subtotal|clp }}</strong></td>
+                  <td>
+                    <form method="post" action="{% url 'shop:cart_remove' entry.product.id %}">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm">Quitar</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <aside class="form-card">
+          <h3>Resumen de compra</h3>
+          <ul class="summary-list">
+            {% for entry in product_entries %}
+              <li class="summary-item">
+                <span>{{ entry.quantity }}x {{ entry.product.name }}</span>
+                <strong>{{ entry.subtotal|clp }}</strong>
+              </li>
+            {% endfor %}
+          </ul>
+
+          <div class="summary-total">
+            <span>Total Productos (CLP)</span>
+            <span>{{ cart.total_amount|clp }}</span>
+          </div>
+
+          <div style="display: grid; gap: 0.65rem; margin-top: 1.35rem;">
+            <a href="{% url 'orders:checkout' %}" class="btn btn-primary">Ir al pago de productos →</a>
+            <a href="{% url 'shop:list' %}" class="btn btn-ghost">Seguir comprando</a>
+          </div>
+        </aside>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

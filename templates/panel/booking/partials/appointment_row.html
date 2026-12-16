@@ -1,0 +1,57 @@
+{% load clp_tags %}
+<tr id="appt-row-{{ appt.id }}">
+  <td>
+    <strong>{{ appt.date|date:"d/m/Y" }}</strong><br>
+    <span>{{ appt.start_time|time:"H:i" }} - {{ appt.end_time|time:"H:i" }}</span>
+    <small style="color: var(--color-text-muted);"> (+{{ appt.buffer_minutes }}m desc.)</small>
+  </td>
+  <td>
+    <strong>{{ appt.service.name }}</strong>
+    <div style="font-size: 0.8rem; color: var(--color-text-muted);">{{ appt.price_snapshot|clp }}</div>
+  </td>
+  <td>
+    <strong>{{ appt.customer_name }}</strong>
+    <div style="font-size: 0.82rem; color: var(--color-text-muted);">
+      {{ appt.customer_phone }} · {{ appt.customer_email }}
+    </div>
+    {% if appt.notes %}
+      <div style="font-size: 0.8rem; color: var(--color-accent); margin-top: 0.2rem;">Nota: {{ appt.notes|truncatewords:14 }}</div>
+    {% endif %}
+  </td>
+  <td>
+    {% if appt.status == 'CONFIRMED' %}
+      <span class="badge badge-success">Pagada y Confirmada</span>
+    {% elif appt.status == 'PENDING_PAYMENT' %}
+      <span class="badge badge-warning">En pago (no agendada)</span>
+    {% elif appt.status == 'COMPLETED' %}
+      <span class="badge badge-info">Realizada</span>
+    {% else %}
+      <span class="badge badge-danger">Cancelada</span>
+    {% endif %}
+  </td>
+  <td>
+    <div class="inline-actions">
+      {% if appt.status == 'CONFIRMED' %}
+        <form method="post" action="{% url 'panel:appointment_change_status' appt.id %}"
+              hx-post="{% url 'panel:appointment_change_status' appt.id %}"
+              hx-target="#appt-row-{{ appt.id }}"
+              hx-swap="outerHTML">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="complete">
+          <button type="submit" class="btn btn-outline btn-sm">Marcar realizada</button>
+        </form>
+      {% endif %}
+
+      {% if appt.status == 'PENDING_PAYMENT' or appt.status == 'CONFIRMED' %}
+        <form method="post" action="{% url 'panel:appointment_change_status' appt.id %}"
+              hx-post="{% url 'panel:appointment_change_status' appt.id %}"
+              hx-target="#appt-row-{{ appt.id }}"
+              hx-swap="outerHTML">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="cancel">
+          <button type="submit" class="btn btn-danger btn-sm">Cancelar y liberar</button>
+        </form>
+      {% endif %}
+    </div>
+  </td>
+</tr>
