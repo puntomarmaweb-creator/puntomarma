@@ -2,6 +2,8 @@
 
 Plataforma web desarrollada en **Python 3.12+ y Django 5.x** para servicios terapéuticos/masajes, blog y tienda de productos de bienestar en Chile (moneda **CLP**, montos enteros sin decimales).
 
+> Documentación detallada de arquitectura, flujos y operación: [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md)
+
 ---
 
 ## Decisiones Arquitectónicas Clave
