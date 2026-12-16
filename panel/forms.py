@@ -29,12 +29,9 @@ class PostForm(forms.ModelForm):
 class ProductForm(forms.ModelForm):
     class Meta:
         model = Product
-        fields = ["name", "slug", "description", "price", "stock", "image", "is_active", "is_featured"]
+        fields = ["name", "description", "price", "stock", "image", "is_active", "is_featured"]
         widgets = {
             "description": forms.Textarea(attrs={"rows": 5}),
-        }
-        help_texts = {
-            "slug": "Opcional: se genera automáticamente si se deja en blanco.",
         }
 
 
@@ -43,7 +40,6 @@ class ServiceForm(forms.ModelForm):
         model = Service
         fields = [
             "name",
-            "slug",
             "description",
             "duration_minutes",
             "buffer_minutes",

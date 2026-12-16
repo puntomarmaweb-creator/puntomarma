@@ -9,7 +9,7 @@ from PIL import Image
 
 from blog.models import Post
 from blog.sanitizers import sanitize_blog_html
-from booking.models import Appointment
+from booking.models import Appointment, Service
 from orders.models import Order
 from shop.models import Product
 
@@ -179,4 +179,44 @@ class PublicAndPanelIntegrationTests(TestCase):
         self.assertContains(detail_resp, "youtube-nocookie.com/embed/dQw4w9WgXcQ")
         self.assertContains(detail_resp, uploaded_url)
         self.assertNotContains(detail_resp, "<script>alert")
+
+    def test_product_and_service_forms_hide_slug_and_generate_it_automatically(self):
+        User = get_user_model()
+        admin_user = User.objects.get(username="admin")
+        self.client.force_login(admin_user)
+
+        prod_form_resp = self.client.get(reverse("panel:product_create"))
+        self.assertEqual(prod_form_resp.status_code, 200)
+        self.assertNotContains(prod_form_resp, 'name="slug"')
+
+        svc_form_resp = self.client.get(reverse("panel:service_create"))
+        self.assertEqual(svc_form_resp.status_code, 200)
+        self.assertNotContains(svc_form_resp, 'name="slug"')
+
+        self.client.post(
+            reverse("panel:product_create"),
+            {
+                "name": "Vela Botánica de Romero",
+                "description": "Cera de soya natural",
+                "price": 14900,
+                "stock": 6,
+                "is_active": "on",
+            },
+        )
+        new_prod = Product.objects.get(name="Vela Botánica de Romero")
+        self.assertEqual(new_prod.slug, "vela-botanica-de-romero")
+
+        self.client.post(
+            reverse("panel:service_create"),
+            {
+                "name": "Masaje Piedras Calientes",
+                "description": "Terapia geotermal",
+                "duration_minutes": 75,
+                "buffer_minutes": 15,
+                "price": 44000,
+                "is_active": "on",
+            },
+        )
+        new_svc = Service.objects.get(name="Masaje Piedras Calientes")
+        self.assertEqual(new_svc.slug, "masaje-piedras-calientes")
 
