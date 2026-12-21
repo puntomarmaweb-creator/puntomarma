@@ -92,6 +92,23 @@ python manage.py runserver
 
 ---
 
+## Despliegue Rápido de Muestra en Render (Plan Gratuito)
+
+El proyecto incluye `render.yaml`, `build.sh`, `start.sh` y `WhiteNoise` listos para desplegar una versión demo gratuita conectada a GitHub:
+
+### Opción A — En 1 clic con Blueprint (Recomendada)
+1. En tu panel de Render ve a **New + → Blueprint**.
+2. Selecciona el repositorio `puntomarmaweb-creator/puntomarma` (rama `main`).
+3. Render detectará automáticamente `render.yaml` (plan `free`, `DJANGO_DEBUG=False`, `MOCK_PAYMENT=True`, `SERVE_MEDIA=True`, `AUTO_SEED_DEMO=True`) y levantará la app con los datos e ilustraciones demo cargados.
+
+### Opción B — Manual como Web Service
+- **Runtime:** `Python 3`
+- **Build Command:** `./build.sh`
+- **Start Command:** `./start.sh`
+- **Variables de entorno:** `DJANGO_SECRET_KEY` (valor aleatorio), `DJANGO_DEBUG=False`, `MOCK_PAYMENT=True`, `SERVE_MEDIA=True`, `AUTO_SEED_DEMO=True`.
+
+---
+
 ## Despliegue en Producción (VPS Linux con PostgreSQL + Gunicorn + Caddy/Nginx)
 1. Copiar `.env.example` a `.env` y configurar:
    - `DJANGO_DEBUG=False`

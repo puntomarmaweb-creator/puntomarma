@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: puntomarma-demo
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "./start.sh"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: MOCK_PAYMENT
+        value: "True"
+      - key: SERVE_MEDIA
+        value: "True"
+      - key: AUTO_SEED_DEMO
+        value: "True"
+      - key: WEB_CONCURRENCY
+        value: "2"
