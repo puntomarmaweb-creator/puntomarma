@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% load clp_tags %}
 
-{% block title %}{{ site_brand }} · Enfermería Integrativa, Medicina Ayurveda y Terapias en Chile{% endblock %}
+{% block title %}{{ site_brand }} · Terapias Integrativas, Ayurveda y Bienestar en Chile{% endblock %}
 
 {% block content %}
 <section class="hero">
-  <!-- Ramas botánicas lineales inspiradas en los cuadernos de @tania.enfermeria.ayurveda -->
+  <!-- Ramas botánicas lineales decorativas -->
   <svg class="hero-botanical-bg hero-botanical-bg--tl" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
     <path d="M8 6c42 36 86 88 122 158"/>
     <path d="M46 42c-22 2-36 14-40 32 20-2 36-12 40-32Z"/>
@@ -22,7 +22,7 @@
 
   <div class="container hero-grid">
     <div>
-      <span class="chapter-tag">Enfermería &amp; Ayurveda · 01</span>
+      <span class="chapter-tag">Bienestar &amp; Ayurveda · 01</span>
       <h1>Una invitación a volver a lo esencial.</h1>
       <div class="ornament-rule ornament-rule--left" aria-hidden="true">
         <span class="ornament-diamond">◇</span>
@@ -31,12 +31,12 @@
         Reconoce tu propia naturaleza — y desde ahí orienta tu descanso, tu rutina y tu cuidado.
       </p>
       <p class="hero-lead">
-        Acompañamiento terapéutico que une la mirada clínica y humana de la enfermería con la
-        sabiduría ancestral del Ayurveda, terapias Punto Marma y oleación herbal tibia.
+        Espacio terapéutico dedicado al bienestar integral, combinando la sabiduría tradicional
+        del Ayurveda, terapias corporales Punto Marma y oleación herbal tibia.
       </p>
       <div class="hero-actions">
         <a href="{% url 'booking:page' %}" class="btn btn-primary">Agendar mi sesión</a>
-        <a href="{% url 'shop:list' %}" class="btn btn-outline">Visitar botica natural</a>
+        <a href="{% url 'shop:list' %}" class="btn btn-outline">Explorar tienda</a>
       </div>
     </div>
 
@@ -49,19 +49,19 @@
       <ul class="feature-list">
         <li>
           <span class="feature-bullet" aria-hidden="true">✦</span>
-          <span><strong>Enfermería &amp; Ayurveda:</strong> evaluación cercana, segura y adaptada a tu constitución.</span>
+          <span><strong>Atención personalizada:</strong> sesiones guiadas por especialistas y adaptadas a tu constitución.</span>
         </li>
         <li>
           <span class="feature-bullet" aria-hidden="true">✦</span>
-          <span><strong>Reserva online prepago:</strong> bloques reales con pausa de descanso entre cada paciente.</span>
+          <span><strong>Reserva online prepago:</strong> bloques reales con pausa de descanso entre cada atención.</span>
         </li>
         <li>
           <span class="feature-bullet" aria-hidden="true">✦</span>
-          <span><strong>Calor, hierbas y oleación:</strong> preparados nobles en CLP para sostener tu ritmo en casa.</span>
+          <span><strong>Calor, hierbas y oleación:</strong> productos naturales en CLP para sostener tu ritmo en casa.</span>
         </li>
       </ul>
       <div style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--color-border); font-family: var(--font-ui); font-size: 0.82rem; color: var(--color-text-muted); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-        <span>Comunidad y cápsulas educativas:</span>
+        <span>Síguenos en redes sociales:</span>
         <a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer" style="font-weight: 600; color: var(--color-accent);">{{ instagram_handle }} ↗</a>
       </div>
     </aside>
@@ -182,9 +182,9 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="chapter-tag">Botica Natural · 04</span>
-        <h2>Preparados para tu Ritual Diario</h2>
-        <p class="section-subtitle">Aceites de oleación tibia, guateros de semillas y botánica artesanal.</p>
+        <span class="chapter-tag">Tienda · 04</span>
+        <h2>Productos para tu Ritual Diario</h2>
+        <p class="section-subtitle">Aceites de oleación tibia, guateros de semillas y cuidado natural.</p>
       </div>
       <a href="{% url 'shop:list' %}" class="btn btn-outline btn-sm">Explorar tienda</a>
     </div>
@@ -230,7 +230,7 @@
         {% endfor %}
       </div>
     {% else %}
-      <p style="color: var(--color-text-muted);">Pronto incorporaremos productos a nuestra botica.</p>
+      <p style="color: var(--color-text-muted);">Pronto incorporaremos productos a nuestra tienda.</p>
     {% endif %}
   </div>
 </section>
@@ -239,11 +239,11 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="chapter-tag">Cuaderno Ayurveda · 05</span>
-        <h2>Lecturas para Entenderte Mejor</h2>
+        <span class="chapter-tag">Lecturas · 05</span>
+        <h2>Artículos para Entenderte Mejor</h2>
         <p class="section-subtitle">Capítulos breves sobre constitución (Prakriti), doshas, rutinas y descanso.</p>
       </div>
-      <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">Leer cuaderno completo</a>
+      <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">Ver todos los artículos</a>
     </div>
 
     {% if latest_posts %}

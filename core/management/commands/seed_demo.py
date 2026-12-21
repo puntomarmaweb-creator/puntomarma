@@ -1,11 +1,11 @@
 """
 Comando `python manage.py seed_demo`:
-Puebla la base de datos de forma idempotente con la identidad visual y editorial
-de Enfermería & Ayurveda (@tania.enfermeria.ayurveda):
-- Usuaria administradora (`admin` / `PuntoMarma2026!`)
+Puebla la base de datos de forma idempotente con identidad visual y editorial
+de Terapias, Bienestar y Ayurveda:
+- Cuenta administradora genérica (`admin` / `PuntoMarma2026!`)
 - Servicios terapéuticos con láminas botánicas en pergamino y tinta sepia (Pillow)
 - Horario semanal base (Lunes a Sábado) + un bloqueo horario de ejemplo
-- Productos de botica natural en CLP con stock e ilustraciones
+- Productos de tienda en CLP con stock e ilustraciones
 - Capítulos de blog ayurvédico (3 publicados + 1 borrador)
 - Órdenes de tienda y agendamientos pagados de ejemplo (estrictamente separados)
 """
@@ -143,13 +143,13 @@ class Command(BaseCommand):
         User = get_user_model()
         refresh_visuals = bool(options.get("refresh_visuals"))
 
-        # 1. Usuaria Administradora
+        # 1. Cuenta Administradora Genérica
         admin_user, created = User.objects.get_or_create(
             username="admin",
             defaults={
-                "email": "contacto@puntomarma.cl",
-                "first_name": "Tania",
-                "last_name": "Enfermería & Ayurveda",
+                "email": "contacto@espaciobienestar.cl",
+                "first_name": "Equipo",
+                "last_name": "Terapéutico",
                 "is_staff": True,
                 "is_superuser": True,
             },
@@ -157,12 +157,19 @@ class Command(BaseCommand):
         if created:
             admin_user.set_password("PuntoMarma2026!")
             admin_user.save()
-            self.stdout.write(self.style.SUCCESS("✔ Usuaria administradora creada (admin / PuntoMarma2026!)"))
+            self.stdout.write(self.style.SUCCESS("✔ Cuenta administradora creada (admin / PuntoMarma2026!)"))
         else:
+            updated_fields = []
             if not admin_user.is_staff:
                 admin_user.is_staff = True
-                admin_user.save(update_fields=["is_staff"])
-            self.stdout.write("• Usuaria administradora 'admin' ya existía.")
+                updated_fields.append("is_staff")
+            if admin_user.first_name != "Equipo" or admin_user.last_name != "Terapéutico":
+                admin_user.first_name = "Equipo"
+                admin_user.last_name = "Terapéutico"
+                updated_fields.extend(["first_name", "last_name"])
+            if updated_fields:
+                admin_user.save(update_fields=updated_fields)
+            self.stdout.write("• Cuenta administradora 'admin' verificada.")
 
         # 2. Servicios terapéuticos (paleta pergamino cálido + trazos sepia/oliva)
         services_data = [
@@ -279,10 +286,10 @@ class Command(BaseCommand):
             is_full_day=False,
             start_time=time(15, 0),
             end_time=time(17, 0),
-            defaults={"reason": "Atención clínica domiciliaria"},
+            defaults={"reason": "Capacitación interna del equipo"},
         )
 
-        # 4. Productos de Botica Natural
+        # 4. Productos de Tienda
         products_data = [
             {
                 "slug": "aceite-corporal-abhyanga-sesamo-lavanda",
@@ -372,7 +379,7 @@ class Command(BaseCommand):
                     save=True,
                 )
             products.append(prod)
-        self.stdout.write(self.style.SUCCESS(f"✔ {len(products)} productos cargados en botica/tienda."))
+        self.stdout.write(self.style.SUCCESS(f"✔ {len(products)} productos cargados en tienda."))
 
         # 5. Capítulos del Cuaderno Ayurveda (3 publicados + 1 borrador, fieles a los videos ref/)
         posts_data = [
@@ -390,7 +397,7 @@ class Command(BaseCommand):
                     "combinándose en tres energías vitales: <em>Vata, Pitta y Kapha</em>.</p>"
                     "<blockquote>Reconocer tu propia naturaleza te permite orientar tu alimentación, "
                     "tu rutina, tu descanso y tu cuidado con mayor sentido.</blockquote>"
-                    "<p>Desde la mirada integrativa de la enfermería y la terapia Punto Marma, observar tus "
+                    "<p>Desde una mirada terapéutica integrativa y el trabajo sobre puntos Marma, observar tus "
                     "ritmos reales es el primer paso para habitar tu cuerpo con amabilidad.</p>"
                 ),
                 "status": Post.Status.PUBLISHED,
