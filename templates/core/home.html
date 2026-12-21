@@ -239,9 +239,9 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="chapter-tag">Lecturas · 05</span>
-        <h2>Artículos para Entenderte Mejor</h2>
-        <p class="section-subtitle">Capítulos breves sobre constitución (Prakriti), doshas, rutinas y descanso.</p>
+        <span class="chapter-tag">Blog · 05</span>
+        <h2>Últimos Artículos del Blog</h2>
+        <p class="section-subtitle">Guías prácticas sobre descanso, hábitos saludables, masajes y bienestar diario.</p>
       </div>
       <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">Ver todos los artículos</a>
     </div>
@@ -254,7 +254,7 @@
               {% if post.cover_image %}
                 <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
               {% else %}
-                <span>Cuaderno · {{ site_brand }}</span>
+                <span>Blog · {{ site_brand }}</span>
               {% endif %}
             </a>
             <div class="card-body">
@@ -264,14 +264,14 @@
               <h3 class="card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
               <p class="card-text">{{ post.excerpt|truncatewords:24 }}</p>
               <div class="card-footer">
-                <a href="{{ post.get_absolute_url }}" class="btn btn-ghost btn-sm">Leer capítulo →</a>
+                <a href="{{ post.get_absolute_url }}" class="btn btn-ghost btn-sm">Leer artículo →</a>
               </div>
             </div>
           </article>
         {% endfor %}
       </div>
     {% else %}
-      <p style="color: var(--color-text-muted);">Aún no hay capítulos publicados.</p>
+      <p style="color: var(--color-text-muted);">Aún no hay artículos publicados.</p>
     {% endif %}
   </div>
 </section>

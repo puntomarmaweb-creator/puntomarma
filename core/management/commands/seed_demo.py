@@ -6,7 +6,7 @@ de Terapias, Bienestar y Ayurveda:
 - Servicios terapéuticos con láminas botánicas en pergamino y tinta sepia (Pillow)
 - Horario semanal base (Lunes a Sábado) + un bloqueo horario de ejemplo
 - Productos de tienda en CLP con stock e ilustraciones
-- Capítulos de blog ayurvédico (3 publicados + 1 borrador)
+- Artículos de blog prácticos (3 publicados + 1 borrador)
 - Órdenes de tienda y agendamientos pagados de ejemplo (estrictamente separados)
 """
 from datetime import time, timedelta
@@ -381,14 +381,14 @@ class Command(BaseCommand):
             products.append(prod)
         self.stdout.write(self.style.SUCCESS(f"✔ {len(products)} productos cargados en tienda."))
 
-        # 5. Capítulos del Cuaderno Ayurveda (3 publicados + 1 borrador, fieles a los videos ref/)
+        # 5. Artículos del Blog (3 publicados + 1 borrador)
         posts_data = [
             {
                 "slug": "que-son-los-puntos-marma-y-como-alivian-el-estres",
-                "title": "Ayurveda · 01 — ¿Qué es el Ayurveda y por qué ayuda a entenderte mejor?",
+                "title": "¿Qué es el Ayurveda y cómo aplicarlo de forma simple en tu día a día?",
                 "excerpt": (
-                    "Una medicina ancestral que nos invita a volver a lo esencial: todos somos distintos, "
-                    "y aquello que nos equilibra también."
+                    "Guía práctica para entender los principios básicos del Ayurveda: cada cuerpo "
+                    "funciona distinto y pequeños hábitos marcan la diferencia."
                 ),
                 "content": (
                     "<h2>Una invitación a volver a lo esencial</h2>"
@@ -406,10 +406,10 @@ class Command(BaseCommand):
             },
             {
                 "slug": "tres-pausas-de-dos-minutos-para-aliviar-cuello-y-hombros",
-                "title": "Ayurveda · 02 — ¿Qué es tu Prakriti? Conocer tu naturaleza de base",
+                "title": "Cómo reconocer tu constitución (Prakriti) para mejorar tu descanso",
                 "excerpt": (
-                    "Tu Prakriti se expresa en tu cuerpo, tu digestión, tu energía, tu sueño y tus ritmos. "
-                    "Conocerte orienta tu cuidado cotidiano."
+                    "Tu constitución se refleja en tu energía, digestión y sueño. Conocerla te ayuda "
+                    "a elegir rutinas más realistas y sostenibles."
                 ),
                 "content": (
                     "<h2>Todos tenemos una naturaleza propia</h2>"
@@ -425,10 +425,10 @@ class Command(BaseCommand):
             },
             {
                 "slug": "como-hacer-automasaje-abhyanga-con-aceite-tibio-en-casa",
-                "title": "Ayurveda · 04 — Reconociendo Vata: cuando todo se mueve demasiado, volver a tierra",
+                "title": "3 hábitos prácticos para bajar el estrés y recuperar la calma (Vata)",
                 "excerpt": (
-                    "Móvil, ligero, seco, frío y sutil. Pequeños gestos de calor, alimento nutritivo "
-                    "y oleación tibia para devolver sostén cuando afuera todo acelera."
+                    "Calor local, horarios estables y automasaje con aceite tibio: acciones concretas "
+                    "para descansar mejor después de jornadas intensas."
                 ),
                 "content": (
                     "<h2>La energía del movimiento</h2>"
@@ -447,8 +447,8 @@ class Command(BaseCommand):
             },
             {
                 "slug": "beneficios-del-drenaje-y-descanso-en-invierno",
-                "title": "Borrador: Ayurveda · 05 — Reconociendo Pitta, la energía de la transformación",
-                "excerpt": "Capítulo en preparación sobre el fuego digestivo (Agni), claridad y pausas refrescantes.",
+                "title": "Borrador: Consejos prácticos para cuidar la digestión y la energía diaria",
+                "excerpt": "Artículo en preparación sobre hábitos simples de alimentación cálida y pausas activas.",
                 "content": "<p>Borrador editable desde el visor en vivo de <strong>/mi-panel/blog/</strong>.</p>",
                 "status": Post.Status.DRAFT,
                 "colors": ((240, 233, 219), (164, 112, 88)),
@@ -473,7 +473,7 @@ class Command(BaseCommand):
                     _make_demo_image(bg, accent, motif=item["motif"]),
                     save=True,
                 )
-        self.stdout.write(self.style.SUCCESS("✔ 4 capítulos de blog cargados (3 publicados y 1 borrador)."))
+        self.stdout.write(self.style.SUCCESS("✔ 4 artículos de blog cargados (3 publicados y 1 borrador)."))
 
         # 6. Órdenes y agendamientos de ejemplo (estrictamente separados: agenda pagada vs tienda)
         if options.get("reset_orders"):
