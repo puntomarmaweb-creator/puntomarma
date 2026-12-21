@@ -184,7 +184,7 @@ class Command(BaseCommand):
                 "buffer_minutes": 15,
                 "price": 36000,
                 "is_featured": True,
-                "colors": ((241, 228, 210), (153, 68, 42)),
+                "colors": ((243, 230, 212), (154, 69, 41)),
                 "motif": "lotus",
             },
             {
@@ -301,7 +301,7 @@ class Command(BaseCommand):
                 "price": 16900,
                 "stock": 14,
                 "is_featured": True,
-                "colors": ((239, 226, 207), (153, 68, 42)),
+                "colors": ((243, 230, 212), (154, 69, 41)),
                 "motif": "vessel",
             },
             {
@@ -314,7 +314,7 @@ class Command(BaseCommand):
                 "price": 19500,
                 "stock": 9,
                 "is_featured": True,
-                "colors": ((239, 226, 207), (153, 68, 42)),
+                "colors": ((243, 230, 212), (154, 69, 41)),
                 "motif": "botanical",
             },
             {
@@ -401,7 +401,7 @@ class Command(BaseCommand):
                     "ritmos reales es el primer paso para habitar tu cuerpo con amabilidad.</p>"
                 ),
                 "status": Post.Status.PUBLISHED,
-                "colors": ((241, 228, 210), (153, 68, 42)),
+                "colors": ((243, 230, 212), (154, 69, 41)),
                 "motif": "botanical",
             },
             {

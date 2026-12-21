@@ -16,11 +16,13 @@
     <aside class="panel-sidebar" aria-label="Menú operativo">
       <div>
         <a href="{% url 'panel:dashboard' %}" class="panel-brand" style="display: flex; align-items: center; gap: 0.65rem;">
-          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="flex-shrink: 0;">
-            <circle cx="20" cy="20" r="17" stroke="#D47455" stroke-width="2"/>
-            <circle cx="20" cy="20" r="10.5" stroke="#D8A75B" stroke-width="1.8"/>
-            <circle cx="20" cy="20" r="4.2" fill="#D47455"/>
-          </svg>
+          <span style="width: 36px; height: 36px; border-radius: 50%; background: #FBF6EE; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="17" stroke="#9A4529" stroke-width="2.2"/>
+              <circle cx="20" cy="20" r="10.5" stroke="#C59243" stroke-width="2"/>
+              <circle cx="20" cy="20" r="4.4" fill="#9A4529"/>
+            </svg>
+          </span>
           <span>
             {{ site_brand }}
             <small>Panel Operativo Diario</small>

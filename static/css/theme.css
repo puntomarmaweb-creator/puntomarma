@@ -1,35 +1,40 @@
 /* ==========================================================================
    Punto Marma · Tema Visual Fijo y Centralizado
    --------------------------------------------------------------------------
-   Paleta cromática y proporciones basadas en "Maqueta web Punto Marma.pdf":
-   - Crema luminoso principal: #FBF6F0
-   - Arena cálido de secciones: #F3E6D5 / #EFE2CF / #E7D3BA
-   - Blanco cálido de tarjetas: #FEFDF9
-   - Terracota principal (botones, acentos y etiquetas): #99442A
-   - Cacao / Espresso oscuro (títulos y pie de página): #3E2C22
+   Paleta cromática oficial normalizada:
+   - Terracota: #9A4529
+   - Arena:     #F3E6D4
+   - Crema:     #FBF6EE
+   - Café:      #3E2C22
    ========================================================================== */
 
 :root {
-  /* Paleta exacta de la Maqueta Punto Marma */
-  --color-bg: #fbf6f0;
-  --color-surface: #fefdf9;
-  --color-surface-alt: #f3e6d5;
+  /* Tokens canónicos de marca */
+  --brand-terracotta: #9a4529;
+  --brand-sand: #f3e6d4;
+  --brand-cream: #fbf6ee;
+  --brand-coffee: #3e2c22;
+
+  /* Superficies */
+  --color-bg: var(--brand-cream);
+  --color-surface: #ffffff;
+  --color-surface-alt: var(--brand-sand);
   --color-surface-soft: #e7d3ba;
 
   /* Terracota (CTA principal, etiquetas superiores y acentos) */
-  --color-primary: #99442a;
-  --color-primary-hover: #7d351f;
+  --color-primary: var(--brand-terracotta);
+  --color-primary-hover: #7e3720;
   --color-primary-soft: #f5e4dc;
 
-  /* Tinta Cacao / Espresso (títulos, footer y panel) */
-  --color-ink: #3e2c22;
+  /* Tinta Café (títulos, textos principales, footer y panel) */
+  --color-ink: var(--brand-coffee);
   --color-ink-hover: #2b1e17;
 
-  --color-accent: #99442a;
-  --color-accent-hover: #7d351f;
+  --color-accent: var(--brand-terracotta);
+  --color-accent-hover: #7e3720;
   --color-accent-soft: #f5e4dc;
 
-  --color-text: #3e2c22;
+  --color-text: var(--brand-coffee);
   --color-text-muted: #6a584c;
   --color-border: #eadccf;
   --color-border-strong: #d7c3ae;
@@ -160,12 +165,12 @@ h1, h2, h3, h4 {
   color: var(--color-text-muted);
 }
 
-/* Header & Navegación Pública (fondo #FBF6F0 y links en terracota como la maqueta) */
+/* Header & Navegación Pública (fondo Crema #FBF6EE y links en Terracota #9A4529) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(251, 246, 240, 0.95);
+  background: rgba(251, 246, 238, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -268,7 +273,7 @@ h1, h2, h3, h4 {
   font-size: 0.76rem;
 }
 
-/* Botones Píldora en Terracota (#99442A) como en la Maqueta */
+/* Botones Píldora en Terracota (#9A4529) */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -344,7 +349,7 @@ h1, h2, h3, h4 {
   width: 100%;
 }
 
-/* Hero en Arena Cálido (#F3E6D5) fiel a la Página 1 de la Maqueta */
+/* Hero en Arena (#F3E6D4) */
 .hero {
   padding: 4.5rem 0 4.25rem;
   background-color: var(--color-surface-alt);
@@ -407,7 +412,7 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 18px 42px rgba(153, 68, 42, 0.08);
+  box-shadow: 0 18px 42px rgba(154, 69, 41, 0.08);
   padding: 2rem;
 }
 
@@ -500,7 +505,7 @@ h1, h2, h3, h4 {
   color: var(--color-text-muted);
 }
 
-/* Tarjetas de Sesiones en Arena Cálido (#F3E6D5) como en Página 1-2 de la Maqueta */
+/* Tarjetas de Sesiones en Arena (#F3E6D4) */
 .services-showcase-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -746,7 +751,7 @@ h1, h2, h3, h4 {
 .alert-info {
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  border-color: rgba(153, 68, 42, 0.22);
+  border-color: rgba(154, 69, 41, 0.22);
 }
 
 /* Formularios */
@@ -1096,7 +1101,7 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
-/* Panel Operativo Propio (/mi-panel/) en Cacao #3E2C22 y Crema #FBF6F0 */
+/* Panel Operativo Propio (/mi-panel/) en Café #3E2C22 y Crema #FBF6EE */
 .panel-shell {
   display: grid;
   grid-template-columns: 252px 1fr;
@@ -1105,7 +1110,7 @@ h1, h2, h3, h4 {
 
 .panel-sidebar {
   background: var(--color-ink);
-  color: #fbf6f0;
+  color: var(--brand-cream);
   padding: 1.6rem 1.15rem;
   display: flex;
   flex-direction: column;
@@ -1143,7 +1148,7 @@ h1, h2, h3, h4 {
 }
 
 .panel-nav a {
-  color: rgba(251, 246, 240, 0.88);
+  color: rgba(251, 246, 238, 0.88);
   padding: 0.56rem 0.8rem;
   border-radius: var(--radius-sm);
   font-size: 0.9rem;
@@ -1166,7 +1171,7 @@ h1, h2, h3, h4 {
 }
 
 .panel-sidebar-footer a {
-  color: #f3e6d5;
+  color: var(--brand-sand);
 }
 
 .panel-main {
@@ -1351,7 +1356,7 @@ h1, h2, h3, h4 {
 .toolbar-btn-accent {
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  border-color: rgba(153, 68, 42, 0.22);
+  border-color: rgba(154, 69, 41, 0.22);
 }
 
 .toolbar-btn-accent:hover {
@@ -1384,7 +1389,7 @@ h1, h2, h3, h4 {
 .preview-pane-header {
   background: var(--color-primary-soft);
   color: var(--color-primary);
-  border: 1px solid rgba(153, 68, 42, 0.2);
+  border: 1px solid rgba(154, 69, 41, 0.2);
   border-radius: var(--radius-sm);
   padding: 0.5rem 0.9rem;
   font-size: 0.82rem;
@@ -1425,10 +1430,10 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-md);
 }
 
-/* Footer en Cacao Profundo (#3E2C22) idéntico al cierre de Página 3 de la Maqueta */
+/* Footer en Café (#3E2C22) con textos en Crema (#FBF6EE) y Arena (#F3E6D4) */
 .site-footer {
   background-color: var(--color-ink);
-  color: rgba(251, 246, 240, 0.88);
+  color: rgba(251, 246, 238, 0.88);
   padding: 2.75rem 0;
   margin-top: 0;
   font-size: 0.9rem;
@@ -1443,13 +1448,13 @@ h1, h2, h3, h4 {
 }
 
 .site-footer a {
-  color: #fbf6f0;
+  color: var(--brand-cream);
   text-decoration: none;
 }
 
 .site-footer a:hover {
   text-decoration: underline;
-  color: #f3e6d5;
+  color: var(--brand-sand);
 }
 
 /* Responsividad */
