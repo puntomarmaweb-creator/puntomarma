@@ -1,66 +1,65 @@
 /* ==========================================================================
-   Punto Marma · Terapias, Ayurveda & Bienestar
-   Tema Visual Fijo y Centralizado — Estética Manuscrito Botánico Ayurvédico
+   Punto Marma · Tema Visual Fijo y Centralizado
    --------------------------------------------------------------------------
-   Inspirado en los cuadernos editoriales "Ayurveda · 01 / 02 / 04":
-   papel algodón cálido, tinta sepia/espresso profunda, serifas clásicas con
-   cursivas poéticas, filetes finos con rombo central (── ◇ ──) e ilustración
-   botánica lineal en tonos arena y oliva seco.
+   Paleta cromática y proporciones basadas en "Maqueta web Punto Marma.pdf":
+   - Crema luminoso principal: #FBF6F0
+   - Arena cálido de secciones: #F3E6D5 / #EFE2CF / #E7D3BA
+   - Blanco cálido de tarjetas: #FEFDF9
+   - Terracota principal (botones, acentos y etiquetas): #99442A
+   - Cacao / Espresso oscuro (títulos y pie de página): #3E2C22
    ========================================================================== */
 
 :root {
-  /* Paleta Pergamino, Tinta Sepia, Oliva Seco y Lacre */
-  --color-bg: #f4efe4;
-  --color-bg-vignette: #e8decb;
-  --color-surface: #fbf8f2;
-  --color-surface-alt: #ede5d5;
-  --color-surface-soft: #e3d7c3;
+  /* Paleta exacta de la Maqueta Punto Marma */
+  --color-bg: #fbf6f0;
+  --color-surface: #fefdf9;
+  --color-surface-alt: #f3e6d5;
+  --color-surface-soft: #e7d3ba;
 
-  /* Tinta principal (Espresso / Sepia oscuro de los títulos editoriales) */
-  --color-primary: #352216;
-  --color-primary-hover: #22150d;
-  --color-primary-soft: #ebe2d3;
+  /* Terracota (CTA principal, etiquetas superiores y acentos) */
+  --color-primary: #99442a;
+  --color-primary-hover: #7d351f;
+  --color-primary-soft: #f5e4dc;
 
-  /* Acentos botánicos: Oliva herbario y Terracota sello de lacre */
-  --color-olive: #626f4e;
-  --color-olive-soft: #e4e7dc;
-  --color-accent: #8c4633;
-  --color-accent-hover: #713626;
-  --color-accent-soft: #f2e3dc;
+  /* Tinta Cacao / Espresso (títulos, footer y panel) */
+  --color-ink: #3e2c22;
+  --color-ink-hover: #2b1e17;
 
-  /* Trazos lineales e ilustración sepia */
-  --color-sepia-line: #9e866c;
-  --color-text: #322116;
-  --color-text-muted: #6b5746;
-  --color-border: #d8cbb6;
-  --color-border-strong: #c2b097;
+  --color-accent: #99442a;
+  --color-accent-hover: #7d351f;
+  --color-accent-soft: #f5e4dc;
 
-  /* Estados semánticos armonizados con la paleta cálida */
-  --color-success: #3f5a36;
-  --color-success-bg: #e4eadf;
-  --color-warning: #875519;
-  --color-warning-bg: #f7ead4;
-  --color-danger: #8e332c;
-  --color-danger-bg: #f5e1de;
-  --color-info: #4b5d6b;
-  --color-info-bg: #e4eaee;
+  --color-text: #3e2c22;
+  --color-text-muted: #6a584c;
+  --color-border: #eadccf;
+  --color-border-strong: #d7c3ae;
 
-  /* Tipografía Editorial (Cormorant Garamond + Lora + UI Sans limpia) */
-  --font-heading: "Cormorant Garamond", "EB Garamond", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  --font-body: "Lora", "Palatino Linotype", Georgia, serif;
+  /* Estados semánticos armonizados con tonos tierra */
+  --color-success: #3c5e3a;
+  --color-success-bg: #e5efe3;
+  --color-warning: #8a5618;
+  --color-warning-bg: #faecd6;
+  --color-danger: #963328;
+  --color-danger-bg: #f8e3e0;
+  --color-info: #6d4c3d;
+  --color-info-bg: #f1e6df;
+
+  /* Tipografía: Serif cálida para títulos + Sans limpia y cercana para lectura y UI */
+  --font-heading: "Lora", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-ui: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
-  /* Geometría editorial suave */
-  --radius-sm: 4px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* Geometría limpia y orgánica como en la maqueta */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 3px 14px rgba(53, 34, 22, 0.05);
-  --shadow-md: 0 14px 34px rgba(53, 34, 22, 0.09);
+  --shadow-sm: 0 2px 12px rgba(62, 44, 34, 0.04);
+  --shadow-md: 0 12px 30px rgba(62, 44, 34, 0.07);
 
   --container-max: 1140px;
-  --transition: 180ms ease;
+  --transition: 170ms ease;
 }
 
 *,
@@ -77,13 +76,9 @@ body {
   margin: 0;
   font-family: var(--font-body);
   font-size: 16px;
-  line-height: 1.68;
+  line-height: 1.65;
   color: var(--color-text);
   background-color: var(--color-bg);
-  /* Textura sutil de papel algodón con viñeta cálida en bordes */
-  background-image:
-    radial-gradient(circle at 50% 18%, rgba(255, 252, 245, 0.72) 0%, rgba(244, 239, 228, 0.2) 58%, rgba(226, 213, 191, 0.45) 100%);
-  background-attachment: fixed;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -105,46 +100,36 @@ a {
 }
 
 a:hover {
-  color: var(--color-accent);
+  color: var(--color-primary-hover);
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.16;
+  font-weight: 700;
+  line-height: 1.2;
   letter-spacing: -0.01em;
   margin-top: 0;
-  color: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .container {
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding: 0 1.35rem;
+  padding: 0 1.4rem;
 }
 
-/* Ornamentos Editoriales estilo "Ayurveda · 01" */
+/* Etiquetas superiores estilo maqueta (mayúsculas espaciadas en terracota) */
+.eyebrow,
 .chapter-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-heading);
-  font-size: 1.02rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--color-text-muted);
-  margin-bottom: 0.4rem;
-}
-
-.eyebrow {
   display: inline-block;
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--color-text-muted);
-  margin-bottom: 0.45rem;
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-primary);
+  margin-bottom: 0.6rem;
 }
 
 .ornament-rule {
@@ -153,14 +138,8 @@ h1, h2, h3, h4 {
   justify-content: center;
   gap: 0.7rem;
   margin: 0.85rem auto 1.15rem;
-  color: var(--color-sepia-line);
-  max-width: 220px;
-}
-
-.ornament-rule--left {
-  justify-content: flex-start;
-  margin-left: 0;
-  margin-right: 0;
+  color: var(--color-border-strong);
+  max-width: 180px;
 }
 
 .ornament-rule::before,
@@ -171,49 +150,22 @@ h1, h2, h3, h4 {
   background: var(--color-border-strong);
 }
 
-.ornament-rule--left::before {
-  display: none;
-}
-
 .ornament-diamond {
   font-size: 0.7rem;
-  line-height: 1;
-  color: var(--color-sepia-line);
+  color: var(--color-primary);
 }
 
 .editorial-italic {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1.28rem;
-  line-height: 1.45;
+  font-size: 1.05rem;
   color: var(--color-text-muted);
 }
 
-.page-folio {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.65rem;
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  color: var(--color-sepia-line);
-  margin-top: 0.75rem;
-}
-
-.page-folio::before,
-.page-folio::after {
-  content: "";
-  width: 26px;
-  height: 1px;
-  background: var(--color-border-strong);
-}
-
-/* Header & Navegación Pública */
+/* Header & Navegación Pública (fondo #FBF6F0 y links en terracota como la maqueta) */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(247, 242, 232, 0.93);
+  background: rgba(251, 246, 240, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--color-border);
 }
@@ -222,8 +174,8 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  min-height: 76px;
+  gap: 1.25rem;
+  min-height: 78px;
   flex-wrap: wrap;
   padding: 0.55rem 0;
 }
@@ -231,105 +183,104 @@ h1, h2, h3, h4 {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
-  color: var(--color-primary);
+  gap: 0.75rem;
+  color: var(--color-ink);
+}
+
+.brand-logo:hover {
+  color: var(--color-ink);
 }
 
 .brand-mark {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  color: var(--color-olive);
+  color: var(--color-primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
   flex-shrink: 0;
 }
 
 .brand-text-wrap {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .brand-title {
   font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--color-ink);
 }
 
 .brand-subtitle {
   font-family: var(--font-ui);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
   color: var(--color-text-muted);
-  margin-top: 0.12rem;
+  margin-top: 0.1rem;
 }
 
 .main-nav {
   display: flex;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.45rem;
   flex-wrap: wrap;
   font-family: var(--font-ui);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 .nav-link {
   font-weight: 500;
-  color: var(--color-text);
+  color: var(--color-primary);
   padding: 0.35rem 0.15rem;
-  border-bottom: 1.5px solid transparent;
-  letter-spacing: 0.01em;
+  border-bottom: 2px solid transparent;
 }
 
 .nav-link:hover,
 .nav-link.is-active {
-  color: var(--color-primary);
-  border-bottom-color: var(--color-accent);
+  color: var(--color-primary-hover);
+  border-bottom-color: var(--color-primary);
 }
 
 .cart-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.42rem 0.95rem;
+  padding: 0.46rem 1rem;
   border-radius: var(--radius-pill);
   background: var(--color-surface);
   border: 1px solid var(--color-border-strong);
   font-family: var(--font-ui);
   font-size: 0.86rem;
   font-weight: 600;
-  color: var(--color-primary);
+  color: var(--color-ink);
   box-shadow: var(--shadow-sm);
 }
 
 .cart-pill-count {
-  background: var(--color-olive);
-  color: #fbf8f2;
+  background: var(--color-primary);
+  color: #ffffff;
   border-radius: var(--radius-pill);
-  padding: 0.05rem 0.5rem;
+  padding: 0.06rem 0.52rem;
   font-size: 0.76rem;
 }
 
-/* Botones */
+/* Botones Píldora en Terracota (#99442A) como en la Maqueta */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.68rem 1.38rem;
+  padding: 0.72rem 1.45rem;
   border-radius: var(--radius-pill);
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   font-family: var(--font-ui);
-  font-size: 0.89rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
   cursor: pointer;
   transition: background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
   text-decoration: none;
@@ -340,115 +291,86 @@ h1, h2, h3, h4 {
   cursor: not-allowed;
 }
 
-.btn-primary {
-  background: var(--color-primary);
-  color: #fbf8f2;
-}
-
-.btn-primary:hover {
-  background: var(--color-primary-hover);
-  color: #fbf8f2;
-}
-
+.btn-primary,
 .btn-accent {
-  background: var(--color-accent);
-  color: #fbf8f2;
+  background: var(--color-primary);
+  color: #ffffff;
 }
 
+.btn-primary:hover,
 .btn-accent:hover {
-  background: var(--color-accent-hover);
-  color: #fbf8f2;
+  background: var(--color-primary-hover);
+  color: #ffffff;
 }
 
 .btn-outline {
   background: transparent;
-  border-color: var(--color-border-strong);
-  color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .btn-outline:hover {
   background: var(--color-primary-soft);
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  color: var(--color-primary-hover);
 }
 
 .btn-ghost {
   background: var(--color-surface-alt);
-  color: var(--color-text);
+  color: var(--color-ink);
   border-color: var(--color-border);
 }
 
 .btn-ghost:hover {
   background: var(--color-surface-soft);
-  color: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .btn-danger {
   background: var(--color-danger-bg);
   color: var(--color-danger);
-  border-color: rgba(142, 51, 44, 0.28);
+  border-color: rgba(150, 51, 40, 0.25);
 }
 
 .btn-danger:hover {
   background: var(--color-danger);
-  color: #fff;
+  color: #ffffff;
 }
 
 .btn-sm {
-  padding: 0.38rem 0.88rem;
-  font-size: 0.81rem;
+  padding: 0.42rem 0.95rem;
+  font-size: 0.83rem;
 }
 
-/* Hero Estilo Página de Cuaderno Ayurvédico */
+.btn-block {
+  width: 100%;
+}
+
+/* Hero en Arena Cálido (#F3E6D5) fiel a la Página 1 de la Maqueta */
 .hero {
-  position: relative;
-  overflow: hidden;
-  padding: 4.5rem 0 4rem;
-  background:
-    radial-gradient(circle at 20% 20%, rgba(255, 252, 246, 0.85) 0%, rgba(244, 239, 228, 0.4) 52%, rgba(229, 217, 196, 0.65) 100%);
-  border-bottom: 1px solid var(--color-border);
-}
-
-.hero-botanical-bg {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0.22;
-  color: var(--color-sepia-line);
-}
-
-.hero-botanical-bg--tl {
-  top: -10px;
-  left: -10px;
-  width: 220px;
-}
-
-.hero-botanical-bg--br {
-  bottom: -18px;
-  right: 12px;
-  width: 240px;
+  padding: 4.5rem 0 4.25rem;
+  background-color: var(--color-surface-alt);
 }
 
 .hero-grid {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: 1.22fr 0.88fr;
-  gap: 2.75rem;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 3rem;
   align-items: center;
 }
 
 .hero h1 {
-  font-size: clamp(2.45rem, 4.6vw, 3.75rem);
-  font-weight: 500;
-  line-height: 1.08;
-  margin-bottom: 0.65rem;
+  font-size: clamp(2.35rem, 4.4vw, 3.45rem);
+  font-weight: 700;
+  line-height: 1.13;
+  margin-bottom: 1.15rem;
+  color: var(--color-ink);
 }
 
 .hero-lead {
   font-size: 1.08rem;
   color: var(--color-text-muted);
-  margin-bottom: 1.75rem;
-  max-width: 54ch;
+  margin-bottom: 1.85rem;
+  max-width: 52ch;
 }
 
 .hero-actions {
@@ -457,58 +379,53 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
-/* Tarjeta Manuscrito con marco interior fino */
-.hero-card,
-.manuscript-card {
-  position: relative;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  padding: 2rem 1.85rem;
-  box-shadow: var(--shadow-md);
+.hero-footnote {
+  margin-top: 1.6rem;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
 }
 
-.hero-card::before,
-.manuscript-card::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(194, 176, 151, 0.42);
-  border-radius: calc(var(--radius-md) - 4px);
-  pointer-events: none;
-}
-
-.feature-list {
-  list-style: none;
-  padding: 0;
-  margin: 1.1rem 0 0;
-  display: grid;
-  gap: 0.9rem;
-}
-
-.feature-list li {
+/* Ilustración / Emblema cálido Punto Marma a la derecha del Hero */
+.hero-visual {
   display: flex;
-  gap: 0.7rem;
-  align-items: flex-start;
-  font-size: 0.94rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
-.feature-bullet {
-  color: var(--color-olive);
-  font-size: 0.9rem;
-  margin-top: 0.15rem;
+.marma-emblem-circle {
+  width: min(310px, 78vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(254, 253, 249, 0.92) 0%,
+    rgba(247, 232, 212, 0.88) 54%,
+    rgba(231, 211, 186, 0.55) 100%
+  );
+  border: 1px solid rgba(215, 195, 174, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 18px 42px rgba(153, 68, 42, 0.08);
+  padding: 2rem;
 }
 
-/* Secciones y Encabezados Editoriales */
+.hero-visual-caption {
+  margin-top: 0.9rem;
+  font-size: 0.83rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Secciones */
 .section {
-  padding: 3.75rem 0;
+  padding: 4rem 0;
 }
 
 .section-alt {
-  background:
-    linear-gradient(180deg, rgba(237, 229, 213, 0.72) 0%, rgba(244, 239, 228, 0.9) 100%);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-surface-alt);
 }
 
 .section-header {
@@ -516,7 +433,7 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   align-items: flex-end;
   gap: 1rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.1rem;
   flex-wrap: wrap;
 }
 
@@ -525,89 +442,99 @@ h1, h2, h3, h4 {
   align-items: center;
   text-align: center;
   max-width: 660px;
-  margin: 0 auto 2.4rem;
+  margin: 0 auto 2.3rem;
 }
 
 .section-header h2 {
-  margin-bottom: 0.25rem;
-  font-size: clamp(1.9rem, 3vw, 2.45rem);
-  font-weight: 500;
+  margin-bottom: 0.3rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
 }
 
 .section-subtitle {
   margin: 0;
   color: var(--color-text-muted);
-  font-size: 1rem;
+  max-width: 62ch;
 }
 
-/* Sección Doshas (Vata · Pitta · Kapha — inspirada en Ayurveda · 01, 02 y 04) */
-.dosha-grid {
+/* Tarjetas "¿Por dónde quieres empezar?" (Página 1 de la Maqueta) */
+.start-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.4rem;
 }
 
-.dosha-card {
-  position: relative;
+.start-card {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 2rem 1.6rem 1.6rem;
-  text-align: center;
+  padding: 1.75rem 1.6rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 0.55rem;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  color: var(--color-text);
 }
 
-.dosha-card::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(194, 176, 151, 0.35);
-  border-radius: calc(var(--radius-md) - 3px);
-  pointer-events: none;
+.start-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
 }
 
-.dosha-illustration {
-  width: 76px;
-  height: 76px;
-  color: var(--color-sepia-line);
-  margin: 0.35rem auto 0.85rem;
+.start-card-icon {
+  width: 36px;
+  height: 36px;
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
 }
 
-.dosha-title {
-  font-size: 1.7rem;
-  font-weight: 500;
-  margin-bottom: 0.15rem;
+.start-card h3 {
+  font-size: 1.28rem;
+  margin: 0;
 }
 
-.dosha-qualities {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 1.12rem;
-  color: var(--color-accent);
-  margin: 0 0 0.75rem;
-}
-
-.dosha-desc {
+.start-card p {
+  margin: 0;
   font-size: 0.93rem;
   color: var(--color-text-muted);
-  margin: 0 0 1.1rem;
-  flex: 1;
 }
 
-/* Grids & Tarjetas de Servicios / Productos / Blog */
+/* Tarjetas de Sesiones en Arena Cálido (#F3E6D5) como en Página 1-2 de la Maqueta */
+.services-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.5rem;
+}
+
+.service-sand-card {
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.service-sand-meta {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Grids & Tarjetas Generales (Productos y Blog sobre blanco cálido #FEFDF9) */
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
-  gap: 1.6rem;
+  gap: 1.5rem;
 }
 
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-  gap: 1.4rem;
+  gap: 1.35rem;
 }
 
 .card {
@@ -618,26 +545,30 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: var(--color-border-strong);
+}
+
+.card--padded-media .card-media {
+  margin: 0.9rem 0.9rem 0;
+  border-radius: 12px;
+  aspect-ratio: 1 / 1;
 }
 
 .card-media {
   aspect-ratio: 16 / 10;
   background: var(--color-surface-alt);
-  border-bottom: 1px solid var(--color-border);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  color: var(--color-primary);
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-ui);
+  font-size: 0.92rem;
   padding: 1rem;
   text-align: center;
 }
@@ -649,17 +580,16 @@ h1, h2, h3, h4 {
 }
 
 .card-body {
-  padding: 1.4rem;
+  padding: 1.35rem;
   display: flex;
   flex-direction: column;
   flex: 1;
 }
 
 .card-meta {
-  font-family: var(--font-ui);
-  font-size: 0.79rem;
+  font-size: 0.8rem;
   color: var(--color-text-muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
@@ -667,15 +597,22 @@ h1, h2, h3, h4 {
 }
 
 .card-title {
-  font-size: 1.42rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
+  font-size: 1.24rem;
+  margin-bottom: 0.45rem;
+}
+
+.card-title a {
+  color: var(--color-ink);
+}
+
+.card-title a:hover {
+  color: var(--color-primary);
 }
 
 .card-text {
   color: var(--color-text-muted);
-  font-size: 0.94rem;
-  margin-bottom: 1.2rem;
+  font-size: 0.92rem;
+  margin-bottom: 1.15rem;
   flex: 1;
 }
 
@@ -684,28 +621,67 @@ h1, h2, h3, h4 {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 0.95rem;
-  border-top: 1px solid var(--color-surface-alt);
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
   margin-top: auto;
 }
 
 .price-tag {
   font-family: var(--font-heading);
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-ink);
+}
+
+/* Sección Final de Presentación (Página 3 de la Maqueta) */
+.presentation-section {
+  background-color: var(--color-surface-alt);
+  padding: 4.5rem 0;
+}
+
+.presentation-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 310px) 1fr;
+  gap: 3.25rem;
+  align-items: center;
+}
+
+.presentation-portrait {
+  aspect-ratio: 4 / 5;
+  border-radius: 20px;
+  background-color: var(--color-surface-soft);
+  border: 1px solid var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  overflow: hidden;
+}
+
+.presentation-content h2 {
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  margin-bottom: 1rem;
+}
+
+.presentation-content p {
+  font-size: 1.03rem;
+  color: var(--color-text-muted);
+  margin: 0 0 1.05rem;
+  max-width: 62ch;
 }
 
 /* Badges */
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.68rem;
+  padding: 0.22rem 0.68rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-ui);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
@@ -725,13 +701,13 @@ h1, h2, h3, h4 {
 }
 
 .badge-info {
-  background: var(--color-olive-soft);
-  color: var(--color-olive);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
 }
 
 .badge-neutral {
   background: var(--color-surface-soft);
-  color: var(--color-text-muted);
+  color: var(--color-ink);
 }
 
 /* Mensajes Flash */
@@ -745,34 +721,33 @@ h1, h2, h3, h4 {
   padding: 0.85rem 1.15rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
-  font-family: var(--font-ui);
-  font-size: 0.9rem;
+  font-size: 0.91rem;
   background: var(--color-surface);
 }
 
 .alert-success {
   background: var(--color-success-bg);
   color: var(--color-success);
-  border-color: rgba(63, 90, 54, 0.28);
+  border-color: rgba(60, 94, 58, 0.25);
 }
 
 .alert-warning {
   background: var(--color-warning-bg);
   color: var(--color-warning);
-  border-color: rgba(135, 85, 25, 0.28);
+  border-color: rgba(138, 86, 24, 0.25);
 }
 
 .alert-error,
 .alert-danger {
   background: var(--color-danger-bg);
   color: var(--color-danger);
-  border-color: rgba(142, 51, 44, 0.28);
+  border-color: rgba(150, 51, 40, 0.25);
 }
 
 .alert-info {
-  background: var(--color-olive-soft);
-  color: var(--color-olive);
-  border-color: rgba(98, 111, 78, 0.28);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-color: rgba(153, 68, 42, 0.22);
 }
 
 /* Formularios */
@@ -797,11 +772,10 @@ h1, h2, h3, h4 {
 
 .form-field label {
   display: block;
-  font-family: var(--font-ui);
   font-weight: 600;
-  font-size: 0.86rem;
+  font-size: 0.87rem;
   margin-bottom: 0.35rem;
-  color: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .form-field input[type="text"],
@@ -816,12 +790,12 @@ h1, h2, h3, h4 {
 .form-field textarea,
 .input-control {
   width: 100%;
-  padding: 0.62rem 0.85rem;
+  padding: 0.64rem 0.85rem;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   font-family: var(--font-ui);
-  font-size: 0.92rem;
-  background: #fffdf9;
+  font-size: 0.93rem;
+  background: #ffffff;
   color: var(--color-text);
 }
 
@@ -833,20 +807,18 @@ h1, h2, h3, h4 {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  outline: 2px solid var(--color-olive);
-  border-color: var(--color-olive);
+  outline: 2px solid var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .help-text {
-  font-family: var(--font-ui);
-  font-size: 0.79rem;
+  font-size: 0.8rem;
   color: var(--color-text-muted);
   margin-top: 0.25rem;
 }
 
 .field-error {
-  font-family: var(--font-ui);
-  font-size: 0.81rem;
+  font-size: 0.82rem;
   color: var(--color-danger);
   margin-top: 0.25rem;
 }
@@ -855,8 +827,7 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   gap: 0.55rem;
-  font-family: var(--font-ui);
-  font-size: 0.9rem;
+  font-size: 0.91rem;
 }
 
 .checkbox-row input[type="checkbox"] {
@@ -885,16 +856,15 @@ h1, h2, h3, h4 {
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface-alt);
-  font-family: var(--font-ui);
-  font-size: 0.8rem;
+  font-size: 0.81rem;
   cursor: pointer;
-  color: var(--color-text);
+  color: var(--color-ink);
 }
 
 .date-chip:hover,
 .date-chip.is-selected {
   background: var(--color-primary);
-  color: #fbf8f2;
+  color: #ffffff;
   border-color: var(--color-primary);
 }
 
@@ -923,9 +893,8 @@ h1, h2, h3, h4 {
   padding: 0.65rem 0.5rem;
   border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  background: #fffdf9;
+  background: #ffffff;
   cursor: pointer;
-  font-family: var(--font-ui);
   font-weight: 600;
   font-size: 0.9rem;
   transition: all var(--transition);
@@ -939,12 +908,12 @@ h1, h2, h3, h4 {
 
 .slot-option input[type="radio"]:checked + .slot-label {
   background: var(--color-primary);
-  color: #fbf8f2;
+  color: #ffffff;
   border-color: var(--color-primary);
 }
 
 .slot-option input[type="radio"]:checked + .slot-label small {
-  color: rgba(251, 248, 242, 0.82);
+  color: rgba(255, 255, 255, 0.85);
 }
 
 /* Detalle, Checkout y Artículos del Blog */
@@ -983,7 +952,7 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-heading);
-  font-size: 1.4rem;
+  font-size: 1.32rem;
   font-weight: 700;
   padding-top: 0.9rem;
   border-top: 1.5px solid var(--color-border-strong);
@@ -994,34 +963,31 @@ h1, h2, h3, h4 {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 2.5rem 2.4rem;
+  padding: 2.4rem;
   max-width: 780px;
   margin: 0 auto;
   box-shadow: var(--shadow-sm);
 }
 
 .article-prose p {
-  margin-bottom: 1.2rem;
-  font-size: 1.05rem;
+  margin-bottom: 1.18rem;
+  font-size: 1.03rem;
 }
 
 .article-prose h2 {
-  font-size: 1.75rem;
-  font-weight: 600;
-  margin: 1.9rem 0 0.75rem;
+  font-size: 1.62rem;
+  margin: 1.85rem 0 0.75rem;
 }
 
 .article-prose h3 {
-  font-size: 1.38rem;
-  font-weight: 600;
-  margin: 1.5rem 0 0.6rem;
+  font-size: 1.3rem;
+  margin: 1.45rem 0 0.6rem;
 }
 
 .article-prose ul,
 .article-prose ol {
   margin: 0 0 1.25rem 1.35rem;
   padding: 0;
-  font-size: 1.03rem;
 }
 
 .article-prose li {
@@ -1030,32 +996,29 @@ h1, h2, h3, h4 {
 
 .article-prose blockquote {
   margin: 1.4rem 0;
-  padding: 1rem 1.35rem;
-  border-left: 3px solid var(--color-sepia-line);
+  padding: 1rem 1.3rem;
+  border-left: 4px solid var(--color-primary);
   background: var(--color-surface-alt);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  font-family: var(--font-heading);
-  font-size: 1.25rem;
   font-style: italic;
-  color: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .article-prose hr {
   border: 0;
   border-top: 1px solid var(--color-border-strong);
-  margin: 1.85rem auto;
-  max-width: 180px;
+  margin: 1.8rem 0;
 }
 
 .article-prose a {
-  color: var(--color-accent);
+  color: var(--color-primary);
   text-decoration: underline;
   font-weight: 500;
 }
 
 .article-prose figure,
 .article-prose .blog-figure {
-  margin: 1.6rem 0;
+  margin: 1.5rem 0;
 }
 
 .article-prose figure img,
@@ -1067,10 +1030,8 @@ h1, h2, h3, h4 {
 }
 
 .article-prose figcaption {
-  margin-top: 0.55rem;
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 0.98rem;
+  margin-top: 0.5rem;
+  font-size: 0.86rem;
   color: var(--color-text-muted);
   text-align: center;
 }
@@ -1081,7 +1042,7 @@ h1, h2, h3, h4 {
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #1b1410;
+  background: #241913;
   border: 1px solid var(--color-border);
 }
 
@@ -1105,8 +1066,7 @@ h1, h2, h3, h4 {
 .data-table {
   width: 100%;
   border-collapse: collapse;
-  font-family: var(--font-ui);
-  font-size: 0.89rem;
+  font-size: 0.9rem;
 }
 
 .data-table th,
@@ -1120,7 +1080,7 @@ h1, h2, h3, h4 {
 .data-table th {
   background: var(--color-surface-alt);
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-text-muted);
@@ -1137,7 +1097,7 @@ h1, h2, h3, h4 {
   flex-wrap: wrap;
 }
 
-/* Panel Operativo Propio (/mi-panel/) en Tinta Espresso & Pergamino */
+/* Panel Operativo Propio (/mi-panel/) en Cacao #3E2C22 y Crema #FBF6F0 */
 .panel-shell {
   display: grid;
   grid-template-columns: 252px 1fr;
@@ -1145,73 +1105,69 @@ h1, h2, h3, h4 {
 }
 
 .panel-sidebar {
-  background: #2b1b11;
-  color: #f4efe4;
+  background: var(--color-ink);
+  color: #fbf6f0;
   padding: 1.6rem 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
-  border-right: 1px solid rgba(216, 203, 182, 0.16);
 }
 
 .panel-brand {
-  color: #fbf8f2;
+  color: #ffffff;
   font-family: var(--font-heading);
-  font-size: 1.42rem;
-  font-weight: 600;
+  font-size: 1.32rem;
+  font-weight: 700;
   display: block;
 }
 
 .panel-brand small {
   display: block;
   font-family: var(--font-ui);
-  font-size: 0.73rem;
+  font-size: 0.74rem;
   font-weight: 400;
-  letter-spacing: 0.04em;
-  opacity: 0.75;
+  opacity: 0.78;
   margin-top: 0.15rem;
 }
 
 .panel-nav {
   display: grid;
   gap: 0.32rem;
-  font-family: var(--font-ui);
 }
 
 .panel-nav-group-title {
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.09em;
-  color: #c8b69e;
+  color: #d9c5b2;
   margin: 0.9rem 0 0.2rem 0.5rem;
 }
 
 .panel-nav a {
-  color: rgba(251, 248, 242, 0.86);
+  color: rgba(251, 246, 240, 0.88);
   padding: 0.56rem 0.8rem;
   border-radius: var(--radius-sm);
-  font-size: 0.89rem;
+  font-size: 0.9rem;
   font-weight: 500;
 }
 
 .panel-nav a:hover,
 .panel-nav a.is-active {
-  background: rgba(235, 226, 211, 0.15);
+  background: rgba(255, 255, 255, 0.13);
   color: #ffffff;
 }
 
 .panel-sidebar-footer {
   margin-top: auto;
   padding-top: 1rem;
-  border-top: 1px solid rgba(235, 226, 211, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
   display: grid;
   gap: 0.5rem;
-  font-family: var(--font-ui);
-  font-size: 0.83rem;
+  font-size: 0.84rem;
 }
 
 .panel-sidebar-footer a {
-  color: #e6d8c4;
+  color: #f3e6d5;
 }
 
 .panel-main {
@@ -1230,7 +1186,7 @@ h1, h2, h3, h4 {
 }
 
 .panel-header h1 {
-  font-size: 1.85rem;
+  font-size: 1.72rem;
   margin: 0;
 }
 
@@ -1250,8 +1206,7 @@ h1, h2, h3, h4 {
 }
 
 .kpi-label {
-  font-family: var(--font-ui);
-  font-size: 0.77rem;
+  font-size: 0.78rem;
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -1259,10 +1214,10 @@ h1, h2, h3, h4 {
 
 .kpi-value {
   font-family: var(--font-heading);
-  font-size: 2.05rem;
+  font-size: 1.9rem;
   font-weight: 700;
-  color: var(--color-primary);
-  margin: 0.2rem 0;
+  color: var(--color-ink);
+  margin: 0.22rem 0;
 }
 
 .filter-bar {
@@ -1285,23 +1240,22 @@ h1, h2, h3, h4 {
 }
 
 .subnav-tab {
-  padding: 0.45rem 0.95rem;
+  padding: 0.45rem 0.98rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--color-border-strong);
   background: var(--color-surface);
-  color: var(--color-text);
-  font-family: var(--font-ui);
+  color: var(--color-ink);
   font-weight: 600;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
 }
 
 .subnav-tab.is-active {
   background: var(--color-primary);
-  color: #fbf8f2;
+  color: #ffffff;
   border-color: var(--color-primary);
 }
 
-/* Editor Enriquecido de Blog + Visor en Vivo (/mi-panel/blog/) */
+/* Editor Enriquecido de Blog + Visor en Vivo */
 .blog-editor-workspace {
   display: grid;
   gap: 1.15rem;
@@ -1350,7 +1304,7 @@ h1, h2, h3, h4 {
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: #fffdf9;
+  background: #ffffff;
 }
 
 .editor-toolbar {
@@ -1381,9 +1335,9 @@ h1, h2, h3, h4 {
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-ink);
   font-family: var(--font-ui);
-  font-size: 0.8rem;
+  font-size: 0.81rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition);
@@ -1392,18 +1346,18 @@ h1, h2, h3, h4 {
 .toolbar-btn:hover,
 .toolbar-btn.is-active {
   background: var(--color-primary);
-  color: #fbf8f2;
+  color: #ffffff;
 }
 
 .toolbar-btn-accent {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-hover);
-  border-color: rgba(140, 70, 51, 0.25);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border-color: rgba(153, 68, 42, 0.22);
 }
 
 .toolbar-btn-accent:hover {
-  background: var(--color-accent);
-  color: #fff;
+  background: var(--color-primary);
+  color: #ffffff;
 }
 
 .editor-canvas.article-prose {
@@ -1413,7 +1367,7 @@ h1, h2, h3, h4 {
   min-height: 390px;
   padding: 1.35rem 1.5rem;
   outline: none;
-  background: #fffdf9;
+  background: #ffffff;
   box-shadow: none;
 }
 
@@ -1429,13 +1383,12 @@ h1, h2, h3, h4 {
 }
 
 .preview-pane-header {
-  background: var(--color-olive-soft);
-  color: var(--color-olive);
-  border: 1px solid rgba(98, 111, 78, 0.25);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  border: 1px solid rgba(153, 68, 42, 0.2);
   border-radius: var(--radius-sm);
   padding: 0.5rem 0.9rem;
-  font-family: var(--font-ui);
-  font-size: 0.81rem;
+  font-size: 0.82rem;
   font-weight: 700;
 }
 
@@ -1456,7 +1409,7 @@ h1, h2, h3, h4 {
   position: fixed;
   inset: 0;
   z-index: 90;
-  background: rgba(34, 21, 13, 0.56);
+  background: rgba(62, 44, 34, 0.52);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1473,32 +1426,31 @@ h1, h2, h3, h4 {
   box-shadow: var(--shadow-md);
 }
 
-/* Footer */
+/* Footer en Cacao Profundo (#3E2C22) idéntico al cierre de Página 3 de la Maqueta */
 .site-footer {
-  background: #2b1b11;
-  color: rgba(244, 239, 228, 0.86);
-  padding: 2.85rem 0;
-  margin-top: 3.5rem;
-  font-size: 0.92rem;
-  border-top: 1px solid var(--color-border-strong);
+  background-color: var(--color-ink);
+  color: rgba(251, 246, 240, 0.88);
+  padding: 2.75rem 0;
+  margin-top: 0;
+  font-size: 0.9rem;
 }
 
 .footer-grid {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 2rem;
   flex-wrap: wrap;
 }
 
 .site-footer a {
-  color: #f4efe4;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: #fbf6f0;
+  text-decoration: none;
 }
 
 .site-footer a:hover {
-  color: #d8c3a5;
+  text-decoration: underline;
+  color: #f3e6d5;
 }
 
 /* Responsividad */
@@ -1518,11 +1470,16 @@ h1, h2, h3, h4 {
 
 @media (max-width: 920px) {
   .hero-grid,
-  .dosha-grid,
+  .start-grid,
+  .presentation-grid,
   .booking-layout,
   .split-layout,
   .checkout-layout {
     grid-template-columns: 1fr;
+  }
+
+  .presentation-portrait {
+    max-width: 280px;
   }
 
   .panel-shell {

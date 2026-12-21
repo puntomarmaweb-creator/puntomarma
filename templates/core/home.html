@@ -1,198 +1,187 @@
 {% extends "base.html" %}
 {% load clp_tags %}
 
-{% block title %}{{ site_brand }} · Terapias Integrativas, Ayurveda y Bienestar en Chile{% endblock %}
+{% block title %}{{ site_brand }} · Terapias, Agendamiento y Tienda de Bienestar en Chile{% endblock %}
 
 {% block content %}
+<!-- 1. HERO EN ARENA CÁLIDO (#F3E6D5) -->
 <section class="hero">
-  <!-- Ramas botánicas lineales decorativas -->
-  <svg class="hero-botanical-bg hero-botanical-bg--tl" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
-    <path d="M8 6c42 36 86 88 122 158"/>
-    <path d="M46 42c-22 2-36 14-40 32 20-2 36-12 40-32Z"/>
-    <path d="M62 58c18-12 38-14 56-4-16 14-36 16-56 4Z"/>
-    <path d="M82 88c-24 4-38 18-40 38 22-4 36-16 40-38Z"/>
-    <path d="M98 110c20-10 40-10 56 2-18 12-38 12-56-2Z"/>
-  </svg>
-  <svg class="hero-botanical-bg hero-botanical-bg--br" viewBox="0 0 240 220" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
-    <path d="M225 212c-34-46-78-96-140-142"/>
-    <path d="M188 168c2-24 14-38 32-44-2 22-12 38-32 44Z"/>
-    <path d="M160 138c-22 4-38 16-44 34 20-2 36-14 44-34Z"/>
-    <path d="M136 112c4-22 16-36 36-40-4 20-16 34-36 40Z"/>
-  </svg>
-
   <div class="container hero-grid">
     <div>
-      <span class="chapter-tag">Bienestar &amp; Ayurveda · 01</span>
-      <h1>Una invitación a volver a lo esencial.</h1>
-      <div class="ornament-rule ornament-rule--left" aria-hidden="true">
-        <span class="ornament-diamond">◇</span>
-      </div>
-      <p class="editorial-italic" style="margin: 0 0 1rem;">
-        Reconoce tu propia naturaleza — y desde ahí orienta tu descanso, tu rutina y tu cuidado.
-      </p>
+      <span class="eyebrow">Terapias · Ayurveda · Bienestar</span>
+      <h1>Tu cuerpo te está hablando.<br>¿Lo estás escuchando?</h1>
       <p class="hero-lead">
-        Espacio terapéutico dedicado al bienestar integral, combinando la sabiduría tradicional
-        del Ayurveda, terapias corporales Punto Marma y oleación herbal tibia.
+        Simple, cercano y a tu ritmo. Te acompañamos a entender tu cuerpo,
+        calmar tu sistema nervioso y recuperar tu equilibrio diario.
       </p>
       <div class="hero-actions">
-        <a href="{% url 'booking:page' %}" class="btn btn-primary">Agendar mi sesión</a>
-        <a href="{% url 'shop:list' %}" class="btn btn-outline">Explorar tienda</a>
+        <a href="{% url 'booking:page' %}" class="btn btn-primary">Agendar sesión</a>
+        <a href="{% url 'shop:list' %}" class="btn btn-outline">Ver productos</a>
+      </div>
+      <div class="hero-footnote">
+        Atención personalizada · Masajes y puntos Marma · Principios prácticos de Medicina Ayurveda
       </div>
     </div>
 
-    <aside class="hero-card" aria-label="Mirada integrativa">
-      <div class="chapter-tag" style="font-size: 0.92rem;">Prakriti · Cuidado Consciente</div>
-      <h3 style="font-size: 1.65rem; margin-bottom: 0.4rem;">Todos tenemos una naturaleza propia.</h3>
-      <p style="margin: 0; color: var(--color-text-muted); font-size: 0.93rem;">
-        Conocer qué te sostiene y qué te desgasta permite elegir tus terapias y hábitos con mayor sentido.
-      </p>
-      <ul class="feature-list">
-        <li>
-          <span class="feature-bullet" aria-hidden="true">✦</span>
-          <span><strong>Atención personalizada:</strong> sesiones guiadas por especialistas y adaptadas a tu constitución.</span>
-        </li>
-        <li>
-          <span class="feature-bullet" aria-hidden="true">✦</span>
-          <span><strong>Reserva online prepago:</strong> bloques reales con pausa de descanso entre cada atención.</span>
-        </li>
-        <li>
-          <span class="feature-bullet" aria-hidden="true">✦</span>
-          <span><strong>Calor, hierbas y oleación:</strong> productos naturales en CLP para sostener tu ritmo en casa.</span>
-        </li>
-      </ul>
-      <div style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--color-border); font-family: var(--font-ui); font-size: 0.82rem; color: var(--color-text-muted); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-        <span>Síguenos en redes sociales:</span>
-        <a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer" style="font-weight: 600; color: var(--color-accent);">{{ instagram_handle }} ↗</a>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="marma-emblem-circle">
+        <svg viewBox="0 0 200 200" width="210" height="210" fill="none">
+          <defs>
+            <radialGradient id="marmaGlow" cx="50%" cy="50%" r="48%">
+              <stop offset="0%" stop-color="#99442A" stop-opacity="0.72"/>
+              <stop offset="45%" stop-color="#D4845A" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#F3E6D5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="100" cy="100" r="88" stroke="#D7C3AE" stroke-width="1"/>
+          <circle cx="100" cy="100" r="64" stroke="#C8B097" stroke-width="1" stroke-dasharray="3 4"/>
+          <!-- Loto / Silueta serena lineal con punto Hridaya Marma cálido al centro -->
+          <path d="M100 34C112 56 116 78 100 96C84 78 88 56 100 34Z" stroke="#9E8267" stroke-width="1.3"/>
+          <path d="M100 96C120 82 142 82 156 96C142 112 120 112 100 96Z" stroke="#9E8267" stroke-width="1.3"/>
+          <path d="M100 96C80 82 58 82 44 96C58 112 80 112 100 96Z" stroke="#9E8267" stroke-width="1.3"/>
+          <path d="M64 146C78 134 122 134 136 146" stroke="#9E8267" stroke-width="1.3" stroke-linecap="round"/>
+          <path d="M50 158C74 146 126 146 150 158" stroke="#C8B097" stroke-width="1.2" stroke-linecap="round"/>
+          <circle cx="100" cy="100" r="34" fill="url(#marmaGlow)"/>
+          <circle cx="100" cy="100" r="6" fill="#99442A"/>
+        </svg>
       </div>
-    </aside>
+      <div class="hero-visual-caption">Hridaya marma · centro de calma y equilibrio</div>
+    </div>
   </div>
 </section>
 
-<!-- SECCIÓN EDITORIAL INSPIRADA EN LOS CUADERNOS AYURVEDA · 01, 02 Y 04 -->
-<section class="section section-alt">
+<!-- 2. ACCESOS RÁPIDOS PRÁCTICOS ("¿Por dónde quieres empezar?") -->
+<section class="section">
   <div class="container">
     <div class="section-header section-header--centered">
-      <span class="chapter-tag">Ayurveda · 02</span>
-      <h2>Vata, Pitta y Kapha.</h2>
-      <div class="ornament-rule" aria-hidden="true">
-        <span class="ornament-diamond">◇</span>
-      </div>
-      <p class="editorial-italic" style="margin: 0;">
-        De los cinco elementos —espacio, aire, fuego, agua y tierra— surgen estas tres energías,
-        presentes en ti en una proporción única: tu Prakriti.
-      </p>
+      <h2>¿Por dónde quieres empezar?</h2>
     </div>
 
-    <div class="dosha-grid">
-      <article class="dosha-card">
-        <svg class="dosha-illustration" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
-          <path d="M14 52c16-2 28-14 44-12 8 1 12 6 8 11-4 4-11 2-12-3"/>
-          <path d="M18 62c18 2 32-6 48-4"/>
-          <circle cx="30" cy="28" r="3"/>
-          <path d="M30 31c-3 10-7 20-12 31"/>
-          <path d="M30 25v-9M25 26l-6-6M35 26l6-6M23 30h-8M37 30h8"/>
-          <path d="M54 20c4-2 9-1 11 2-4 3-8 2-11-2Z"/>
+    <div class="start-grid">
+      <a href="{% url 'booking:page' %}" class="start-card">
+        <svg class="start-card-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="4" y="6" width="24" height="22" rx="4"/>
+          <path d="M10 3v6M22 3v6M4 13h24"/>
+          <circle cx="16" cy="20" r="2.5" fill="currentColor" stroke="none"/>
         </svg>
-        <h3 class="dosha-title">Vata</h3>
-        <p class="dosha-qualities">Móvil, ligero, seco, frío y sutil.</p>
-        <p class="dosha-desc">
-          La energía del movimiento y la creatividad. Cuando todo afuera se mueve demasiado,
-          el calor, la oleación tibia y el descanso regular le ayudan a volver a tierra.
-        </p>
-        <div class="page-folio" aria-hidden="true">01</div>
-      </article>
+        <h3>Agendar Hora</h3>
+        <p>Elige tu terapia o masaje, revisa los bloques disponibles en tiempo real y reserva online.</p>
+      </a>
 
-      <article class="dosha-card">
-        <svg class="dosha-illustration" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
-          <path d="M40 18c8 12 14 20 14 30a14 14 0 0 1-28 0c0-10 6-18 14-30Z"/>
-          <path d="M40 32c4 7 7 11 7 17a7 7 0 0 1-14 0c0-6 3-10 7-17Z"/>
-          <path d="M40 8v5M24 14l3 4M56 14l-3 4M16 28l5 2M64 28l-5 2"/>
+      <a href="{% url 'blog:list' %}" class="start-card">
+        <svg class="start-card-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="16" cy="16" r="11"/>
+          <circle cx="16" cy="16" r="5"/>
+          <circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/>
         </svg>
-        <h3 class="dosha-title">Pitta</h3>
-        <p class="dosha-qualities">Cálido, agudo, luminoso y transformador.</p>
-        <p class="dosha-desc">
-          La energía del fuego, el metabolismo y el discernimiento. La pausa consciente, el toque
-          sereno sobre puntos Marma y las hierbas suaves armonizan su intensidad.
-        </p>
-        <div class="page-folio" aria-hidden="true">02</div>
-      </article>
+        <h3>Blog</h3>
+        <p>Artículos prácticos, hábitos cotidianos y ejercicios simples para aplicar en tu día a día.</p>
+      </a>
 
-      <article class="dosha-card">
-        <svg class="dosha-illustration" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
-          <path d="M40 22c5 8 7 17 0 26-7-9-5-18 0-26Z"/>
-          <path d="M40 48c7-6 15-8 21-4-3 8-11 12-21 10"/>
-          <path d="M40 48c-7-6-15-8-21-4 3 8 11 12 21 10"/>
-          <path d="M16 62c8-3 16 3 24 0s16-3 24 0"/>
+      <a href="{% url 'shop:list' %}" class="start-card">
+        <svg class="start-card-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5h10v4l3 4v13a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V13l3-4V5Z"/>
+          <path d="M11 9h10M13 18h6"/>
         </svg>
-        <h3 class="dosha-title">Kapha</h3>
-        <p class="dosha-qualities">Estable, nutritivo, suave y sostenedor.</p>
-        <p class="dosha-desc">
-          La energía de la estructura, la inmunidad y la calma profunda. El estímulo vital, el
-          drenaje y los aromas botánicos cálidos despiertan su fluidez natural.
-        </p>
-        <div class="page-folio" aria-hidden="true">03</div>
-      </article>
+        <h3>Tienda</h3>
+        <p>Aceites corporales, guateros de semillas y productos artesanales hechos en pequeños lotes.</p>
+      </a>
     </div>
   </div>
 </section>
 
-<section class="section">
+<!-- 3. SESIONES Y TERAPIAS (Tarjetas arena cálido #F3E6D5 con botón píldora terracota) -->
+<section class="section" style="padding-top: 1rem;">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="chapter-tag">Terapias · 03</span>
-        <h2>Sesiones y Masajes Ayurvédicos</h2>
-        <p class="section-subtitle">Elige la terapia que tu cuerpo necesita hoy y agenda tu bloque online.</p>
+        <span class="eyebrow">Agendamiento</span>
+        <h2>Sesiones y Terapias</h2>
+        <p class="section-subtitle">Reserva tu bloque horario con confirmación inmediata al completar el pago.</p>
       </div>
-      <a href="{% url 'booking:page' %}" class="btn btn-outline btn-sm">Ver agenda disponible</a>
+      <a href="{% url 'booking:page' %}" class="btn btn-outline btn-sm">Ver todos los horarios</a>
     </div>
 
     {% if featured_services %}
-      <div class="grid-3">
+      <div class="services-showcase-grid">
         {% for service in featured_services %}
-          <article class="card">
-            <div class="card-media">
-              {% if service.image %}
-                <img src="{{ service.image.url }}" alt="{{ service.name }}">
-              {% else %}
-                <span>✦ {{ service.name }}</span>
-              {% endif %}
+          <article class="service-sand-card">
+            <h3 style="font-size: 1.4rem; margin-bottom: 0.25rem;">{{ service.name }}</h3>
+            <div class="service-sand-meta">{{ service.duration_minutes }} min · atención presencial</div>
+            <p class="card-text" style="margin-bottom: 1.5rem;">{{ service.description|truncatewords:28 }}</p>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: auto; padding-top: 0.5rem;">
+              <span class="price-tag" style="font-size: 1.5rem;">{{ service.price|clp }}</span>
+              <a href="{% url 'booking:page' %}?servicio={{ service.slug }}" class="btn btn-primary btn-sm">Agendar</a>
             </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="color: var(--color-text-muted);">Pronto publicaremos nuestras sesiones disponibles.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- 4. BLOG PRÁCTICO (Franja arena cálido #F3E6D5 con tarjetas blancas limpias) -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="eyebrow">Blog</span>
+        <h2>Artículos y Guías en Simple</h2>
+        <p class="section-subtitle">Sin palabras difíciles ni cambios drásticos: pequeños ajustes que puedes empezar hoy.</p>
+      </div>
+      <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">Ver todos los artículos</a>
+    </div>
+
+    {% if latest_posts %}
+      <div class="grid-3">
+        {% for post in latest_posts %}
+          <article class="card">
+            <a href="{{ post.get_absolute_url }}" class="card-media" style="margin: 0.9rem 0.9rem 0; border-radius: 10px;">
+              {% if post.cover_image %}
+                <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
+              {% else %}
+                <span>{{ site_brand }}</span>
+              {% endif %}
+            </a>
             <div class="card-body">
               <div class="card-meta">
-                <span class="badge badge-info">{{ service.duration_minutes }} min</span>
+                <span>{{ post.published_at|default:post.created_at|date:"d/m/Y" }}</span>
               </div>
-              <h3 class="card-title">{{ service.name }}</h3>
-              <p class="card-text">{{ service.description|truncatewords:26 }}</p>
-              <div class="card-footer">
-                <span class="price-tag">{{ service.price|clp }}</span>
-                <a href="{% url 'booking:page' %}?servicio={{ service.slug }}" class="btn btn-primary btn-sm">Agendar hora</a>
+              <h3 class="card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
+              <p class="card-text">{{ post.excerpt|truncatewords:22 }}</p>
+              <div style="margin-top: auto;">
+                <a href="{{ post.get_absolute_url }}" style="font-weight: 700; font-size: 0.9rem; text-decoration: underline;">
+                  Leer artículo
+                </a>
               </div>
             </div>
           </article>
         {% endfor %}
       </div>
     {% else %}
-      <p style="color: var(--color-text-muted);">Pronto publicaremos nuestras terapias disponibles.</p>
+      <p style="color: var(--color-text-muted);">Aún no hay artículos publicados.</p>
     {% endif %}
   </div>
 </section>
 
-<section class="section section-alt">
+<!-- 5. TIENDA DE PRODUCTOS (Fondo crema #FBF6F0 con tarjetas blancas y botón píldora terracota) -->
+<section class="section">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="chapter-tag">Tienda · 04</span>
-        <h2>Productos para tu Ritual Diario</h2>
-        <p class="section-subtitle">Aceites de oleación tibia, guateros de semillas y cuidado natural.</p>
+        <span class="eyebrow">Tienda</span>
+        <h2>Productos Destacados</h2>
+        <p class="section-subtitle">Elaborados con dedicación en pequeños lotes, con los mismos cuidados que usamos en consulta.</p>
       </div>
-      <a href="{% url 'shop:list' %}" class="btn btn-outline btn-sm">Explorar tienda</a>
+      <a href="{% url 'shop:list' %}" class="btn btn-outline btn-sm">Ir a la tienda</a>
     </div>
 
     {% if featured_products %}
       <div class="grid-4">
         {% for product in featured_products %}
-          <article class="card">
+          <article class="card card--padded-media">
             <a href="{{ product.get_absolute_url }}" class="card-media">
               {% if product.image %}
                 <img src="{{ product.image.url }}" alt="{{ product.name }}">
@@ -201,30 +190,28 @@
               {% endif %}
             </a>
             <div class="card-body">
-              <div class="card-meta">
+              <h3 class="card-title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+              <p class="card-text">{{ product.description|truncatewords:16 }}</p>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+                <span class="price-tag">{{ product.price|clp }}</span>
                 {% if product.in_stock %}
                   <span class="badge badge-success">Stock: {{ product.stock }}</span>
                 {% else %}
                   <span class="badge badge-neutral">Agotado</span>
                 {% endif %}
               </div>
-              <h3 class="card-title"><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
-              <p class="card-text">{{ product.description|truncatewords:18 }}</p>
-              <div class="card-footer">
-                <span class="price-tag">{{ product.price|clp }}</span>
-                {% if product.in_stock %}
-                  <form method="post" action="{% url 'shop:cart_add' product.id %}"
-                        hx-post="{% url 'shop:cart_add' product.id %}"
-                        hx-swap="none">
-                    {% csrf_token %}
-                    <input type="hidden" name="quantity" value="1">
-                    <input type="hidden" name="next" value="{{ request.path }}">
-                    <button type="submit" class="btn btn-accent btn-sm">Agregar</button>
-                  </form>
-                {% else %}
-                  <span class="badge badge-neutral">Sin stock</span>
-                {% endif %}
-              </div>
+              {% if product.in_stock %}
+                <form method="post" action="{% url 'shop:cart_add' product.id %}"
+                      hx-post="{% url 'shop:cart_add' product.id %}"
+                      hx-swap="none">
+                  {% csrf_token %}
+                  <input type="hidden" name="quantity" value="1">
+                  <input type="hidden" name="next" value="{{ request.path }}">
+                  <button type="submit" class="btn btn-primary btn-sm btn-block">Agregar al carrito</button>
+                </form>
+              {% else %}
+                <button type="button" class="btn btn-ghost btn-sm btn-block" disabled>Sin stock</button>
+              {% endif %}
             </div>
           </article>
         {% endfor %}
@@ -235,44 +222,36 @@
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="chapter-tag">Blog · 05</span>
-        <h2>Últimos Artículos del Blog</h2>
-        <p class="section-subtitle">Guías prácticas sobre descanso, hábitos saludables, masajes y bienestar diario.</p>
-      </div>
-      <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">Ver todos los artículos</a>
+<!-- 6. SECCIÓN FINAL DE PRESENTACIÓN (Inspirada en Página 3 de la Maqueta, con texto genérico) -->
+<section id="presentacion" class="presentation-section">
+  <div class="container presentation-grid">
+    <div class="presentation-portrait" aria-label="Espacio de imagen de presentación">
+      <svg width="74" height="74" viewBox="0 0 80 80" fill="none" stroke="#99442A" stroke-width="1.4" aria-hidden="true" style="margin-bottom: 0.85rem; opacity: 0.85;">
+        <circle cx="40" cy="40" r="32"/>
+        <circle cx="40" cy="40" r="19" stroke-dasharray="3 3"/>
+        <circle cx="40" cy="40" r="5" fill="#99442A" stroke="none"/>
+      </svg>
+      <span style="font-weight: 600; font-size: 0.9rem; color: var(--color-ink);">Foto de presentación</span>
+      <span style="font-size: 0.8rem; margin-top: 0.2rem;">Espacio terapéutico</span>
     </div>
 
-    {% if latest_posts %}
-      <div class="grid-3">
-        {% for post in latest_posts %}
-          <article class="card">
-            <a href="{{ post.get_absolute_url }}" class="card-media">
-              {% if post.cover_image %}
-                <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
-              {% else %}
-                <span>Blog · {{ site_brand }}</span>
-              {% endif %}
-            </a>
-            <div class="card-body">
-              <div class="card-meta">
-                <span>{{ post.published_at|default:post.created_at|date:"d \d\e F, Y" }}</span>
-              </div>
-              <h3 class="card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
-              <p class="card-text">{{ post.excerpt|truncatewords:24 }}</p>
-              <div class="card-footer">
-                <a href="{{ post.get_absolute_url }}" class="btn btn-ghost btn-sm">Leer artículo →</a>
-              </div>
-            </div>
-          </article>
-        {% endfor %}
+    <div class="presentation-content">
+      <span class="eyebrow">Presentación</span>
+      <h2>Un espacio cercano para escuchar a tu cuerpo</h2>
+      <p>
+        Después de años de experiencia en el ámbito de la salud y el acompañamiento terapéutico,
+        Punto Marma nace para mirar el bienestar desde un lugar humano y cotidiano: uno donde
+        cada persona aprende a reconocer sus señales físicas y respetar sus propios tiempos.
+      </p>
+      <p>
+        Unimos el criterio profesional con terapias corporales y herramientas prácticas del
+        Ayurveda para acompañarte de forma simple, cálida y a tu ritmo.
+      </p>
+      <div class="inline-actions" style="margin-top: 1.4rem;">
+        <a href="{% url 'booking:page' %}" class="btn btn-primary btn-sm">Agendar una sesión</a>
+        <a href="{% url 'shop:list' %}" class="btn btn-outline btn-sm">Conocer productos</a>
       </div>
-    {% else %}
-      <p style="color: var(--color-text-muted);">Aún no hay artículos publicados.</p>
-    {% endif %}
+    </div>
   </div>
 </section>
 {% endblock %}

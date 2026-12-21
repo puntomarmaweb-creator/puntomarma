@@ -41,10 +41,10 @@ def _make_demo_image(
     img = Image.new("RGB", (width, height), color=bg_rgb)
     draw = ImageDraw.Draw(img)
 
-    sepia_line = (148, 123, 96)
-    border_outer = (204, 187, 163)
-    border_inner = (218, 204, 183)
-    ink_dark = (74, 50, 34)
+    sepia_line = (166, 134, 106)
+    border_outer = (215, 195, 174)
+    border_inner = (229, 213, 195)
+    ink_dark = (62, 44, 34)
 
     # Marco doble editorial de manuscrito
     m1, m2 = 22, 30
@@ -184,7 +184,7 @@ class Command(BaseCommand):
                 "buffer_minutes": 15,
                 "price": 36000,
                 "is_featured": True,
-                "colors": ((243, 236, 223), (124, 136, 102)),
+                "colors": ((241, 228, 210), (153, 68, 42)),
                 "motif": "lotus",
             },
             {
@@ -301,7 +301,7 @@ class Command(BaseCommand):
                 "price": 16900,
                 "stock": 14,
                 "is_featured": True,
-                "colors": ((243, 236, 223), (175, 146, 112)),
+                "colors": ((239, 226, 207), (153, 68, 42)),
                 "motif": "vessel",
             },
             {
@@ -314,7 +314,7 @@ class Command(BaseCommand):
                 "price": 19500,
                 "stock": 9,
                 "is_featured": True,
-                "colors": ((240, 234, 221), (126, 138, 104)),
+                "colors": ((239, 226, 207), (153, 68, 42)),
                 "motif": "botanical",
             },
             {
@@ -401,7 +401,7 @@ class Command(BaseCommand):
                     "ritmos reales es el primer paso para habitar tu cuerpo con amabilidad.</p>"
                 ),
                 "status": Post.Status.PUBLISHED,
-                "colors": ((243, 237, 224), (122, 134, 98)),
+                "colors": ((241, 228, 210), (153, 68, 42)),
                 "motif": "botanical",
             },
             {
