@@ -109,6 +109,32 @@ El proyecto incluye `render.yaml`, `build.sh`, `start.sh` y `WhiteNoise` listos 
 
 ---
 
+## Paso Post-Demo: Activar Neon (PostgreSQL) + Cloudinary (Imágenes Persistentes)
+
+El código ya incluye soporte nativo para **Neon Serverless Postgres** (`psycopg[binary]`, `sslmode=require` y `CONN_HEALTH_CHECKS=True`) y **Cloudinary** (`core/storage.py`) sin tocar vistas ni modelos. Cuando termines de mostrar el demo inicial y quieras persistencia real en Render (o cualquier PaaS/VPS):
+
+1. **Base de datos en Neon (`https://neon.tech`):**
+   - Crea un proyecto gratuito en Neon y copia el **Pooled Connection String**.
+   - Agrégalo en las variables de entorno de Render como:
+     ```env
+     DATABASE_URL=postgresql://usuario:clave@ep-tu-instancia-pooler.aws.neon.tech/neondb?sslmode=require
+     ```
+2. **Imágenes en Cloudinary (`https://cloudinary.com`):**
+   - En el Dashboard de Cloudinary copia la variable **API Environment variable** (`cloudinary://...`).
+   - Agrégala en Render como:
+     ```env
+     CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+     ```
+   - Automáticamente todas las portadas de blog, fotos insertadas en el editor en vivo, imágenes de productos y fotos de servicios se subirán al CDN de Cloudinary bajo la carpeta `puntomarma/`.
+3. **Ajustar banderas de demo a modo persistente:**
+   - Una vez cargada la base inicial (el primer arranque con `AUTO_SEED_DEMO=True` poblará Neon y subirá las láminas base a Cloudinary), cambia en Render:
+     ```env
+     AUTO_SEED_DEMO=False
+     SERVE_MEDIA=False
+     ```
+
+---
+
 ## Despliegue en Producción (VPS Linux con PostgreSQL + Gunicorn + Caddy/Nginx)
 1. Copiar `.env.example` a `.env` y configurar:
    - `DJANGO_DEBUG=False`

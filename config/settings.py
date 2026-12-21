@@ -9,7 +9,7 @@ Configurado para:
 import os
 from pathlib import Path
 import sys
-from urllib.parse import unquote, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -115,23 +115,32 @@ TEMPLATES = [
 WSGI_APPLICATION = "config.wsgi.application"
 ASGI_APPLICATION = "config.asgi.application"
 
-# Base de datos: soporta DATABASE_URL (Render/PaaS), variables DB_* (VPS) o SQLite por defecto
+# Base de datos: soporta Neon PostgreSQL (DATABASE_URL con SSL + health checks), VPS (DB_*) o SQLite
+def parse_database_url(db_url: str) -> dict:
+    """Convierte un DATABASE_URL (ej. Neon Postgres con ?sslmode=require) en configuración Django."""
+    parsed = urlparse(db_url)
+    query_params = {k: v[-1] for k, v in parse_qs(parsed.query).items() if v}
+    config: dict = {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": unquote(parsed.path.lstrip("/")),
+        "USER": unquote(parsed.username or ""),
+        "PASSWORD": unquote(parsed.password or ""),
+        "HOST": parsed.hostname or "127.0.0.1",
+        "PORT": str(parsed.port or 5432),
+        "CONN_MAX_AGE": int(os.environ.get("DB_CONN_MAX_AGE", "60")),
+        # Indispensable para Neon Serverless (recicla conexiones cerradas tras scale-to-zero)
+        "CONN_HEALTH_CHECKS": True,
+    }
+    if query_params:
+        config["OPTIONS"] = query_params
+    return config
+
+
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
 DB_ENGINE = os.environ.get("DB_ENGINE", "django.db.backends.sqlite3")
 
 if DATABASE_URL:
-    parsed_db = urlparse(DATABASE_URL)
-    DATABASES = {
-        "default": {
-            "ENGINE": "django.db.backends.postgresql",
-            "NAME": unquote(parsed_db.path.lstrip("/")),
-            "USER": unquote(parsed_db.username or ""),
-            "PASSWORD": unquote(parsed_db.password or ""),
-            "HOST": parsed_db.hostname or "127.0.0.1",
-            "PORT": str(parsed_db.port or 5432),
-            "CONN_MAX_AGE": 60,
-        }
-    }
+    DATABASES = {"default": parse_database_url(DATABASE_URL)}
 elif DB_ENGINE == "django.db.backends.sqlite3":
     DATABASES = {
         "default": {
@@ -165,15 +174,26 @@ TIME_ZONE = "America/Santiago"
 USE_I18N = True
 USE_TZ = True
 
-# Archivos estáticos (WhiteNoise en producción) y multimedia
+# Archivos estáticos (WhiteNoise) y multimedia (Local en demo/dev, Cloudinary en post-demo)
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+CLOUDINARY_URL = os.environ.get("CLOUDINARY_URL", "").strip()
+CLOUDINARY_CLOUD_NAME = os.environ.get("CLOUDINARY_CLOUD_NAME", "").strip()
+CLOUDINARY_API_KEY = os.environ.get("CLOUDINARY_API_KEY", "").strip()
+CLOUDINARY_API_SECRET = os.environ.get("CLOUDINARY_API_SECRET", "").strip()
+CLOUDINARY_FOLDER = os.environ.get("CLOUDINARY_FOLDER", "puntomarma").strip()
+USE_CLOUDINARY = bool(CLOUDINARY_URL or (CLOUDINARY_CLOUD_NAME and CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET))
+
 IS_RUNNING_TESTS = "test" in sys.argv
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": (
+            "core.storage.CloudinaryMediaStorage"
+            if (USE_CLOUDINARY and not IS_RUNNING_TESTS)
+            else "django.core.files.storage.FileSystemStorage"
+        ),
     },
     "staticfiles": {
         "BACKEND": (
@@ -186,8 +206,8 @@ STORAGES = {
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
-# Permite servir /media/ directamente desde Django en demos PaaS como Render Free sin Nginx
-SERVE_MEDIA = _env_bool("SERVE_MEDIA", default=DEBUG)
+# Permite servir /media/ local en el demo inicial sin Cloudinary; con Cloudinary activo no hace falta
+SERVE_MEDIA = _env_bool("SERVE_MEDIA", default=DEBUG and not USE_CLOUDINARY)
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
