@@ -183,28 +183,44 @@ h1, h2, h3, h4 {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-family: var(--font-heading);
-  font-size: 1.35rem;
-  font-weight: 700;
+  gap: 0.78rem;
   color: var(--color-ink);
 }
 
 .brand-logo:hover {
-  color: var(--color-primary);
+  color: var(--color-ink);
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--color-primary);
-  color: #ffffff;
+  width: 40px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.95rem;
   flex-shrink: 0;
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+}
+
+.brand-title {
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.brand-subtitle {
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+  margin-top: 0.14rem;
 }
 
 .main-nav {

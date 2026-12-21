@@ -7,7 +7,7 @@ def site_context(request):
     cart = Cart(request)
     return {
         "site_brand": "Punto Marma",
-        "site_subtitle": "Terapias · Ayurveda · Bienestar",
+        "site_subtitle": "Integrando Medicinas",
         "site_tagline": "Terapias corporales, bienestar ayurvédico y autocuidado consciente en Chile",
         "instagram_url": "https://www.instagram.com/",
         "instagram_handle": "@espacio.bienestar",
