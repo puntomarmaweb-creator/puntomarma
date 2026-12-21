@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ site_brand }} · Terapias &amp; Bienestar{% endblock %}</title>
+  <title>{% block title %}{{ site_brand }} · Enfermería &amp; Ayurveda{% endblock %}</title>
   <meta name="description" content="{{ site_tagline }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/theme.css' %}">
   <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
   <script src="{% static 'js/app.js' %}" defer></script>
@@ -13,15 +16,26 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="{% url 'core:home' %}" class="brand-logo">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        <span>{{ site_brand }}</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20c0-6.5 4-11 8-12-1 5.5-3.5 10-8 12Z"/>
+            <path d="M12 20c0-6.5-4-11-8-12 1 5.5 3.5 10 8 12Z"/>
+            <path d="M12 20V5"/>
+            <path d="M12 5c1.6 2.2 2.4 4.5 2.4 7"/>
+            <path d="M12 5c-1.6 2.2-2.4 4.5-2.4 7"/>
+          </svg>
+        </span>
+        <span class="brand-text-wrap">
+          <span class="brand-title">{{ site_brand }}</span>
+          <span class="brand-subtitle">{{ site_subtitle }}</span>
+        </span>
       </a>
 
       <nav class="main-nav" aria-label="Navegación principal">
         <a href="{% url 'core:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}">Inicio</a>
         <a href="{% url 'booking:page' %}" class="nav-link {% if request.resolver_match.app_name == 'booking' %}is-active{% endif %}">Agendar Hora</a>
-        <a href="{% url 'shop:list' %}" class="nav-link {% if request.resolver_match.app_name == 'shop' and request.resolver_match.url_name != 'cart_detail' %}is-active{% endif %}">Tienda</a>
-        <a href="{% url 'blog:list' %}" class="nav-link {% if request.resolver_match.app_name == 'blog' %}is-active{% endif %}">Blog</a>
+        <a href="{% url 'shop:list' %}" class="nav-link {% if request.resolver_match.app_name == 'shop' and request.resolver_match.url_name != 'cart_detail' %}is-active{% endif %}">Botica &amp; Tienda</a>
+        <a href="{% url 'blog:list' %}" class="nav-link {% if request.resolver_match.app_name == 'blog' %}is-active{% endif %}">Cuaderno Ayurveda</a>
 
         <a href="{% url 'shop:cart_detail' %}" id="header-cart-pill" class="cart-pill" aria-label="Ver carrito">
           <span>Carrito</span>
@@ -52,20 +66,26 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
-        <strong>{{ site_brand }}</strong>
-        <p style="margin: 0.35rem 0 0; max-width: 44ch;">{{ site_tagline }}</p>
+        <strong style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 600; color: #fbf8f2;">
+          {{ site_brand }} · {{ site_subtitle }}
+        </strong>
+        <p style="margin: 0.35rem 0 0.5rem; max-width: 46ch; font-style: italic;">
+          «Una invitación a volver a lo esencial. Reconoce tu propia naturaleza y cuídate con mayor sentido.»
+        </p>
+        <p style="margin: 0; font-family: var(--font-ui); font-size: 0.85rem;">
+          Instagram: <a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer">{{ instagram_handle }}</a>
+        </p>
       </div>
-      <div>
+      <div style="font-family: var(--font-ui); font-size: 0.86rem;">
         <p style="margin: 0;">
           <a href="{% url 'booking:page' %}">Agendar terapia</a> ·
-          <a href="{% url 'shop:list' %}">Tienda bienestar</a> ·
-          <a href="{% url 'blog:list' %}">Artículos</a> ·
+          <a href="{% url 'shop:list' %}">Botica y tienda</a> ·
+          <a href="{% url 'blog:list' %}">Cuaderno Ayurveda</a> ·
           <a href="{% url 'panel:dashboard' %}">Acceso administradora</a>
         </p>
-        <p style="margin: 0.45rem 0 0; opacity: 0.78;">Precios expresados en pesos chilenos (CLP).</p>
+        <p style="margin: 0.55rem 0 0; opacity: 0.76;">Valores expresados en pesos chilenos (CLP).</p>
       </div>
     </div>
   </footer>
 </body>
 </html>
-

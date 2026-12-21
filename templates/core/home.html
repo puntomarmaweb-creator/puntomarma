@@ -1,44 +1,138 @@
 {% extends "base.html" %}
 {% load clp_tags %}
 
-{% block title %}{{ site_brand }} · Masajes Terapéuticos, Bienestar y Tienda en Chile{% endblock %}
+{% block title %}{{ site_brand }} · Enfermería Integrativa, Medicina Ayurveda y Terapias en Chile{% endblock %}
 
 {% block content %}
 <section class="hero">
+  <!-- Ramas botánicas lineales inspiradas en los cuadernos de @tania.enfermeria.ayurveda -->
+  <svg class="hero-botanical-bg hero-botanical-bg--tl" viewBox="0 0 220 220" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+    <path d="M8 6c42 36 86 88 122 158"/>
+    <path d="M46 42c-22 2-36 14-40 32 20-2 36-12 40-32Z"/>
+    <path d="M62 58c18-12 38-14 56-4-16 14-36 16-56 4Z"/>
+    <path d="M82 88c-24 4-38 18-40 38 22-4 36-16 40-38Z"/>
+    <path d="M98 110c20-10 40-10 56 2-18 12-38 12-56-2Z"/>
+  </svg>
+  <svg class="hero-botanical-bg hero-botanical-bg--br" viewBox="0 0 240 220" fill="none" stroke="currentColor" stroke-width="1.15" aria-hidden="true">
+    <path d="M225 212c-34-46-78-96-140-142"/>
+    <path d="M188 168c2-24 14-38 32-44-2 22-12 38-32 44Z"/>
+    <path d="M160 138c-22 4-38 16-44 34 20-2 36-14 44-34Z"/>
+    <path d="M136 112c4-22 16-36 36-40-4 20-16 34-36 40Z"/>
+  </svg>
+
   <div class="container hero-grid">
     <div>
-      <span class="eyebrow">Terapia Corporal &amp; Autocuidado</span>
-      <h1>Equilibrio físico y calma profunda en cada sesión</h1>
+      <span class="chapter-tag">Enfermería &amp; Ayurveda · 01</span>
+      <h1>Una invitación a volver a lo esencial.</h1>
+      <div class="ornament-rule ornament-rule--left" aria-hidden="true">
+        <span class="ornament-diamond">◇</span>
+      </div>
+      <p class="editorial-italic" style="margin: 0 0 1rem;">
+        Reconoce tu propia naturaleza — y desde ahí orienta tu descanso, tu rutina y tu cuidado.
+      </p>
       <p class="hero-lead">
-        Masajes terapéuticos personalizados inspirados en puntos Marma, liberación miofascial
-        y aromaterapia natural. Reserva tu hora online y complementa tu descanso en casa.
+        Acompañamiento terapéutico que une la mirada clínica y humana de la enfermería con la
+        sabiduría ancestral del Ayurveda, terapias Punto Marma y oleación herbal tibia.
       </p>
       <div class="hero-actions">
         <a href="{% url 'booking:page' %}" class="btn btn-primary">Agendar mi sesión</a>
-        <a href="{% url 'shop:list' %}" class="btn btn-outline">Explorar productos</a>
+        <a href="{% url 'shop:list' %}" class="btn btn-outline">Visitar botica natural</a>
       </div>
     </div>
 
-    <aside class="hero-card" aria-label="Pilares de atención">
-      <h3 style="margin-bottom: 0.5rem;">Atención consciente y personalizada</h3>
-      <p style="margin: 0; color: var(--color-text-muted); font-size: 0.94rem;">
-        Cada sesión contempla evaluación breve inicial y tiempo de descanso real entre pacientes.
+    <aside class="hero-card" aria-label="Mirada integrativa">
+      <div class="chapter-tag" style="font-size: 0.92rem;">Prakriti · Cuidado Consciente</div>
+      <h3 style="font-size: 1.65rem; margin-bottom: 0.4rem;">Todos tenemos una naturaleza propia.</h3>
+      <p style="margin: 0; color: var(--color-text-muted); font-size: 0.93rem;">
+        Conocer qué te sostiene y qué te desgasta permite elegir tus terapias y hábitos con mayor sentido.
       </p>
       <ul class="feature-list">
         <li>
-          <span aria-hidden="true">✔</span>
-          <span><strong>Reserva en tiempo real:</strong> elige día y bloque disponible con confirmación inmediata.</span>
+          <span class="feature-bullet" aria-hidden="true">✦</span>
+          <span><strong>Enfermería &amp; Ayurveda:</strong> evaluación cercana, segura y adaptada a tu constitución.</span>
         </li>
         <li>
-          <span aria-hidden="true">✔</span>
-          <span><strong>Aceites y botánica natural:</strong> productos seleccionados para prolongar el bienestar.</span>
+          <span class="feature-bullet" aria-hidden="true">✦</span>
+          <span><strong>Reserva online prepago:</strong> bloques reales con pausa de descanso entre cada paciente.</span>
         </li>
         <li>
-          <span aria-hidden="true">✔</span>
-          <span><strong>Reserva con pago online en CLP:</strong> tu sesión queda confirmada de inmediato al aprobarse el pago.</span>
+          <span class="feature-bullet" aria-hidden="true">✦</span>
+          <span><strong>Calor, hierbas y oleación:</strong> preparados nobles en CLP para sostener tu ritmo en casa.</span>
         </li>
       </ul>
+      <div style="margin-top: 1.25rem; padding-top: 0.9rem; border-top: 1px solid var(--color-border); font-family: var(--font-ui); font-size: 0.82rem; color: var(--color-text-muted); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+        <span>Comunidad y cápsulas educativas:</span>
+        <a href="{{ instagram_url }}" target="_blank" rel="noopener noreferrer" style="font-weight: 600; color: var(--color-accent);">{{ instagram_handle }} ↗</a>
+      </div>
     </aside>
+  </div>
+</section>
+
+<!-- SECCIÓN EDITORIAL INSPIRADA EN LOS CUADERNOS AYURVEDA · 01, 02 Y 04 -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header section-header--centered">
+      <span class="chapter-tag">Ayurveda · 02</span>
+      <h2>Vata, Pitta y Kapha.</h2>
+      <div class="ornament-rule" aria-hidden="true">
+        <span class="ornament-diamond">◇</span>
+      </div>
+      <p class="editorial-italic" style="margin: 0;">
+        De los cinco elementos —espacio, aire, fuego, agua y tierra— surgen estas tres energías,
+        presentes en ti en una proporción única: tu Prakriti.
+      </p>
+    </div>
+
+    <div class="dosha-grid">
+      <article class="dosha-card">
+        <svg class="dosha-illustration" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+          <path d="M14 52c16-2 28-14 44-12 8 1 12 6 8 11-4 4-11 2-12-3"/>
+          <path d="M18 62c18 2 32-6 48-4"/>
+          <circle cx="30" cy="28" r="3"/>
+          <path d="M30 31c-3 10-7 20-12 31"/>
+          <path d="M30 25v-9M25 26l-6-6M35 26l6-6M23 30h-8M37 30h8"/>
+          <path d="M54 20c4-2 9-1 11 2-4 3-8 2-11-2Z"/>
+        </svg>
+        <h3 class="dosha-title">Vata</h3>
+        <p class="dosha-qualities">Móvil, ligero, seco, frío y sutil.</p>
+        <p class="dosha-desc">
+          La energía del movimiento y la creatividad. Cuando todo afuera se mueve demasiado,
+          el calor, la oleación tibia y el descanso regular le ayudan a volver a tierra.
+        </p>
+        <div class="page-folio" aria-hidden="true">01</div>
+      </article>
+
+      <article class="dosha-card">
+        <svg class="dosha-illustration" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+          <path d="M40 18c8 12 14 20 14 30a14 14 0 0 1-28 0c0-10 6-18 14-30Z"/>
+          <path d="M40 32c4 7 7 11 7 17a7 7 0 0 1-14 0c0-6 3-10 7-17Z"/>
+          <path d="M40 8v5M24 14l3 4M56 14l-3 4M16 28l5 2M64 28l-5 2"/>
+        </svg>
+        <h3 class="dosha-title">Pitta</h3>
+        <p class="dosha-qualities">Cálido, agudo, luminoso y transformador.</p>
+        <p class="dosha-desc">
+          La energía del fuego, el metabolismo y el discernimiento. La pausa consciente, el toque
+          sereno sobre puntos Marma y las hierbas suaves armonizan su intensidad.
+        </p>
+        <div class="page-folio" aria-hidden="true">02</div>
+      </article>
+
+      <article class="dosha-card">
+        <svg class="dosha-illustration" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+          <path d="M40 22c5 8 7 17 0 26-7-9-5-18 0-26Z"/>
+          <path d="M40 48c7-6 15-8 21-4-3 8-11 12-21 10"/>
+          <path d="M40 48c-7-6-15-8-21-4 3 8 11 12 21 10"/>
+          <path d="M16 62c8-3 16 3 24 0s16-3 24 0"/>
+        </svg>
+        <h3 class="dosha-title">Kapha</h3>
+        <p class="dosha-qualities">Estable, nutritivo, suave y sostenedor.</p>
+        <p class="dosha-desc">
+          La energía de la estructura, la inmunidad y la calma profunda. El estímulo vital, el
+          drenaje y los aromas botánicos cálidos despiertan su fluidez natural.
+        </p>
+        <div class="page-folio" aria-hidden="true">03</div>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -46,11 +140,11 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="eyebrow">Agenda Abierta</span>
-        <h2>Servicios Terapéuticos Destacados</h2>
-        <p class="section-subtitle">Elige la terapia que tu cuerpo necesita hoy y reserva tu bloque horario.</p>
+        <span class="chapter-tag">Terapias · 03</span>
+        <h2>Sesiones y Masajes Ayurvédicos</h2>
+        <p class="section-subtitle">Elige la terapia que tu cuerpo necesita hoy y agenda tu bloque online.</p>
       </div>
-      <a href="{% url 'booking:page' %}" class="btn btn-outline btn-sm">Ver agenda completa</a>
+      <a href="{% url 'booking:page' %}" class="btn btn-outline btn-sm">Ver agenda disponible</a>
     </div>
 
     {% if featured_services %}
@@ -88,11 +182,11 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="eyebrow">Tienda de Bienestar</span>
-        <h2>Productos para tu Ritual en Casa</h2>
-        <p class="section-subtitle">Aceites terapéuticos, guateros de semillas y aromaterapia artesanal.</p>
+        <span class="chapter-tag">Botica Natural · 04</span>
+        <h2>Preparados para tu Ritual Diario</h2>
+        <p class="section-subtitle">Aceites de oleación tibia, guateros de semillas y botánica artesanal.</p>
       </div>
-      <a href="{% url 'shop:list' %}" class="btn btn-outline btn-sm">Ir a la tienda</a>
+      <a href="{% url 'shop:list' %}" class="btn btn-outline btn-sm">Explorar tienda</a>
     </div>
 
     {% if featured_products %}
@@ -136,7 +230,7 @@
         {% endfor %}
       </div>
     {% else %}
-      <p style="color: var(--color-text-muted);">Pronto incorporaremos productos a nuestra tienda.</p>
+      <p style="color: var(--color-text-muted);">Pronto incorporaremos productos a nuestra botica.</p>
     {% endif %}
   </div>
 </section>
@@ -145,11 +239,11 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="eyebrow">Lecturas &amp; Autocuidado</span>
-        <h2>Últimos Artículos del Blog</h2>
-        <p class="section-subtitle">Consejos prácticos sobre descanso, postura, respiración y salud integral.</p>
+        <span class="chapter-tag">Cuaderno Ayurveda · 05</span>
+        <h2>Lecturas para Entenderte Mejor</h2>
+        <p class="section-subtitle">Capítulos breves sobre constitución (Prakriti), doshas, rutinas y descanso.</p>
       </div>
-      <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">Ver todos los artículos</a>
+      <a href="{% url 'blog:list' %}" class="btn btn-outline btn-sm">Leer cuaderno completo</a>
     </div>
 
     {% if latest_posts %}
@@ -160,7 +254,7 @@
               {% if post.cover_image %}
                 <img src="{{ post.cover_image.url }}" alt="{{ post.title }}">
               {% else %}
-                <span>Lectura · {{ site_brand }}</span>
+                <span>Cuaderno · {{ site_brand }}</span>
               {% endif %}
             </a>
             <div class="card-body">
@@ -170,16 +264,15 @@
               <h3 class="card-title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3>
               <p class="card-text">{{ post.excerpt|truncatewords:24 }}</p>
               <div class="card-footer">
-                <a href="{{ post.get_absolute_url }}" class="btn btn-ghost btn-sm">Leer artículo →</a>
+                <a href="{{ post.get_absolute_url }}" class="btn btn-ghost btn-sm">Leer capítulo →</a>
               </div>
             </div>
           </article>
         {% endfor %}
       </div>
     {% else %}
-      <p style="color: var(--color-text-muted);">Aún no hay artículos publicados.</p>
+      <p style="color: var(--color-text-muted);">Aún no hay capítulos publicados.</p>
     {% endif %}
   </div>
 </section>
 {% endblock %}
-

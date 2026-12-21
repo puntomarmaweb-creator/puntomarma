@@ -1,15 +1,17 @@
 """
 Comando `python manage.py seed_demo`:
-Puebla la base de datos de forma idempotente con:
+Puebla la base de datos de forma idempotente con la identidad visual y editorial
+de Enfermería & Ayurveda (@tania.enfermeria.ayurveda):
 - Usuaria administradora (`admin` / `PuntoMarma2026!`)
-- Servicios terapéuticos con imágenes suaves generadas con Pillow
+- Servicios terapéuticos con láminas botánicas en pergamino y tinta sepia (Pillow)
 - Horario semanal base (Lunes a Sábado) + un bloqueo horario de ejemplo
-- Productos de tienda en CLP con stock e imágenes
-- Artículos de blog (publicados y borrador)
-- Órdenes/ventas y agendamientos de ejemplo
+- Productos de botica natural en CLP con stock e ilustraciones
+- Capítulos de blog ayurvédico (3 publicados + 1 borrador)
+- Órdenes de tienda y agendamientos pagados de ejemplo (estrictamente separados)
 """
 from datetime import time, timedelta
 from io import BytesIO
+import math
 
 from django.contrib.auth import get_user_model
 from django.core.files.base import ContentFile
@@ -28,29 +30,97 @@ from shop.models import Product
 def _make_demo_image(
     bg_rgb: tuple[int, int, int],
     accent_rgb: tuple[int, int, int],
-    width: int = 800,
-    height: int = 520,
+    motif: str = "botanical",
+    width: int = 840,
+    height: int = 540,
 ) -> ContentFile:
-    """Genera una ilustración minimalista suave en JPEG usando Pillow."""
+    """
+    Genera una lámina estilo cuaderno botánico ayurvédico en papel pergamino
+    con doble marco fino e ilustración lineal en tinta sepia y oliva seco.
+    """
     img = Image.new("RGB", (width, height), color=bg_rgb)
     draw = ImageDraw.Draw(img)
 
-    # Círculos orgánicos decorativos estilo botánico/terapéutico
-    r1 = min(width, height) // 3
+    sepia_line = (148, 123, 96)
+    border_outer = (204, 187, 163)
+    border_inner = (218, 204, 183)
+    ink_dark = (74, 50, 34)
+
+    # Marco doble editorial de manuscrito
+    m1, m2 = 22, 30
+    draw.rectangle((m1, m1, width - m1, height - m1), outline=border_outer, width=2)
+    draw.rectangle((m2, m2, width - m2, height - m2), outline=border_inner, width=1)
+
     cx, cy = width // 2, height // 2
+
+    # Filete superior e inferior con pequeño rombo central (── ◇ ──)
+    for ry in (62, height - 62):
+        draw.line((cx - 88, ry, cx - 14, ry), fill=border_outer, width=1)
+        draw.line((cx + 14, ry, cx + 88, ry), fill=border_outer, width=1)
+        diamond = [(cx, ry - 5), (cx + 5, ry), (cx, ry + 5), (cx - 5, ry)]
+        draw.polygon(diamond, outline=sepia_line)
+
+    # Halo circular fino de fondo
+    r_halo = 132
     draw.ellipse(
-        (cx - r1 - 60, cy - r1, cx + r1 - 60, cy + r1),
-        fill=accent_rgb,
+        (cx - r_halo, cy - r_halo, cx + r_halo, cy + r_halo),
+        outline=border_outer,
+        width=1,
     )
-    soft_light = tuple(min(255, c + 24) for c in bg_rgb)
     draw.ellipse(
-        (cx - r1 // 2 + 50, cy - r1 // 2 - 20, cx + r1 + 30, cy + r1 - 10),
-        outline=soft_light,
-        width=6,
+        (cx - r_halo + 12, cy - r_halo + 12, cx + r_halo - 12, cy + r_halo - 12),
+        outline=border_inner,
+        width=1,
     )
 
+    if motif == "sun_moon":
+        # Sol radiante y media luna estilo Ayurveda · 02
+        draw.ellipse((cx - 46, cy - 46, cx + 46, cy + 46), outline=sepia_line, width=2)
+        for i in range(16):
+            ang = (2 * math.pi / 16) * i
+            r_in = 54
+            r_out = 78 if i % 2 == 0 else 66
+            x1 = cx + int(math.cos(ang) * r_in)
+            y1 = cy + int(math.sin(ang) * r_in)
+            x2 = cx + int(math.cos(ang) * r_out)
+            y2 = cy + int(math.sin(ang) * r_out)
+            draw.line((x1, y1, x2, y2), fill=accent_rgb, width=2)
+        draw.arc((cx + 30, cy - 58, cx + 115, cy + 58), start=110, end=250, fill=ink_dark, width=2)
+
+    elif motif == "lotus":
+        # Flor de loto lineal y ondas de agua/tierra
+        draw.ellipse((cx - 22, cy - 58, cx + 22, cy + 28), outline=ink_dark, width=2)
+        draw.arc((cx - 72, cy - 44, cx + 10, cy + 34), start=140, end=340, fill=sepia_line, width=2)
+        draw.arc((cx - 10, cy - 44, cx + 72, cy + 34), start=200, end=40, fill=sepia_line, width=2)
+        draw.line((cx - 86, cy + 44, cx + 86, cy + 44), fill=accent_rgb, width=2)
+        draw.line((cx - 56, cy + 56, cx + 56, cy + 56), fill=border_outer, width=2)
+
+    elif motif == "vessel":
+        # Cuenco de oleación tibia y rama herbal
+        draw.chord((cx - 74, cy - 28, cx + 74, cy + 62), start=0, end=180, outline=ink_dark, width=2)
+        draw.ellipse((cx - 74, cy + 6, cx + 74, cy + 26), outline=sepia_line, width=2)
+        # Vapor suave / aroma
+        draw.arc((cx - 24, cy - 68, cx + 4, cy - 10), start=120, end=260, fill=accent_rgb, width=2)
+        draw.arc((cx + 4, cy - 76, cx + 32, cy - 14), start=290, end=80, fill=accent_rgb, width=2)
+
+    else:
+        # Rama botánica de herbario con hojas en oliva seco y sepia
+        draw.arc((cx - 110, cy - 95, cx + 90, cy + 135), start=240, end=30, fill=ink_dark, width=2)
+        leaf_centers = [(-22, 46, -1), (18, 22, 1), (-8, -8, -1), (26, -34, 1), (4, -64, -1)]
+        for dx, dy, side in leaf_centers:
+            lx, ly = cx + dx, cy + dy
+            w_leaf, h_leaf = 26, 13
+            offset = side * 22
+            bbox = (
+                min(lx, lx + offset) - w_leaf // 2,
+                ly - h_leaf,
+                max(lx, lx + offset) + w_leaf // 2,
+                ly + h_leaf,
+            )
+            draw.ellipse(bbox, fill=accent_rgb, outline=ink_dark, width=1)
+
     buffer = BytesIO()
-    img.save(buffer, format="JPEG", quality=86)
+    img.save(buffer, format="JPEG", quality=90)
     return ContentFile(buffer.getvalue())
 
 
@@ -63,17 +133,23 @@ class Command(BaseCommand):
             action="store_true",
             help="Reemplaza las órdenes y agendamientos de ejemplo con datos separados limpios.",
         )
+        parser.add_argument(
+            "--refresh-visuals",
+            action="store_true",
+            help="Regenera todas las láminas ilustradas en estilo pergamino ayurvédico y actualiza textos.",
+        )
 
     def handle(self, *args, **options):
         User = get_user_model()
+        refresh_visuals = bool(options.get("refresh_visuals"))
 
         # 1. Usuaria Administradora
         admin_user, created = User.objects.get_or_create(
             username="admin",
             defaults={
-                "email": "admin@puntomarma.cl",
-                "first_name": "Camila",
-                "last_name": "Terapeuta",
+                "email": "contacto@puntomarma.cl",
+                "first_name": "Tania",
+                "last_name": "Enfermería & Ayurveda",
                 "is_staff": True,
                 "is_superuser": True,
             },
@@ -88,59 +164,63 @@ class Command(BaseCommand):
                 admin_user.save(update_fields=["is_staff"])
             self.stdout.write("• Usuaria administradora 'admin' ya existía.")
 
-        # 2. Servicios terapéuticos
+        # 2. Servicios terapéuticos (paleta pergamino cálido + trazos sepia/oliva)
         services_data = [
             {
                 "slug": "masaje-terapeutico-punto-marma",
-                "name": "Masaje Terapéutico Punto Marma",
+                "name": "Masaje Ayurvédico & Puntos Marma",
                 "description": (
-                    "Sesión integral que combina presión consciente sobre puntos energéticos Marma, "
-                    "maniobras lentas con aceite tibio herbal y liberación de tensiones profundas."
+                    "Sesión integral de oleación tibia herbal y estímulo consciente sobre centros "
+                    "vitales Marma para regular el sistema nervioso y devolver arraigo al cuerpo."
                 ),
                 "duration_minutes": 60,
                 "buffer_minutes": 15,
                 "price": 36000,
                 "is_featured": True,
-                "colors": ((225, 236, 230), (171, 198, 184)),
+                "colors": ((243, 236, 223), (124, 136, 102)),
+                "motif": "lotus",
             },
             {
                 "slug": "masaje-descontracturante-profundo",
-                "name": "Masaje Descontracturante Profundo",
+                "name": "Masaje Abhyanga & Liberación Miofascial",
                 "description": (
-                    "Trabajo focalizado en espalda, cuello, hombros y zona lumbar mediante liberación "
-                    "miofascial para aliviar sobrecarga postural y estrés muscular acumulado."
+                    "Trabajo profundo con aceite medicado tibio en espalda, cuello y zona lumbar "
+                    "orientado a soltar tensión acumulada, frío articular y fatiga postural."
                 ),
                 "duration_minutes": 60,
                 "buffer_minutes": 15,
                 "price": 38000,
                 "is_featured": True,
-                "colors": ((242, 231, 223), (206, 152, 128)),
+                "colors": ((240, 231, 216), (176, 146, 116)),
+                "motif": "vessel",
             },
             {
                 "slug": "ritual-restaurativo-90-min",
-                "name": "Ritual Restaurativo Cuerpo Completo",
+                "name": "Evaluación de Prakriti & Ritual Restaurativo",
                 "description": (
-                    "Experiencia extendida de 90 minutos que integra masaje corporal completo, "
-                    "compresas tibias de semillas y masaje craneocervical para un descanso reparador."
+                    "Encuentro extendido de 90 minutos con lectura orientativa de constitución "
+                    "(Vata, Pitta, Kapha), oleación corporal completa y compresas tibias de semillas."
                 ),
                 "duration_minutes": 90,
                 "buffer_minutes": 20,
                 "price": 52000,
                 "is_featured": True,
-                "colors": ((236, 231, 219), (185, 169, 141)),
+                "colors": ((244, 238, 226), (158, 132, 104)),
+                "motif": "sun_moon",
             },
             {
                 "slug": "masaje-craneal-cervical-express",
-                "name": "Masaje Craneocervical & Bruxismo",
+                "name": "Shiroabhyanga · Masaje Craneocervical",
                 "description": (
-                    "Terapia específica para mandíbula, sienes, cuero cabelludo y cervicales, ideal "
-                    "para cefaleas tensionales, bruxismo y fatiga frente a pantallas."
+                    "Terapia focalizada en cuero cabelludo, sienes, mandíbula y cervicales para "
+                    "aquietar el exceso de movimiento mental (Vata), bruxismo e insomnio."
                 ),
                 "duration_minutes": 45,
                 "buffer_minutes": 15,
                 "price": 27000,
                 "is_featured": False,
-                "colors": ((228, 237, 243), (159, 185, 204)),
+                "colors": ((239, 232, 219), (132, 142, 112)),
+                "motif": "botanical",
             },
         ]
 
@@ -159,14 +239,18 @@ class Command(BaseCommand):
                     "is_featured": item["is_featured"],
                 },
             )
-            if svc_created or not svc.image:
-                svc.image.save(f"{svc.slug}.jpg", _make_demo_image(bg, accent), save=True)
+            if svc_created or refresh_visuals or not svc.image:
+                svc.image.save(
+                    f"{svc.slug}.jpg",
+                    _make_demo_image(bg, accent, motif=item["motif"]),
+                    save=True,
+                )
             services.append(svc)
         self.stdout.write(self.style.SUCCESS(f"✔ {len(services)} servicios terapéuticos configurados."))
 
         # 3. Horario semanal base (Lunes a Viernes mañana y tarde + Sábado mañana)
         if not WeeklyAvailability.objects.exists():
-            for weekday in range(0, 5):  # Lunes a Viernes
+            for weekday in range(0, 5):
                 WeeklyAvailability.objects.create(
                     weekday=weekday,
                     start_time=time(9, 30),
@@ -195,70 +279,75 @@ class Command(BaseCommand):
             is_full_day=False,
             start_time=time(15, 0),
             end_time=time(17, 0),
-            defaults={"reason": "Capacitación clínica vespertina"},
+            defaults={"reason": "Atención clínica domiciliaria"},
         )
 
-        # 4. Productos de tienda
+        # 4. Productos de Botica Natural
         products_data = [
             {
                 "slug": "aceite-corporal-abhyanga-sesamo-lavanda",
-                "name": "Aceite Corporal Abhyanga Sésamo & Lavanda (120 ml)",
+                "name": "Aceite de Oleación Abhyanga Sésamo & Lavanda (120 ml)",
                 "description": (
-                    "Mezcla nutritiva de aceite de sésamo primera presión en frío con aceite esencial "
-                    "puro de lavanda andina. Ideal para automasaje tibio antes de dormir."
+                    "Aceite de sésamo primera presión en frío macerado con lavanda andina. "
+                    "Nutre tejidos secos y devuelve calor y sostén al dosha Vata antes del descanso."
                 ),
                 "price": 16900,
                 "stock": 14,
                 "is_featured": True,
-                "colors": ((243, 235, 222), (195, 160, 118)),
+                "colors": ((243, 236, 223), (175, 146, 112)),
+                "motif": "vessel",
             },
             {
                 "slug": "guatero-terapeutico-semillas-hierbas",
-                "name": "Guatero Terapéutico Cervical de Semillas y Hierbas",
+                "name": "Guatero Herbal Cervical de Semillas y Manzanilla",
                 "description": (
-                    "Confeccionado en lino natural relleno con trigo seleccionado, flores de manzanilla "
-                    "y romero orgánico. Uso en calor (microondas) o frío."
+                    "Confeccionado en lino crudo relleno con trigo seleccionado, flores de manzanilla "
+                    "y romero orgánico para aplicar calor seco reconfortante."
                 ),
                 "price": 19500,
                 "stock": 9,
                 "is_featured": True,
-                "colors": ((230, 238, 229), (141, 174, 148)),
+                "colors": ((240, 234, 221), (126, 138, 104)),
+                "motif": "botanical",
             },
             {
                 "slug": "balsamo-descontracturante-arnica-eucalipto",
-                "name": "Bálsamo Descontracturante de Árnica y Eucalipto (60 g)",
+                "name": "Ungüento Botánico de Árnica y Eucalipto (60 g)",
                 "description": (
-                    "Ungüento concentrado de rápida absorción formulado con macerado de árnica, "
-                    "cera vegetal y eucalipto globulus para aliviar zonas sobrecargadas."
+                    "Preparado artesanal en cera vegetal con macerado de árnica montana y eucalipto "
+                    "para masajear articulaciones y zonas con tensión muscular."
                 ),
                 "price": 13900,
                 "stock": 3,
                 "is_featured": True,
-                "colors": ((244, 229, 221), (196, 128, 102)),
+                "colors": ((242, 233, 219), (166, 116, 94)),
+                "motif": "lotus",
             },
             {
                 "slug": "bruma-almohada-cedro-bergamota",
-                "name": "Bruma de Descanso Cedro & Bergamota (100 ml)",
+                "name": "Hidrolato de Calma Cedro & Azahar (100 ml)",
                 "description": (
-                    "Aromaterapia suave para ropa de cama o espacio de meditación, elaborada con "
-                    "hidrolatos botánicos chilenos libres de fragancias sintéticas."
+                    "Bruma botánica pura libre de fragancias sintéticas para acompañar tu rutina "
+                    "nocturna, respiración consciente o espacio de lectura."
                 ),
                 "price": 12500,
                 "stock": 12,
                 "is_featured": True,
-                "colors": ((228, 234, 241), (154, 176, 198)),
+                "colors": ((244, 239, 228), (154, 136, 112)),
+                "motif": "sun_moon",
             },
             {
                 "slug": "sales-bano-minerales-cordillera",
-                "name": "Sales de Baño Minerales & Caléndula (350 g)",
+                "name": "Sales de Inmersión Minerales & Caléndula (350 g)",
                 "description": (
                     "Sales ricas en magnesio con pétalos de caléndula agroecológica para baños "
-                    "de inmersión o pediluvios relajantes al final del día."
+                    "tibios de pies al cerrar jornadas intensas."
                 ),
                 "price": 11900,
                 "stock": 8,
                 "is_featured": False,
-                "colors": ((246, 239, 225), (212, 181, 125)),
+                "colors": ((241, 235, 222), (182, 152, 114)),
+                "motif": "vessel",
             },
         ]
 
@@ -276,78 +365,87 @@ class Command(BaseCommand):
                     "is_featured": item["is_featured"],
                 },
             )
-            if prod_created or not prod.image:
-                prod.image.save(f"{prod.slug}.jpg", _make_demo_image(bg, accent), save=True)
+            if prod_created or refresh_visuals or not prod.image:
+                prod.image.save(
+                    f"{prod.slug}.jpg",
+                    _make_demo_image(bg, accent, motif=item["motif"]),
+                    save=True,
+                )
             products.append(prod)
-        self.stdout.write(self.style.SUCCESS(f"✔ {len(products)} productos cargados en tienda."))
+        self.stdout.write(self.style.SUCCESS(f"✔ {len(products)} productos cargados en botica/tienda."))
 
-        # 5. Artículos de Blog (3 publicados + 1 borrador)
+        # 5. Capítulos del Cuaderno Ayurveda (3 publicados + 1 borrador, fieles a los videos ref/)
         posts_data = [
             {
                 "slug": "que-son-los-puntos-marma-y-como-alivian-el-estres",
-                "title": "¿Qué son los puntos Marma y cómo ayudan a regular el sistema nervioso?",
+                "title": "Ayurveda · 01 — ¿Qué es el Ayurveda y por qué ayuda a entenderte mejor?",
                 "excerpt": (
-                    "Conoce el origen de la terapia Marma y por qué el estímulo sutil de centros "
-                    "vitales favorece un descanso profundo y duradero."
+                    "Una medicina ancestral que nos invita a volver a lo esencial: todos somos distintos, "
+                    "y aquello que nos equilibra también."
                 ),
                 "content": (
-                    "En la tradición ayurvédica, los puntos Marma son intersecciones anatómicas y "
-                    "energéticas donde convergen músculos, vasos, ligamentos y fascias.\n\n"
-                    "A diferencia de un masaje únicamente mecánico, trabajar estos puntos con ritmo "
-                    "pausado y aceite tibio envía señales claras de seguridad al sistema nervioso "
-                    "parasimpático, disminuyendo el cortisol y mejorando la calidad del sueño.\n\n"
-                    "Te recomendamos hidratarte bien después de tu sesión y evitar actividades "
-                    "exigentes durante las dos horas posteriores para integrar todos sus beneficios."
+                    "<h2>Una invitación a volver a lo esencial</h2>"
+                    "<p>El Ayurveda parte de una observación simple y profunda: <strong>también somos naturaleza</strong>. "
+                    "En cada persona están presentes los cinco elementos —espacio, aire, fuego, agua y tierra— "
+                    "combinándose en tres energías vitales: <em>Vata, Pitta y Kapha</em>.</p>"
+                    "<blockquote>Reconocer tu propia naturaleza te permite orientar tu alimentación, "
+                    "tu rutina, tu descanso y tu cuidado con mayor sentido.</blockquote>"
+                    "<p>Desde la mirada integrativa de la enfermería y la terapia Punto Marma, observar tus "
+                    "ritmos reales es el primer paso para habitar tu cuerpo con amabilidad.</p>"
                 ),
                 "status": Post.Status.PUBLISHED,
-                "colors": ((223, 236, 229), (132, 169, 152)),
+                "colors": ((243, 237, 224), (122, 134, 98)),
+                "motif": "botanical",
             },
             {
                 "slug": "tres-pausas-de-dos-minutos-para-aliviar-cuello-y-hombros",
-                "title": "3 pausas conscientes de 2 minutos para aliviar cuello y hombros en el trabajo",
+                "title": "Ayurveda · 02 — ¿Qué es tu Prakriti? Conocer tu naturaleza de base",
                 "excerpt": (
-                    "Pequeños gestos de movilidad escapular y respiración diafragmática que evitan "
-                    "llegar al viernes con contracturas cervicales."
+                    "Tu Prakriti se expresa en tu cuerpo, tu digestión, tu energía, tu sueño y tus ritmos. "
+                    "Conocerte orienta tu cuidado cotidiano."
                 ),
                 "content": (
-                    "Pasar largas jornadas frente al computador tiende a elevar los hombros y adelantar "
-                    "la cabeza sin que lo notemos.\n\n"
-                    "1. Exhalación larga: inhala en 4 tiempos y exhala suavemente en 6 tiempos dejando "
-                    "caer el peso de los codos.\n\n"
-                    "2. Círculos escapulares lentos: lleva los hombros hacia atrás y abajo cinco veces "
-                    "sintiendo el espacio entre orejas y clavículas.\n\n"
-                    "3. Calor localizado al final del día: aplicar un guatero tibio de semillas durante "
-                    "10 minutos devuelve elasticidad al tejido antes de dormir."
+                    "<h2>Todos tenemos una naturaleza propia</h2>"
+                    "<p>En Ayurveda, esa proporción única con la que nacemos se llama <strong>Prakriti</strong>: "
+                    "una forma particular de funcionar, sentir, movernos y responder al entorno.</p>"
+                    "<p>Comprender tu Prakriti no busca encasillarte, sino entregarte una brújula práctica "
+                    "para reconocer qué hábitos te sostienen, qué excesos te desgastan y qué necesita "
+                    "equilibrio en cada estación del año.</p>"
                 ),
                 "status": Post.Status.PUBLISHED,
-                "colors": ((243, 232, 224), (194, 139, 114)),
+                "colors": ((241, 234, 220), (168, 138, 108)),
+                "motif": "sun_moon",
             },
             {
                 "slug": "como-hacer-automasaje-abhyanga-con-aceite-tibio-en-casa",
-                "title": "Guía sencilla de automasaje Abhyanga con aceite tibio en casa",
+                "title": "Ayurveda · 04 — Reconociendo Vata: cuando todo se mueve demasiado, volver a tierra",
                 "excerpt": (
-                    "Cinco minutos antes de la ducha pueden transformar la hidratación de tu piel "
-                    "y la sensación de arraigo corporal."
+                    "Móvil, ligero, seco, frío y sutil. Pequeños gestos de calor, alimento nutritivo "
+                    "y oleación tibia para devolver sostén cuando afuera todo acelera."
                 ),
                 "content": (
-                    "El automasaje con aceite tibio (Abhyanga) es uno de los hábitos más nobles "
-                    "de autocuidado cotidiano.\n\n"
-                    "Entibia una pequeña cantidad de aceite de sésamo y lavanda frotando tus palmas. "
-                    "Realiza movimientos largos en brazos y piernas, y trazos circulares suaves en "
-                    "articulaciones como hombros, codos, rodillas y tobillos.\n\n"
-                    "Luego toma una ducha tibia: el vapor ayuda a que el aceite penetre sin dejar "
-                    "sensación pesada, dejando la piel flexible y la mente serena."
+                    "<h2>La energía del movimiento</h2>"
+                    "<p>En la mente, Vata se expresa como creatividad, sensibilidad y rapidez para conectar ideas; "
+                    "en el cuerpo, puede dejar huella en piel seca, tendencia al frío y sueño cambiante.</p>"
+                    "<h3>Pequeñas formas de volver a tierra</h3>"
+                    "<ul>"
+                    "<li><strong>Calor y oleación tibia (Abhyanga):</strong> entibiar aceite de sésamo y lavanda antes de la ducha calma el sistema nervioso.</li>"
+                    "<li><strong>Horarios regulares:</strong> comer y descansar a horas estables ofrece contención real.</li>"
+                    "<li><strong>Alimento cálido y nutritivo:</strong> preparaciones cocidas, suaves y especiadas reconfortan la digestión.</li>"
+                    "</ul>"
                 ),
                 "status": Post.Status.PUBLISHED,
-                "colors": ((238, 233, 219), (183, 163, 126)),
+                "colors": ((244, 238, 226), (146, 122, 96)),
+                "motif": "vessel",
             },
             {
                 "slug": "beneficios-del-drenaje-y-descanso-en-invierno",
-                "title": "Borrador: Cuidados corporales para transitar los meses fríos",
-                "excerpt": "Artículo en preparación sobre infusiones cálidas, calor local y descanso.",
-                "content": "Borrador editable desde /mi-panel/blog/ para probar publicación con un clic.",
+                "title": "Borrador: Ayurveda · 05 — Reconociendo Pitta, la energía de la transformación",
+                "excerpt": "Capítulo en preparación sobre el fuego digestivo (Agni), claridad y pausas refrescantes.",
+                "content": "<p>Borrador editable desde el visor en vivo de <strong>/mi-panel/blog/</strong>.</p>",
                 "status": Post.Status.DRAFT,
-                "colors": ((231, 235, 239), (160, 174, 188)),
+                "colors": ((240, 233, 219), (164, 112, 88)),
+                "motif": "lotus",
             },
         ]
 
@@ -362,9 +460,13 @@ class Command(BaseCommand):
                     "status": item["status"],
                 },
             )
-            if post_created or not post.cover_image:
-                post.cover_image.save(f"{post.slug}.jpg", _make_demo_image(bg, accent), save=True)
-        self.stdout.write(self.style.SUCCESS("✔ 4 artículos de blog cargados (3 publicados y 1 borrador)."))
+            if post_created or refresh_visuals or not post.cover_image:
+                post.cover_image.save(
+                    f"{post.slug}.jpg",
+                    _make_demo_image(bg, accent, motif=item["motif"]),
+                    save=True,
+                )
+        self.stdout.write(self.style.SUCCESS("✔ 4 capítulos de blog cargados (3 publicados y 1 borrador)."))
 
         # 6. Órdenes y agendamientos de ejemplo (estrictamente separados: agenda pagada vs tienda)
         if options.get("reset_orders"):
@@ -381,7 +483,6 @@ class Command(BaseCommand):
                 if len(candidate_dates) >= 2:
                     break
 
-            # Orden 1: Solo Agendamiento, Pagado y Confirmado
             if candidate_dates:
                 d1, slots1 = candidate_dates[0]
                 order1 = create_order(
@@ -398,7 +499,6 @@ class Command(BaseCommand):
                 )
                 confirm_order_payment(order1.id, provider="flow", payment_reference="FLOW-88412")
 
-            # Orden 2: Solo Productos de Tienda, Pagada y En preparación
             order2 = create_order(
                 customer_name="Matías Fernández",
                 customer_email="matias.f@ejemplo.cl",
@@ -417,7 +517,6 @@ class Command(BaseCommand):
             order2.fulfillment_status = Order.FulfillmentStatus.PREPARING
             order2.save(update_fields=["fulfillment_status"])
 
-            # Orden 3: Segundo Agendamiento independiente, Pagado y Confirmado
             if len(candidate_dates) >= 2:
                 d2, slots2 = candidate_dates[1]
                 order3 = create_order(
@@ -445,4 +544,3 @@ class Command(BaseCommand):
                 "\nDemo lista. Accede a /mi-panel/ con usuario 'admin' y clave 'PuntoMarma2026!'."
             )
         )
-
