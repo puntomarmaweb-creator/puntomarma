@@ -1,169 +1,75 @@
 {% extends "panel/base_panel.html" %}
 
-{% block title %}Guía de Uso del Panel · {{ site_brand }}{% endblock %}
+{% block title %}Guía de Uso · {{ site_brand }}{% endblock %}
 
 {% block content %}
 <div class="panel-header">
   <div>
-    <span class="eyebrow">Ayuda Rápida</span>
-    <h1>Cómo usar tu Panel Operativo</h1>
-    <div style="color: var(--color-text-muted); font-size: 0.92rem;">
-      Guía práctica paso a paso para gestionar tu blog, tus productos y tu agenda diaria con tranquilidad.
+    <h1>Guía rápida del panel</h1>
+    <div style="color: var(--color-text-muted); font-size: 0.9rem;">
+      Referencia directa de las acciones diarias por módulo.
     </div>
   </div>
-  <a href="{% url 'panel:dashboard' %}" class="btn btn-ghost btn-sm">← Volver al resumen</a>
+  <a href="{% url 'panel:dashboard' %}" class="btn btn-ghost btn-sm">Volver al resumen</a>
 </div>
 
-<nav class="subnav-tabs" aria-label="Secciones de la guía">
-  <a href="#guia-resumen" class="subnav-tab">Resumen diario</a>
-  <a href="#guia-blog" class="subnav-tab">1. Blog</a>
-  <a href="#guia-tienda" class="subnav-tab">2. Productos y Ventas</a>
-  <a href="#guia-agenda" class="subnav-tab">3. Horario y Agendamientos</a>
-  <a href="#guia-dudas" class="subnav-tab">Preguntas frecuentes</a>
-</nav>
-
-<div style="display: grid; gap: 1.4rem; max-width: 960px;">
-
-  <!-- RESUMEN DIARIO -->
-  <section id="guia-resumen" class="form-card">
-    <span class="eyebrow">Inicio del Día</span>
-    <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Resumen Diario</h2>
-    <p style="margin-top: 0; color: var(--color-text-muted);">
-      Es la primera pantalla que ves al entrar a <strong>Mi Panel</strong>. Sirve para revisar en 10 segundos qué tienes pendiente hoy:
-    </p>
-    <ul style="margin: 0; padding-left: 1.25rem; display: grid; gap: 0.45rem; font-size: 0.94rem;">
-      <li><strong>Próximas citas confirmadas:</strong> muestra las sesiones que ya fueron pagadas y están agendadas desde hoy en adelante.</li>
-      <li><strong>Pedidos pendientes de entrega:</strong> compras de productos físicos pagadas que aún faltan por preparar o despachar.</li>
-      <li><strong>Alerta de stock bajo:</strong> te avisa automáticamente cuando a un producto activo le quedan <strong>3 o menos unidades</strong>.</li>
-    </ul>
-  </section>
-
+<div class="grid-3" style="align-items: stretch;">
   <!-- 1. BLOG -->
-  <section id="guia-blog" class="form-card">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
-      <div>
-        <span class="eyebrow">Módulo 1</span>
-        <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Cómo escribir y publicar en el Blog</h2>
-      </div>
-      <a href="{% url 'panel:post_list' %}" class="btn btn-outline btn-sm">Ir a Blog →</a>
-    </div>
-
-    <div style="display: grid; gap: 0.85rem; font-size: 0.94rem;">
-      <div>
-        <strong>1. Crear un artículo con el Visor en vivo:</strong>
-        Al pulsar <em>+ Nuevo artículo</em> verás el editor a la izquierda y el <strong>Visor en vivo</strong> a la derecha. Todo lo que escribas o la imagen de portada que elijas se previsualiza al instante tal como se verá en la página pública.
-      </div>
-      <div>
-        <strong>2. Dar formato y sumar enlaces, fotos o videos:</strong>
-        Selecciona cualquier texto y usa los botones superiores para poner <strong>Negrita (B)</strong>, <em>Cursiva (I)</em>, subtítulos (<strong>H2</strong> / <strong>H3</strong>), listas o citas:
-        <ul style="margin: 0.4rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.3rem;">
-          <li><strong>🔗 URL:</strong> agrega un enlace clickeable hacia otra página o red social.</li>
-          <li><strong>🖼 Foto:</strong> te permite subir una foto directo desde tu computador (o pegar un link) y añadirle un pie de foto opcional.</li>
-          <li><strong>🎬 Video:</strong> pega el link normal de cualquier video de <strong>YouTube</strong> o <strong>Vimeo</strong> y se transformará solo en un reproductor integrado.</li>
-        </ul>
-      </div>
-      <div>
-        <strong>3. Guardar como Borrador o Publicar:</strong>
-        Si eliges estado <strong>Borrador</strong>, el artículo queda guardado en privado dentro del panel para terminarlo otro día. Cuando quieras que aparezca en la web, cámbialo a <strong>Publicado</strong> desde el formulario o con el botón rápido <em>Publicar</em> en la tabla.
-      </div>
+  <section class="form-card" style="display: flex; flex-direction: column;">
+    <span class="eyebrow">Módulo 1</span>
+    <h2 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Blog</h2>
+    <ul style="margin: 0 0 1.25rem; padding-left: 1.15rem; display: grid; gap: 0.55rem; font-size: 0.9rem;">
+      <li><strong>Redactar:</strong> escribe título, resumen y contenido viendo el resultado al instante en el visor derecho.</li>
+      <li><strong>Multimedia:</strong> usa la barra superior para aplicar formato o insertar enlaces (<strong>URL</strong>), imágenes (<strong>Foto</strong>) y links de YouTube/Vimeo (<strong>Video</strong>).</li>
+      <li><strong>Estado:</strong> <em>Borrador</em> queda oculto; <em>Publicado</em> aparece de inmediato en el sitio.</li>
+    </ul>
+    <div style="margin-top: auto;">
+      <a href="{% url 'panel:post_list' %}" class="btn btn-outline btn-sm">Ir a Blog</a>
     </div>
   </section>
 
   <!-- 2. PRODUCTOS Y VENTAS -->
-  <section id="guia-tienda" class="form-card">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
-      <div>
-        <span class="eyebrow">Módulo 2</span>
-        <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Cómo manejar Productos, Stock y Ventas de Tienda</h2>
-      </div>
-      <div class="inline-actions">
-        <a href="{% url 'panel:product_list' %}" class="btn btn-outline btn-sm">Ir a Productos</a>
-        <a href="{% url 'panel:order_list' %}" class="btn btn-outline btn-sm">Ir a Ventas</a>
-      </div>
-    </div>
-
-    <div style="display: grid; gap: 0.85rem; font-size: 0.94rem;">
-      <div>
-        <strong>Precios en pesos chilenos (CLP):</strong>
-        Escribe siempre el número entero sin puntos, comas ni signo peso (por ejemplo escribe <code>16900</code> y en la tienda se mostrará como <code>$16.900</code>).
-      </div>
-      <div>
-        <strong>Ajustar stock rápido y pausar productos:</strong>
-        En la lista de <em>Productos y Stock</em> puedes sumar o restar unidades con los botones <code>−</code> y <code>+</code>, o escribir el número exacto y pulsar <em>Guardar</em>. Cuando un cliente paga una compra, el stock se descuenta solo. Si un producto no estará disponible por un tiempo, pulsa <strong>Desactivar</strong> para ocultarlo sin perder su ficha.
-      </div>
-      <div>
-        <strong>Gestionar entregas en Ventas y Entregas:</strong>
-        Aquí aparecen <strong>únicamente las compras de productos físicos de la tienda</strong> (los masajes no se mezclan aquí). A medida que avances con el pedido del cliente, cambia su estado de entrega:
-        <div style="margin-top: 0.45rem; display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap;">
-          <span class="badge badge-warning">Pendiente de entrega</span> →
-          <span class="badge badge-info">En preparación</span> →
-          <span class="badge badge-success">Enviado / Entregado</span>
-        </div>
-      </div>
-      <div>
-        <strong>Cancelar una venta:</strong>
-        Si entras al <em>Detalle</em> de una venta y la cancelas, el sistema <strong>devuelve automáticamente las unidades al stock</strong> del producto.
-      </div>
+  <section class="form-card" style="display: flex; flex-direction: column;">
+    <span class="eyebrow">Módulo 2</span>
+    <h2 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Productos y Ventas</h2>
+    <ul style="margin: 0 0 1.25rem; padding-left: 1.15rem; display: grid; gap: 0.55rem; font-size: 0.9rem;">
+      <li><strong>Precios CLP:</strong> ingresa números enteros sin puntos ni signo peso (ej. <code>16900</code>).</li>
+      <li><strong>Stock y pausa:</strong> ajusta cantidades con <code>-</code> / <code>+</code> en la tabla. Usa <em>Desactivar</em> para ocultar un producto temporalmente sin eliminarlo.</li>
+      <li><strong>Entregas:</strong> en <em>Ventas</em> actualiza cada compra a <em>En preparación</em> o <em>Enviado / Entregado</em>. Si cancelas una venta, su stock se repone solo.</li>
+    </ul>
+    <div class="inline-actions" style="margin-top: auto;">
+      <a href="{% url 'panel:product_list' %}" class="btn btn-outline btn-sm">Productos</a>
+      <a href="{% url 'panel:order_list' %}" class="btn btn-outline btn-sm">Ventas</a>
     </div>
   </section>
 
   <!-- 3. HORARIO Y AGENDAMIENTOS -->
-  <section id="guia-agenda" class="form-card">
-    <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
-      <div>
-        <span class="eyebrow">Módulo 3</span>
-        <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Cómo configurar tu Horario y administrar Agendamientos</h2>
-      </div>
-      <div class="inline-actions">
-        <a href="{% url 'panel:appointment_list' %}" class="btn btn-outline btn-sm">Ir a Agendamientos</a>
-        <a href="{% url 'panel:schedule' %}" class="btn btn-outline btn-sm">Ir a Horario</a>
-      </div>
-    </div>
-
-    <div style="display: grid; gap: 0.85rem; font-size: 0.94rem;">
-      <div>
-        <strong>1. Agendamientos (solo horas pagadas):</strong>
-        En la web, los clientes deben pagar obligatoriamente para agendar. Por eso en <em>Agendamientos</em> verás por defecto solo tus <strong>citas pagadas y confirmadas</strong> junto a su código de comprobante:
-        <ul style="margin: 0.4rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.3rem;">
-          <li><strong>Marcar realizada:</strong> úsalo después de atender la sesión para llevar tu registro al día.</li>
-          <li><strong>Cancelar y liberar:</strong> si una cita se anula, este botón cancela la reserva y <strong>deja ese bloque libre de inmediato</strong> para que otra persona pueda tomarlo.</li>
-        </ul>
-      </div>
-      <div>
-        <strong>2. Horario Semanal vs Bloqueos / Vacaciones:</strong>
-        En <em>Horario Disponible</em> tienes dos herramientas complementarias:
-        <ul style="margin: 0.4rem 0 0; padding-left: 1.25rem; display: grid; gap: 0.3rem;">
-          <li><strong>Columna izquierda (Franjas semanales):</strong> es tu horario habitual que se repite todas las semanas (por ejemplo, Lunes de <code>09:30</code> a <code>13:30</code> y de <code>15:00</code> a <code>19:30</code>). Puedes pausar o quitar cualquier tramo cuando cambie tu rutina.</li>
-          <li><strong>Columna derecha (Bloqueos puntuales):</strong> úsala para feriados, trámites médicos, tardes libres o vacaciones sin tener que borrar tu horario semanal. Puedes bloquear uno o varios días completos, o solo un rango de horas de un día específico.</li>
-        </ul>
-      </div>
-      <div>
-        <strong>3. Servicios / Terapias y tiempo de descanso:</strong>
-        En la pestaña <em>Servicios / Terapias</em> defines el precio CLP, la <strong>duración</strong> de cada sesión (ej. 60 min) y el <strong>descanso entre citas</strong> (ej. 15 min). El sistema suma automáticamente ese descanso después de cada atención para que nunca te queden dos pacientes pegados sin pausa.
-      </div>
+  <section class="form-card" style="display: flex; flex-direction: column;">
+    <span class="eyebrow">Módulo 3</span>
+    <h2 style="font-size: 1.25rem; margin-bottom: 0.75rem;">Horario y Agendamientos</h2>
+    <ul style="margin: 0 0 1.25rem; padding-left: 1.15rem; display: grid; gap: 0.55rem; font-size: 0.9rem;">
+      <li><strong>Citas:</strong> solo se agendan sesiones pagadas. Usa <em>Marcar realizada</em> tras atender, o <em>Cancelar y liberar</em> para reabrir el bloque.</li>
+      <li><strong>Horario semanal vs Bloqueos:</strong> define tu horario fijo a la izquierda y usa bloqueos a la derecha para feriados, vacaciones u horas libres puntuales.</li>
+      <li><strong>Terapias:</strong> configura duración y minutos de descanso obligatorio entre sesiones.</li>
+    </ul>
+    <div class="inline-actions" style="margin-top: auto;">
+      <a href="{% url 'panel:appointment_list' %}" class="btn btn-outline btn-sm">Agendamientos</a>
+      <a href="{% url 'panel:schedule' %}" class="btn btn-outline btn-sm">Horario</a>
     </div>
   </section>
+</div>
 
-  <!-- PREGUNTAS FRECUENTES -->
-  <section id="guia-dudas" class="form-card">
-    <span class="eyebrow">Tranquilidad Operativa</span>
-    <h2 style="font-size: 1.35rem; margin-bottom: 0.75rem;">Preguntas Frecuentes</h2>
-
-    <div style="display: grid; gap: 0.9rem; font-size: 0.94rem;">
-      <div>
-        <strong>¿Puedo desconfigurar los colores o el diseño visual de la web desde aquí?</strong><br>
-        <span style="color: var(--color-text-muted);">No. El diseño, los colores y las tipografías están protegidos y fijos para que puedas crear artículos, subir fotos, cambiar precios o mover horarios sin riesgo de desordenar la página.</span>
-      </div>
-      <div>
-        <strong>¿Qué pasa si un cliente empieza a agendar una hora pero cierra la ventana sin pagar?</strong><br>
-        <span style="color: var(--color-text-muted);">Mientras está en la pantalla de pago, el sistema guarda esa hora por <strong>15 minutos</strong>. Si no completa el pago, la cita no se agenda y el horario vuelve a aparecer disponible automáticamente.</span>
-      </div>
-      <div>
-        <strong>¿Cuándo conviene usar «Desactivar» en vez de «Eliminar»?</strong><br>
-        <span style="color: var(--color-text-muted);">Usa <em>Desactivar</em> cuando quieras ocultar temporalmente un producto o terapia que volverás a ofrecer más adelante. Usa <em>Eliminar</em> solo cuando quieras borrarlo definitivamente.</span>
-      </div>
+<div class="form-card" style="margin-top: 1.25rem; padding: 1.1rem 1.4rem; background: var(--color-surface-alt);">
+  <div class="grid-3" style="gap: 1rem; font-size: 0.87rem;">
+    <div>
+      <strong>Reservas no pagadas:</strong> si un cliente inicia el pago y no lo completa en 15 minutos, la hora vuelve a liberarse automáticamente.
     </div>
-  </section>
-
+    <div>
+      <strong>Aviso de stock:</strong> el Resumen diario alerta automáticamente cualquier producto activo con 3 o menos unidades.
+    </div>
+    <div>
+      <strong>Diseño fijo:</strong> los colores y formato de la página están bloqueados; editar textos o fotos nunca desarma el sitio.
+    </div>
+  </div>
 </div>
 {% endblock %}
