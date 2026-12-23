@@ -58,6 +58,7 @@ class PublicAndPanelIntegrationTests(TestCase):
 
         for name in [
             "panel:dashboard",
+            "panel:guide",
             "panel:post_list",
             "panel:product_list",
             "panel:order_list",
@@ -67,6 +68,7 @@ class PublicAndPanelIntegrationTests(TestCase):
         ]:
             resp = self.client.get(reverse(name))
             self.assertEqual(resp.status_code, 200, f"Fallo en vista panel {name}")
+            self.assertContains(resp, "Guía de uso del panel")
 
         # 1. Blog: publicar borrador con toggle
         draft = Post.objects.drafts().first()

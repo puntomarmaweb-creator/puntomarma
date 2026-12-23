@@ -134,6 +134,18 @@ def dashboard(request):
     )
 
 
+@panel_staff_required
+def panel_guide(request):
+    """Guía práctica paso a paso sobre cómo utilizar el panel operativo."""
+    return render(
+        request,
+        "panel/guide.html",
+        {
+            "nav_section": "guide",
+        },
+    )
+
+
 # ==============================================================================
 # Módulo 1: Blog (/mi-panel/blog/)
 # ==============================================================================

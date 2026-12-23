@@ -7,6 +7,7 @@ app_name = "panel"
 urlpatterns = [
     path("login/", views.panel_login, name="login"),
     path("salir/", views.panel_logout, name="logout"),
+    path("guia/", views.panel_guide, name="guide"),
     path("", views.dashboard, name="dashboard"),
     # 1. Blog
     path("blog/", views.post_list, name="post_list"),
