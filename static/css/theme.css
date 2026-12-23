@@ -1104,17 +1104,23 @@ h1, h2, h3, h4 {
 /* Panel Operativo Propio (/mi-panel/) en Café #3E2C22 y Crema #FBF6EE */
 .panel-shell {
   display: grid;
-  grid-template-columns: 252px 1fr;
+  grid-template-columns: 252px minmax(0, 1fr);
   min-height: 100vh;
+  align-items: start;
 }
 
 .panel-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
   background: var(--color-ink);
   color: var(--brand-cream);
-  padding: 1.6rem 1.15rem;
+  padding: 1.45rem 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .panel-brand {
@@ -1175,9 +1181,9 @@ h1, h2, h3, h4 {
 }
 
 .panel-main {
+  min-height: 100vh;
   padding: 1.85rem 2.1rem;
   background: var(--color-bg);
-  overflow-x: hidden;
 }
 
 .panel-header {
@@ -1490,7 +1496,14 @@ h1, h2, h3, h4 {
     grid-template-columns: 1fr;
   }
 
+  .panel-sidebar {
+    position: static;
+    height: auto;
+    overflow-y: visible;
+  }
+
   .panel-main {
+    min-height: auto;
     padding: 1.25rem;
   }
 
